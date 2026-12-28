@@ -1,0 +1,35 @@
+{
+  "fixed": {
+    "n": 10,
+    "outcomes": {
+      "success": 10
+    },
+    "completion": 1.0,
+    "mean_relooks": 1.1,
+    "mean_replans": 0.5,
+    "mean_recovery_s_all": 22.7916,
+    "mean_mission_s_success": 117.88,
+    "view_selection_events": {},
+    "trials_with_active_selection": 0
+  },
+  "active": {
+    "n": 10,
+    "outcomes": {
+      "success": 10
+    },
+    "completion": 1.0,
+    "mean_relooks": 1.3,
+    "mean_replans": 0.5,
+    "mean_recovery_s_all": 30.7714,
+    "mean_mission_s_success": 121.8752,
+    "view_selection_events": {
+      "active": 10,
+      "fixed_fallback": 3
+    },
+    "trials_with_active_selection": 7
+  },
+  "paired_outcomes": {
+    "success -> success": 10
+  },
+  "limitation": "Same scenarios and planner seeds, not deterministic identical Gazebo execution. Active mode includes fallback. Small pilot; not proof of superiority."
+}
