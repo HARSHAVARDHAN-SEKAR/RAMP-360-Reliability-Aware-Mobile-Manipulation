@@ -1,0 +1,16 @@
+{
+  "scenario": "demo_open",
+  "start": {
+    "x": 3.2470377632036476,
+    "y": 1.9485030936957928,
+    "yaw": -2.8502512637259083
+  },
+  "collision_names": {
+    "left": "gripper_left_finger_link_collision",
+    "right": "gripper_right_finger_link_collision"
+  },
+  "effort_limit_n": 25.0,
+  "joint_lower_m": -0.006,
+  "joint_upper_m": 0.02,
+  "mode": "full_robot_gripper_commissioning_no_mission"
+}

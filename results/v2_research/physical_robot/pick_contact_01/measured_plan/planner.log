@@ -1,0 +1,54 @@
+{
+  "outcome": "nominal_pick_path_planned",
+  "execution_attempted": false,
+  "nominal_scene": true,
+  "measured_open_fingers_required": true,
+  "attempts": [
+    {
+      "yaw_index": 0,
+      "pregrasp_error_code": 99999,
+      "pregrasp_points": 0
+    },
+    {
+      "yaw_index": 1,
+      "pregrasp_error_code": 99999,
+      "pregrasp_points": 0
+    },
+    {
+      "yaw_index": 2,
+      "pregrasp_error_code": 99999,
+      "pregrasp_points": 0
+    },
+    {
+      "yaw_index": 3,
+      "pregrasp_error_code": 1,
+      "pregrasp_points": 90,
+      "pregrasp_start_error_rad": 0.0,
+      "pregrasp_endpoint_valid": true,
+      "descent_fraction": 1.0,
+      "descent_error_code": 1,
+      "descent_points": 20,
+      "descent_start_error_rad": 0.0,
+      "max_descent_joint_step_rad": 0.02609643335034706,
+      "descent_endpoint_valid": true
+    }
+  ],
+  "base_pose_verification_only": {
+    "position_error_m": 0.00013759591449966638,
+    "yaw_error_rad": 1.5149530063762738e-05
+  },
+  "actual_finger_positions_m": {
+    "gripper_left_finger_joint": 0.018000216342681917,
+    "gripper_right_finger_joint": 0.018002623244640612
+  },
+  "scene_objects": [
+    "wall_south",
+    "wall_north",
+    "wall_west",
+    "wall_east",
+    "counter",
+    "workbench",
+    "target_box"
+  ],
+  "selected_yaw_index": 3
+}

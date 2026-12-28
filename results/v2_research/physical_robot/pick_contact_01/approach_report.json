@@ -1,0 +1,32 @@
+{
+  "outcome": "invalid_run",
+  "stages": {
+    "open": {
+      "started_sim_s": 63.8,
+      "passed": true
+    },
+    "measured_plan": {
+      "passed": true
+    },
+    "pregrasp": {
+      "started_sim_s": 91.913,
+      "start_error_rad": 8.43129819355249e-19
+    }
+  },
+  "lift_attempted": false,
+  "attachment_used": false,
+  "simulation_only": true,
+  "reason": "Open jaw drift during planning/execution",
+  "failed_stage": "pregrasp",
+  "arm_cancel_requested": true,
+  "contact_message_counts": {
+    "left": 0,
+    "right": 0
+  },
+  "observed_contact_pairs": {
+    "left": [],
+    "right": []
+  },
+  "command_cap_n": 3.0,
+  "limitations": "Stationary nominal simulation only. Base GT used as setup/drift check. Contact identity and freshness gate; no measured force, lift, payload transport, or independent watchdog. Stop simulator immediately after trial."
+}

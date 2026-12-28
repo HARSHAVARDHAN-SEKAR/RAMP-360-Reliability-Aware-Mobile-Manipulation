@@ -1,0 +1,39 @@
+{
+  "outcome": "jaw_motion_failed",
+  "stages": {
+    "open": {
+      "passed": false,
+      "samples": 48,
+      "max_error_m": 0.0023891234548418204,
+      "max_abs_velocity_m_s": 0.10014834685323536,
+      "position_violations": 0,
+      "velocity_violations": 88,
+      "nonfinite_values": 0
+    },
+    "close": {
+      "passed": false,
+      "samples": 48,
+      "max_error_m": 0.00238908876315657,
+      "max_abs_velocity_m_s": 0.10000000000883957,
+      "position_violations": 0,
+      "velocity_violations": 88,
+      "nonfinite_values": 0
+    },
+    "reopen": {
+      "passed": false,
+      "samples": 48,
+      "max_error_m": 0.0023890919011647326,
+      "max_abs_velocity_m_s": 0.10000000000883026,
+      "position_violations": 0,
+      "velocity_violations": 88,
+      "nonfinite_values": 0
+    }
+  },
+  "note": "No payload lift tested; effort commands are not measured contact force.",
+  "controller": {
+    "kp_n_m": 350.0,
+    "kd_ns_m": 1.0,
+    "effort_cap_n": 8.0,
+    "nominal_command_interval_s": 0.02
+  }
+}
