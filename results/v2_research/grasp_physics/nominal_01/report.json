@@ -1,0 +1,14 @@
+{
+  "outcome": "contact_gate_unverified",
+  "reason": "one or both contact topics supplied no messages; inspect sensors before interpreting",
+  "gate_passed": false,
+  "contact_message_counts": {
+    "left": 0,
+    "right": 0
+  },
+  "observed_contact_pairs": {
+    "left": [],
+    "right": []
+  },
+  "limitations": "Isolated Gazebo fixture; ground truth used only for offline lift scoring. PID force cap is not measured force. No full RAMP robot integration."
+}

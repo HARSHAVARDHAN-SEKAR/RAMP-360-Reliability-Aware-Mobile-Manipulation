@@ -1,0 +1,431 @@
+{
+  "mode": "closed_loop",
+  "models": {
+    "nominal": {
+      "weights": [
+        0.9742718151372496,
+        -0.3436728955013526
+      ],
+      "development_n": 171,
+      "development_positive": 165
+    },
+    "severe": {
+      "weights": [
+        0.03270313058013002,
+        -0.33731267310050694
+      ],
+      "development_n": 171,
+      "development_positive": 80
+    },
+    "shifted": {
+      "weights": [
+        0.29171349676879554,
+        0.6536349683345397
+      ],
+      "development_n": 172,
+      "development_positive": 154
+    }
+  },
+  "by_level": {
+    "nominal": {
+      "raw": {
+        "n": 182,
+        "positives": 175,
+        "brier": 0.035574034395604394,
+        "ece": 0.016503296703296755,
+        "log_loss": 0.14784641017231098,
+        "bins": [
+          {
+            "lo": 0.8,
+            "hi": 1.0,
+            "count": 182,
+            "mean_prediction": 0.9780417582417583,
+            "frequency": 0.9615384615384616
+          }
+        ]
+      },
+      "pooled": {
+        "n": 182,
+        "positives": 175,
+        "brier": 0.07533537678043449,
+        "ece": 0.19742820591708185,
+        "log_loss": 0.31005192536970194,
+        "bins": [
+          {
+            "lo": 0.6,
+            "hi": 0.8,
+            "count": 145,
+            "mean_prediction": 0.7458767984945731,
+            "frequency": 0.9517241379310345
+          },
+          {
+            "lo": 0.8,
+            "hi": 1.0,
+            "count": 37,
+            "mean_prediction": 0.835565695712919,
+            "frequency": 1.0
+          }
+        ]
+      },
+      "conditioned": {
+        "n": 182,
+        "positives": 175,
+        "brier": 0.03512889611629688,
+        "ece": 0.0083517568873848,
+        "log_loss": 0.14283067691151258,
+        "bins": [
+          {
+            "lo": 0.6,
+            "hi": 0.8,
+            "count": 1,
+            "mean_prediction": 0.7746369569767303,
+            "frequency": 1.0
+          },
+          {
+            "lo": 0.8,
+            "hi": 1.0,
+            "count": 181,
+            "mean_prediction": 0.9684787663562473,
+            "frequency": 0.9613259668508287
+          }
+        ]
+      },
+      "pooled_prevalence": {
+        "n": 182,
+        "positives": 175,
+        "brier": 0.07130865546208698,
+        "ece": 0.18527387009877305,
+        "log_loss": 0.30110912889324837,
+        "bins": [
+          {
+            "lo": 0.6,
+            "hi": 0.8,
+            "count": 182,
+            "mean_prediction": 0.7762645914396885,
+            "frequency": 0.9615384615384616
+          }
+        ]
+      },
+      "condition_prevalence": {
+        "n": 182,
+        "positives": 175,
+        "brier": 0.03699363117645666,
+        "ece": 0.003373819163292935,
+        "log_loss": 0.1631867750894841,
+        "bins": [
+          {
+            "lo": 0.8,
+            "hi": 1.0,
+            "count": 182,
+            "mean_prediction": 0.9649122807017545,
+            "frequency": 0.9615384615384616
+          }
+        ]
+      }
+    },
+    "severe": {
+      "raw": {
+        "n": 183,
+        "positives": 86,
+        "brier": 0.5061104062295082,
+        "ece": 0.5050240437158469,
+        "log_loss": 3.381797834368875,
+        "bins": [
+          {
+            "lo": 0.8,
+            "hi": 1.0,
+            "count": 183,
+            "mean_prediction": 0.9749693989071038,
+            "frequency": 0.46994535519125685
+          }
+        ]
+      },
+      "pooled": {
+        "n": 183,
+        "positives": 86,
+        "brier": 0.3333586073630193,
+        "ece": 0.2934102135584689,
+        "log_loss": 0.8891798873052484,
+        "bins": [
+          {
+            "lo": 0.6,
+            "hi": 0.8,
+            "count": 146,
+            "mean_prediction": 0.745055742053574,
+            "frequency": 0.4452054794520548
+          },
+          {
+            "lo": 0.8,
+            "hi": 1.0,
+            "count": 37,
+            "mean_prediction": 0.835565695712919,
+            "frequency": 0.5675675675675675
+          }
+        ]
+      },
+      "conditioned": {
+        "n": 183,
+        "positives": 86,
+        "brier": 0.24729066299173194,
+        "ece": 0.005785327084352143,
+        "log_loss": 0.6877269276055533,
+        "bins": [
+          {
+            "lo": 0.4,
+            "hi": 0.6,
+            "count": 183,
+            "mean_prediction": 0.4641600281069047,
+            "frequency": 0.46994535519125685
+          }
+        ]
+      },
+      "pooled_prevalence": {
+        "n": 183,
+        "positives": 86,
+        "brier": 0.3429281928212428,
+        "ece": 0.30631923624843166,
+        "log_loss": 0.9126653512269494,
+        "bins": [
+          {
+            "lo": 0.6,
+            "hi": 0.8,
+            "count": 183,
+            "mean_prediction": 0.7762645914396885,
+            "frequency": 0.46994535519125685
+          }
+        ]
+      },
+      "condition_prevalence": {
+        "n": 183,
+        "positives": 86,
+        "brier": 0.24910116661929327,
+        "ece": 0.0021090978813154138,
+        "log_loss": 0.6913484597043633,
+        "bins": [
+          {
+            "lo": 0.4,
+            "hi": 0.6,
+            "count": 183,
+            "mean_prediction": 0.46783625730994144,
+            "frequency": 0.46994535519125685
+          }
+        ]
+      }
+    },
+    "shifted": {
+      "raw": {
+        "n": 183,
+        "positives": 158,
+        "brier": 0.1278908136065574,
+        "ece": 0.11187267759562836,
+        "log_loss": 0.6065475789020489,
+        "bins": [
+          {
+            "lo": 0.8,
+            "hi": 1.0,
+            "count": 183,
+            "mean_prediction": 0.9752606557377048,
+            "frequency": 0.8633879781420765
+          }
+        ]
+      },
+      "pooled": {
+        "n": 183,
+        "positives": 158,
+        "brier": 0.12569086592956927,
+        "ece": 0.10256749756156205,
+        "log_loss": 0.42219811170117644,
+        "bins": [
+          {
+            "lo": 0.6,
+            "hi": 0.8,
+            "count": 152,
+            "mean_prediction": 0.745576390652195,
+            "frequency": 0.8421052631578947
+          },
+          {
+            "lo": 0.8,
+            "hi": 1.0,
+            "count": 31,
+            "mean_prediction": 0.835565695712919,
+            "frequency": 0.967741935483871
+          }
+        ]
+      },
+      "conditioned": {
+        "n": 183,
+        "positives": 158,
+        "brier": 0.11414029500017026,
+        "ece": 0.015082150504403731,
+        "log_loss": 0.38333214704790913,
+        "bins": [
+          {
+            "lo": 0.6,
+            "hi": 0.8,
+            "count": 18,
+            "mean_prediction": 0.7797891298221882,
+            "frequency": 0.7222222222222222
+          },
+          {
+            "lo": 0.8,
+            "hi": 1.0,
+            "count": 165,
+            "mean_prediction": 0.8892353285182212,
+            "frequency": 0.8787878787878788
+          }
+        ]
+      },
+      "pooled_prevalence": {
+        "n": 183,
+        "positives": 158,
+        "brier": 0.1255396618523075,
+        "ece": 0.08712338670238795,
+        "log_loss": 0.42321120492139636,
+        "bins": [
+          {
+            "lo": 0.6,
+            "hi": 0.8,
+            "count": 183,
+            "mean_prediction": 0.7762645914396885,
+            "frequency": 0.8633879781420765
+          }
+        ]
+      },
+      "condition_prevalence": {
+        "n": 183,
+        "positives": 158,
+        "brier": 0.11897067385412878,
+        "ece": 0.03196085906722579,
+        "log_loss": 0.40379062365084345,
+        "bins": [
+          {
+            "lo": 0.8,
+            "hi": 1.0,
+            "count": 183,
+            "mean_prediction": 0.8953488372093023,
+            "frequency": 0.8633879781420765
+          }
+        ]
+      }
+    }
+  },
+  "overall": {
+    "raw": {
+      "n": 548,
+      "positives": 419,
+      "brier": 0.22353411950729926,
+      "ece": 0.21148850364963512,
+      "log_loss": 1.380976746861204,
+      "bins": [
+        {
+          "lo": 0.8,
+          "hi": 1.0,
+          "count": 548,
+          "mean_prediction": 0.9760870437956205,
+          "frequency": 0.7645985401459854
+        }
+      ]
+    },
+    "pooled": {
+      "n": 548,
+      "positives": 419,
+      "brier": 0.17831586165434815,
+      "ece": 0.0018388986304288212,
+      "log_loss": 0.5408971245172656,
+      "bins": [
+        {
+          "lo": 0.6,
+          "hi": 0.8,
+          "count": 443,
+          "mean_prediction": 0.7455031275410124,
+          "frequency": 0.7471783295711061
+        },
+        {
+          "lo": 0.8,
+          "hi": 1.0,
+          "count": 105,
+          "mean_prediction": 0.8355656957129189,
+          "frequency": 0.8380952380952381
+        }
+      ]
+    },
+    "conditioned": {
+      "n": 548,
+      "positives": 419,
+      "brier": 0.13236373066730678,
+      "ece": 0.008919784792335463,
+      "log_loss": 0.4051076530282462,
+      "bins": [
+        {
+          "lo": 0.4,
+          "hi": 0.6,
+          "count": 183,
+          "mean_prediction": 0.4641600281069047,
+          "frequency": 0.46994535519125685
+        },
+        {
+          "lo": 0.6,
+          "hi": 0.8,
+          "count": 19,
+          "mean_prediction": 0.779517962830322,
+          "frequency": 0.7368421052631579
+        },
+        {
+          "lo": 0.8,
+          "hi": 1.0,
+          "count": 346,
+          "mean_prediction": 0.9306892656531424,
+          "frequency": 0.9219653179190751
+        }
+      ]
+    },
+    "pooled_prevalence": {
+      "n": 548,
+      "positives": 419,
+      "brier": 0.18012370930540064,
+      "ece": 0.01166605129370335,
+      "log_loss": 0.5461081591856176,
+      "bins": [
+        {
+          "lo": 0.6,
+          "hi": 0.8,
+          "count": 548,
+          "mean_prediction": 0.7762645914396887,
+          "frequency": 0.7645985401459854
+        }
+      ]
+    },
+    "condition_prevalence": {
+      "n": 548,
+      "positives": 419,
+      "brier": 0.13520070744662657,
+      "ece": 0.012497878119164894,
+      "log_loss": 0.41990957175235205,
+      "bins": [
+        {
+          "lo": 0.4,
+          "hi": 0.6,
+          "count": 183,
+          "mean_prediction": 0.46783625730994144,
+          "frequency": 0.46994535519125685
+        },
+        {
+          "lo": 0.8,
+          "hi": 1.0,
+          "count": 365,
+          "mean_prediction": 0.9300352665671826,
+          "frequency": 0.9123287671232877
+        }
+      ]
+    }
+  },
+  "pooled_weights": [
+    0.05576223726649441,
+    0.8552141290319752
+  ],
+  "development_seed": 2031,
+  "exploratory_seed": 2032,
+  "test_seed": 2033,
+  "endpoint": "closed-loop kinematic execution success conditional on attempted C_fixed_model goals",
+  "limitation": "Conditioned calibration uses known simulated noise regime; not a deployable estimator. Refusals and shadow trials excluded. No runtime policy change."
+}
