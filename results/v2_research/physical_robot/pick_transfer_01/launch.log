@@ -1,0 +1,309 @@
+[INFO] [launch]: All log files can be found below /root/.ros/log/2026-12-28-19-15-51-841577-vishnusekar-LOQ-15AHP10-164029
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gazebo-1]: process started with pid [164033]
+[INFO] [robot_state_publisher-2]: process started with pid [164034]
+[INFO] [parameter_bridge-3]: process started with pid [164035]
+[INFO] [create-4]: process started with pid [164036]
+[robot_state_publisher-2] [INFO] [1798485352.151136936] [robot_state_publisher]: Robot initialized
+[gazebo-1] QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
+[gazebo-1] [1;32m[Msg] [0m[1;32mGazebo Sim GUI    v[0m[1;32m8.16.0[0m[1;32m[0m
+[gazebo-1] amdgpu: os_same_file_description couldn't determine if two DRM fds reference the same file description.
+[gazebo-1] If they do, bad things may happen!
+[gazebo-1] [1;32m[Msg] [0m[1;32mReceived world [[0m[1;32m/root/ramp_ws/results/v2_research/physical_robot/pick_transfer_01/world.sdf[0m[1;32m] from the GUI.[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mGazebo Sim Server v[0m[1;32m8.16.0[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLoading SDF world file[[0m[1;32m/root/ramp_ws/results/v2_research/physical_robot/pick_transfer_01/world.sdf[0m[1;32m].[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing entity system service on [[0m[1;32m/[0m[1;32mentity/system/add[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mCreate[0m[1;32m service on [[0m[1;32m/world/ramp/create_multiple[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mCreate[0m[1;32m service on [[0m[1;32m/world/ramp/create_multiple/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mRemove[0m[1;32m service on [[0m[1;32m/world/ramp/remove[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mRemove[0m[1;32m service on [[0m[1;32m/world/ramp/remove/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/ramp/set_pose[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/ramp/set_pose/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/ramp/set_pose_vector[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/ramp/set_pose_vector/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLight configuration[0m[1;32m service on [[0m[1;32m/world/ramp/light_config[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLight configuration[0m[1;32m service on [[0m[1;32m/world/ramp/light_config/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPhysics[0m[1;32m service on [[0m[1;32m/world/ramp/set_physics[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPhysics[0m[1;32m service on [[0m[1;32m/world/ramp/set_physics/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mSphericalCoordinates[0m[1;32m service on [[0m[1;32m/world/ramp/set_spherical_coordinates[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mSphericalCoordinates[0m[1;32m service on [[0m[1;32m/world/ramp/set_spherical_coordinates/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mEnable collision[0m[1;32m service on [[0m[1;32m/world/ramp/enable_collision[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mEnable collision[0m[1;32m service on [[0m[1;32m/world/ramp/enable_collision/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mDisable collision[0m[1;32m service on [[0m[1;32m/world/ramp/disable_collision[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mDisable collision[0m[1;32m service on [[0m[1;32m/world/ramp/disable_collision/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/ramp/visual_config[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/ramp/visual_config/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/ramp/wheel_slip[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/ramp/wheel_slip/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mOdometryPublisher publishing odometry on [[0m[1;32m/ramp/ground_truth/object[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mOdometryPublisher publishing odometry with covariance on [[0m[1;32m/model/target_box/odometry_with_covariance[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mOdometryPublisher publishing Pose_V (TF) on [[0m[1;32m/ramp/ground_truth/object_tf[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLoaded level [[0m[1;32mdefault[0m[1;32m][0m[1;32m[0m
+[create-4] [INFO] [1798485352.714578369] [ros_gz_sim]: Entity creation successful.
+[INFO] [create-4]: process has finished cleanly [pid 164036]
+[INFO] [spawner-5]: process started with pid [164140]
+[spawner-5] [INFO] [1798485353.005501004] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing world controls on [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoading config [[0m[1;32m/root/.gz/sim/8/gui.config[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32m3D View[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mMinimalScene[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_gui_vendor/lib/gz-gui-8/plugins/libMinimalScene.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mCurrently tracking topic on [[0m[1;32m/gui/currently_tracked[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mEntity Context Menu[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mEntityContextMenuPlugin[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libEntityContextMenuPlugin.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mScene Manager[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mGzSceneManager[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libGzSceneManager.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mCamera view controller topic advertised on [[0m[1;32m/gui/camera/view_control[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mCamera reference visual topic advertised on [[0m[1;32m/gui/camera/view_control/reference_visual[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mCamera view control sensitivity advertised on [[0m[1;32m/gui/camera/view_control/sensitivity[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mInteractive view control[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mInteractiveViewControl[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_gui_vendor/lib/gz-gui-8/plugins/libInteractiveViewControl.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mCamera tracking[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mCameraTracking[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_gui_vendor/lib/gz-gui-8/plugins/libCameraTracking.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mListening to stats on [[0m[1;32m/world/ramp/stats[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mMarker Manager[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mMarkerManager[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_gui_vendor/lib/gz-gui-8/plugins/libMarkerManager.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mSelect entities[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mSelectEntities[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libSelectEntities.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mSpawn[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mSpawn[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libSpawn.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mView as transparent service on [[0m[1;32m/gui/view/transparent[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mView as wireframes service on [[0m[1;32m/gui/view/wireframes[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mView center of mass service on [[0m[1;32m/gui/view/com[0m[1;32m][0m[1;32m[0m
+[parameter_bridge-3] [INFO] [1798485353.173245054] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1798485353.174299149] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/scan (gz.msgs.LaserScan) -> /scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1798485353.176805028] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/ramp/ground_truth/odom (gz.msgs.Odometry) -> /ramp/ground_truth/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1798485353.178059650] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/imu (gz.msgs.IMU) -> /imu (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1798485353.178428946] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/wrist_camera/points (gz.msgs.PointCloudPacked) -> /wrist_camera/points (sensor_msgs/msg/PointCloud2)] (Lazy 1)
+[parameter_bridge-3] [INFO] [1798485353.178776911] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/wrist_camera/image (gz.msgs.Image) -> /wrist_camera/image (sensor_msgs/msg/Image)] (Lazy 1)
+[parameter_bridge-3] [INFO] [1798485353.179057239] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/wrist_camera/depth_image (gz.msgs.Image) -> /wrist_camera/depth_image (sensor_msgs/msg/Image)] (Lazy 1)
+[parameter_bridge-3] [INFO] [1798485353.179300467] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/wrist_camera/camera_info (gz.msgs.CameraInfo) -> /wrist_camera/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 1)
+[parameter_bridge-3] [INFO] [1798485353.179686865] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/ramp/ground_truth/object (gz.msgs.Odometry) -> /ramp/ground_truth/object (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1798485353.180209329] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/ramp/gripper/left_contact (gz.msgs.Contacts) -> /ramp/gripper/left_contact (ros_gz_interfaces/msg/Contacts)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1798485353.181573678] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/ramp/gripper/right_contact (gz.msgs.Contacts) -> /ramp/gripper/right_contact (ros_gz_interfaces/msg/Contacts)] (Lazy 0)
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mView inertia service on [[0m[1;32m/gui/view/inertia[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mView collisions service on [[0m[1;32m/gui/view/collisions[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mView joints service on [[0m[1;32m/gui/view/joints[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mView frames service on [[0m[1;32m/gui/view/frames[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mVisualization capabilities[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mVisualizationCapabilities[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libVisualizationCapabilities.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mUsing world control service [[0m[1;32m/world/ramp/control[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mListening to stats on [[0m[1;32m/world/ramp/stats[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mWorld control[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mWorldControl[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_gui_vendor/lib/gz-gui-8/plugins/libWorldControl.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mListening to stats on [[0m[1;32m/world/ramp/stats[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mWorld stats[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mWorldStats[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_gui_vendor/lib/gz-gui-8/plugins/libWorldStats.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mShapes[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mShapes[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libShapes.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mLights[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mLights[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libLights.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mTransform control[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mTransformControl[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libTransformControl.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mScreenshot service on [[0m[1;32m/gui/screenshot[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mScreenshot[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mScreenshot[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_gui_vendor/lib/gz-gui-8/plugins/libScreenshot.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mCopy/Paste[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mCopyPaste[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libCopyPaste.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mComponent inspector[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mComponentInspector[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libComponentInspector.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mCurrently tracking topic on [[0m[1;32m/gui/currently_tracked[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/WorldStats/WorldStats.qml:53:3: QML RowLayout: Binding loop detected for property "x"[0m[1;33m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[[0m[1;32m/world/ramp[0m[1;32m/control], [[0m[1;32m/world/ramp[0m[1;32m/control/state] and [[0m[1;32m/world/ramp[0m[1;32m/playback/control][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing GUI information on [[0m[1;32m/world/ramp[0m[1;32m/[0m[1;32mgui/info[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mWorld [[0m[1;32mramp[0m[1;32m] initialized with [[0m[1;32m2ms[0m[1;32m] physics profile.[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing world SDF generation service on [[0m[1;32m/world/ramp[0m[1;32m/[0m[1;32mgenerate_world_sdf[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing world names on [[0m[1;32m/gazebo/worlds[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mResource path add service on [[0m[1;32m/gazebo/resource_paths/add[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mResource path get service on [[0m[1;32m/gazebo/resource_paths/get[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mResource path resolve service on [[0m[1;32m/gazebo/resource_paths/resolve[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mResource paths published on [[0m[1;32m/gazebo/resource_paths[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServer control service on [[0m[1;32m/server_control[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mFound no publishers on /stats, adding root stats topic[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mFound no publishers on /clock, adding root clock topic[0m[1;32m[0m
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="ramp"]/link[@name="base_footprint"]/sensor[@name="base_imu"]/gz_frame_id:/root/ramp_ws/results/v2_research/physical_robot/pick_transfer_01/robot.sdf:L418]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="ramp"]/link[@name="base_footprint"]/sensor[@name="front_lidar"]/gz_frame_id:/root/ramp_ws/results/v2_research/physical_robot/pick_transfer_01/robot.sdf:L451]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="ramp"]/link[@name="ur_wrist_3_link"]/sensor[@name="wrist_camera"]/gz_frame_id:/root/ramp_ws/results/v2_research/physical_robot/pick_transfer_01/robot.sdf:L849]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [INFO] [1798485354.375933725] [gz_ros_control]: Loading controller_manager
+[gazebo-1] [INFO] [1798485354.387956766] [controller_manager]: Using ROS clock for triggering controller manager cycles.
+[gazebo-1] [WARN] [1798485354.387990319] [controller_manager]: The resource manager is not yet initialized, will wait for the robot description to initialize it..
+[gazebo-1] [INFO] [1798485354.393042934] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[gazebo-1] [WARN] [1798485354.393083470] [gz_ros_control]: Waiting RM to load and initialize hardware...
+[gazebo-1] [INFO] [1798485354.892091725] [controller_manager]: Received robot description from topic.
+[gazebo-1] [INFO] [1798485354.892389235] [controller_manager]: Enforcing command limits is disabled. Command limits from URDF will be ignored.
+[gazebo-1] [INFO] [1798485354.896988196] [gz_ros_control]: The position_proportional_gain has been set to: 0.1
+[gazebo-1] [INFO] [1798485354.897038531] [gz_ros_control]: Loading joint: left_wheel_joint
+[gazebo-1] [INFO] [1798485354.897043480] [gz_ros_control]: 	State:
+[gazebo-1] [INFO] [1798485354.897047968] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1798485354.897051725] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1798485354.897057596] [gz_ros_control]: 	Command:
+[gazebo-1] [INFO] [1798485354.897060392] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1798485354.897076632] [gz_ros_control]: Loading joint: right_wheel_joint
+[gazebo-1] [INFO] [1798485354.897079878] [gz_ros_control]: 	State:
+[gazebo-1] [INFO] [1798485354.897082874] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1798485354.897086260] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1798485354.897089206] [gz_ros_control]: 	Command:
+[gazebo-1] [INFO] [1798485354.897091851] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1798485354.897100006] [gz_ros_control]: Loading joint: ur_shoulder_pan_joint
+[gazebo-1] [INFO] [1798485354.897102731] [gz_ros_control]: 	State:
+[gazebo-1] [INFO] [1798485354.897105527] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1798485354.897110165] [gz_ros_control]: 			 found initial value: 3.141593
+[gazebo-1] [INFO] [1798485354.897115766] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1798485354.897118571] [gz_ros_control]: 	Command:
+[gazebo-1] [INFO] [1798485354.897121266] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1798485354.897127719] [gz_ros_control]: Loading joint: ur_shoulder_lift_joint
+[gazebo-1] [INFO] [1798485354.897130584] [gz_ros_control]: 	State:
+[gazebo-1] [INFO] [1798485354.897133189] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1798485354.897135844] [gz_ros_control]: 			 found initial value: -2.000000
+[gazebo-1] [INFO] [1798485354.897138699] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1798485354.897141314] [gz_ros_control]: 	Command:
+[gazebo-1] [INFO] [1798485354.897143939] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1798485354.897149630] [gz_ros_control]: Loading joint: ur_elbow_joint
+[gazebo-1] [INFO] [1798485354.897152625] [gz_ros_control]: 	State:
+[gazebo-1] [INFO] [1798485354.897155190] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1798485354.897158537] [gz_ros_control]: 			 found initial value: 2.400000
+[gazebo-1] [INFO] [1798485354.897161392] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1798485354.897163987] [gz_ros_control]: 	Command:
+[gazebo-1] [INFO] [1798485354.897166652] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1798485354.897172743] [gz_ros_control]: Loading joint: ur_wrist_1_joint
+[gazebo-1] [INFO] [1798485354.897177362] [gz_ros_control]: 	State:
+[gazebo-1] [INFO] [1798485354.897180137] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1798485354.897182872] [gz_ros_control]: 			 found initial value: -2.000000
+[gazebo-1] [INFO] [1798485354.897185718] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1798485354.897188423] [gz_ros_control]: 	Command:
+[gazebo-1] [INFO] [1798485354.897191048] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1798485354.897196769] [gz_ros_control]: Loading joint: ur_wrist_2_joint
+[gazebo-1] [INFO] [1798485354.897199794] [gz_ros_control]: 	State:
+[gazebo-1] [INFO] [1798485354.897202359] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1798485354.897204944] [gz_ros_control]: 			 found initial value: -1.570800
+[gazebo-1] [INFO] [1798485354.897207960] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1798485354.897210484] [gz_ros_control]: 	Command:
+[gazebo-1] [INFO] [1798485354.897212979] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1798485354.897218459] [gz_ros_control]: Loading joint: ur_wrist_3_joint
+[gazebo-1] [INFO] [1798485354.897221335] [gz_ros_control]: 	State:
+[gazebo-1] [INFO] [1798485354.897224040] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1798485354.897249428] [gz_ros_control]: 			 found initial value: 0.000000
+[gazebo-1] [INFO] [1798485354.897252674] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1798485354.897255629] [gz_ros_control]: 	Command:
+[gazebo-1] [INFO] [1798485354.897258174] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1798485354.897264246] [gz_ros_control]: Loading joint: gripper_left_finger_joint
+[gazebo-1] [INFO] [1798485354.897267221] [gz_ros_control]: 	State:
+[gazebo-1] [INFO] [1798485354.897269746] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1798485354.897273233] [gz_ros_control]: 			 found initial value: 0.020000
+[gazebo-1] [INFO] [1798485354.897276328] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1798485354.897278893] [gz_ros_control]: 	Command:
+[gazebo-1] [INFO] [1798485354.897281608] [gz_ros_control]: 		 effort
+[gazebo-1] [INFO] [1798485354.897287880] [gz_ros_control]: Loading joint: gripper_right_finger_joint
+[gazebo-1] [INFO] [1798485354.897290655] [gz_ros_control]: 	State:
+[gazebo-1] [INFO] [1798485354.897293060] [gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1798485354.897295525] [gz_ros_control]: 			 found initial value: 0.020000
+[gazebo-1] [INFO] [1798485354.897298520] [gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1798485354.897301275] [gz_ros_control]: 	Command:
+[gazebo-1] [INFO] [1798485354.897303850] [gz_ros_control]: 		 effort
+[gazebo-1] [INFO] [1798485354.897366158] [gz_ros_control]: Loading sensor: base_imu
+[gazebo-1] [INFO] [1798485354.897369524] [gz_ros_control]: 	State:
+[gazebo-1] [WARN] [1798485354.897372770] [gz_ros_control]: IMU sensor 'base_imu' not found in hardware_info, skipping.
+[gazebo-1] [INFO] [1798485354.897453492] [controller_manager]: Initialize hardware 'RampSystem' 
+[gazebo-1] [WARN] [1798485354.897465244] [controller_manager.hardware_component.system.RampSystem]: Executor is not available during hardware component initialization for 'RampSystem'. Skipping node creation!
+[gazebo-1] [INFO] [1798485354.897516060] [controller_manager]: Successful initialization of hardware 'RampSystem'
+[gazebo-1] [INFO] [1798485354.897625175] [controller_manager]: Activating component 'RampSystem'.
+[gazebo-1] [INFO] [1798485354.897633611] [resource_manager]: 'configure' hardware 'RampSystem' 
+[gazebo-1] [INFO] [1798485354.897637458] [gz_ros_control]: System Successfully configured!
+[gazebo-1] [INFO] [1798485354.897641065] [resource_manager]: Successful 'configure' of hardware 'RampSystem'
+[gazebo-1] [INFO] [1798485354.897647557] [resource_manager]: 'activate' hardware 'RampSystem' 
+[gazebo-1] [INFO] [1798485354.897658809] [resource_manager]: Successful 'activate' of hardware 'RampSystem'
+[gazebo-1] [WARN] [1798485354.897721076] [controller_manager]: Component 'RampSystem' does not have read or write statistics initialized, skipping registration.
+[gazebo-1] [INFO] [1798485354.897726727] [controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...
+[gazebo-1] [INFO] [1798485355.008310714] [controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
+[gazebo-1] [INFO] [1798485355.008350249] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[gazebo-1] [INFO] [1798485355.012320185] [controller_manager]: Controller 'joint_state_broadcaster' node arguments: --ros-args --params-file /root/ramp_ws/results/v2_research/physical_robot/pick_transfer_01/controllers.yaml -p use_sim_time:=true --param use_sim_time:=true 
+[spawner-5] [INFO] [1798485355.020699114] [spawner_joint_state_broadcaster]: Loaded joint_state_broadcaster
+[gazebo-1] [INFO] [1798485355.021435430] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[gazebo-1] [INFO] [1798485355.021645917] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[gazebo-1] [INFO] [1798485355.031504753] [controller_manager]: Activating controllers: [ joint_state_broadcaster ]
+[gazebo-1] [1;33m[Wrn] [Component.hh:127] [0m[1;33mTrying to serialize component with data type [[0m[1;33mSt10shared_ptrIN3sdf3v147ElementEE[0m[1;33m], which doesn't have [0m[1;33m`operator<<`. Component will not be serialized.[0m[1;33m[0m
+[gazebo-1] [WARN] [1798485356.446782844] [gz_ros_control]:  Desired controller update period (0.01 s) is slower than the gazebo simulation period (0.001 s).
+[gazebo-1] [1;32m[Msg] [0m[1;32mOdometryPublisher publishing odometry on [[0m[1;32m/ramp/ground_truth/odom[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mOdometryPublisher publishing odometry with covariance on [[0m[1;32m/model/ramp/odometry_with_covariance[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mOdometryPublisher publishing Pose_V (TF) on [[0m[1;32m/ramp/ground_truth/tf[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mContact system publishing on [0m[1;32m/ramp/gripper/left_contact[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mContact system publishing on [0m[1;32m/ramp/gripper/right_contact[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLoading plugin [[0m[1;32mgz-rendering-ogre2[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing scene information on [[0m[1;32m/world/ramp[0m[1;32m/[0m[1;32mscene/info[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing graph information on [[0m[1;32m/world/ramp[0m[1;32m/[0m[1;32mscene/graph[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing full state on [[0m[1;32m/world/ramp[0m[1;32m/[0m[1;32mstate[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing full state (async) on [[0m[1;32m/world/ramp[0m[1;32m/[0m[1;32mstate_async[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing scene information on [[0m[1;32m/world/ramp/scene/info[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing entity deletions on [[0m[1;32m/world/ramp/scene/deletion[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing state changes on [[0m[1;32m/world/ramp/state[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing pose messages on [[0m[1;32m/world/ramp[0m[1;32m/[0m[1;32mpose/info[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing dynamic pose messages on [[0m[1;32m/world/ramp[0m[1;32m/[0m[1;32mdynamic_pose/info[0m[1;32m][0m[1;32m[0m
+[gazebo-1] amdgpu: os_same_file_description couldn't determine if two DRM fds reference the same file description.
+[gazebo-1] If they do, bad things may happen!
+[gazebo-1] [1;33m[GUI] [Wrn] [Component.hh:172] [0m[1;33mTrying to deserialize component with data type [[0m[1;33mSt10shared_ptrIN3sdf3v147ElementEE[0m[1;33m], which doesn't have [0m[1;33m`operator>>`. Component will not be deserialized.[0m[1;33m[0m
+[gazebo-1] [1;32mAdded plugin [[0m[1;32mEntity tree[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mEntityTree[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libEntityTree.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mUsing server control service [[0m[1;32m/server_control[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoading plugin [[0m[1;32mgz-rendering-ogre2[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mMove to service on [[0m[1;32m/gui/move_to[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mFollow service on [[0m[1;32m/gui/follow[0m[1;32m] (deprecated)[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mTracking topic on [[0m[1;32m/gui/track[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mTracking status topic on [[0m[1;32m/gui/currently_tracked[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mMove to pose service on [[0m[1;32m/gui/move_to/pose[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mCamera pose topic advertised on [[0m[1;32m/gui/camera/pose[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mFollow offset service on [[0m[1;32m/gui/follow/offset[0m[1;32m] (deprecated)[0m[1;32m[0m
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="ramp"]/link[@name="base_footprint"]/sensor[@name="base_imu"]/gz_frame_id:<data-string>:L433]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="ramp"]/link[@name="base_footprint"]/sensor[@name="front_lidar"]/gz_frame_id:<data-string>:L466]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="ramp"]/link[@name="ur_wrist_3_link"]/sensor[@name="wrist_camera"]/gz_frame_id:<data-string>:L872]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [INFO] [1798485356.923763467] [controller_manager]: Successfully switched controllers!
+[spawner-5] [INFO] [1798485356.934955964] [spawner_joint_state_broadcaster]: Configured and activated joint_state_broadcaster
+[gazebo-1] [INFO] [1798485356.935609855] [controller_manager]: Loading controller : 'diff_drive_controller' of type 'diff_drive_controller/DiffDriveController'
+[gazebo-1] [INFO] [1798485356.935649490] [controller_manager]: Loading controller 'diff_drive_controller'
+[gazebo-1] [INFO] [1798485356.939617773] [controller_manager]: Controller 'diff_drive_controller' node arguments: --ros-args --params-file /root/ramp_ws/results/v2_research/physical_robot/pick_transfer_01/controllers.yaml -p use_sim_time:=true --param use_sim_time:=true 
+[spawner-5] [INFO] [1798485356.954760469] [spawner_joint_state_broadcaster]: Loaded diff_drive_controller
+[gazebo-1] [INFO] [1798485356.954929848] [controller_manager]: Configuring controller: 'diff_drive_controller'
+[gazebo-1] [INFO] [1798485356.963808969] [controller_manager]: Activating controllers: [ diff_drive_controller ]
+[gazebo-1] [INFO] [1798485356.973564250] [controller_manager]: Successfully switched controllers!
+[spawner-5] [INFO] [1798485356.984303143] [spawner_joint_state_broadcaster]: Configured and activated diff_drive_controller
+[gazebo-1] [INFO] [1798485356.984789949] [controller_manager]: Loading controller : 'arm_controller' of type 'joint_trajectory_controller/JointTrajectoryController'
+[gazebo-1] [INFO] [1798485356.984830265] [controller_manager]: Loading controller 'arm_controller'
+[gazebo-1] [INFO] [1798485356.988488645] [controller_manager]: Controller 'arm_controller' node arguments: --ros-args --params-file /root/ramp_ws/results/v2_research/physical_robot/pick_transfer_01/controllers.yaml -p use_sim_time:=true --param use_sim_time:=true 
+[spawner-5] [INFO] [1798485357.004607629] [spawner_joint_state_broadcaster]: Loaded arm_controller
+[gazebo-1] [INFO] [1798485357.004900721] [controller_manager]: Configuring controller: 'arm_controller'
+[gazebo-1] [INFO] [1798485357.005120044] [arm_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[gazebo-1] [INFO] [1798485357.005152385] [arm_controller]: Command interfaces are [position] and state interfaces are [position velocity].
+[gazebo-1] [INFO] [1798485357.005186860] [arm_controller]: Using 'splines' interpolation method.
+[gazebo-1] [INFO] [1798485357.007388907] [arm_controller]: Action status changes will be monitored at 20.00 Hz.
+[gazebo-1] [INFO] [1798485357.011913958] [arm_controller]: Setting initial scaling factor to 1.000000
+[gazebo-1] [INFO] [1798485357.011941170] [arm_controller]: No scaling interface set. This controller will not read speed scaling from the hardware.
+[gazebo-1] [INFO] [1798485357.014169015] [controller_manager]: Activating controllers: [ arm_controller ]
+[gazebo-1] [INFO] [1798485357.024997637] [arm_controller]: action_execution_timeout is disabled (set to 0.0)
+[gazebo-1] [INFO] [1798485357.025086625] [controller_manager]: Successfully switched controllers!
+[spawner-5] [INFO] [1798485357.035934844] [spawner_joint_state_broadcaster]: Configured and activated arm_controller
+[gazebo-1] [INFO] [1798485357.036886275] [controller_manager]: Loading controller : 'gripper_effort_controller' of type 'effort_controllers/JointGroupEffortController'
+[gazebo-1] [INFO] [1798485357.036931931] [controller_manager]: Loading controller 'gripper_effort_controller'
+[gazebo-1] [INFO] [1798485357.039947069] [controller_manager]: Controller 'gripper_effort_controller' node arguments: --ros-args --params-file /root/ramp_ws/results/v2_research/physical_robot/pick_transfer_01/controllers.yaml -p use_sim_time:=true --param use_sim_time:=true 
+[spawner-5] [INFO] [1798485357.055721185] [spawner_joint_state_broadcaster]: Loaded gripper_effort_controller
+[gazebo-1] [INFO] [1798485357.056078908] [controller_manager]: Configuring controller: 'gripper_effort_controller'
+[gazebo-1] [INFO] [1798485357.057263790] [gripper_effort_controller]: configure successful
+[gazebo-1] [INFO] [1798485357.065326673] [controller_manager]: Activating controllers: [ gripper_effort_controller ]
+[gazebo-1] [INFO] [1798485357.074616778] [gripper_effort_controller]: activate successful
+[gazebo-1] [INFO] [1798485357.074672493] [controller_manager]: Successfully switched controllers!
+[gazebo-1] [1;33m[Wrn] [Component.hh:144] [0m[1;33mTrying to serialize component with data type [[0m[1;33mSt6vectorIdSaIdEE[0m[1;33m], which doesn't have [0m[1;33m`operator<<`. Component will not be serialized.[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Component.hh:189] [0m[1;33mTrying to deserialize component with data type [[0m[1;33mSt6vectorIdSaIdEE[0m[1;33m], which doesn't have [0m[1;33m`operator>>`. Component will not be deserialized.[0m[1;33m[0m
+[spawner-5] [INFO] [1798485357.085711091] [spawner_joint_state_broadcaster]: Configured and activated gripper_effort_controller
+[INFO] [spawner-5]: process has finished cleanly [pid 164140]
+[gazebo-1] [WARN] [1798485357.466930609] [diff_drive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [INFO] [1798485368.901946219] [controller_manager]: Received robot description from topic.
+[gazebo-1] [WARN] [1798485368.902004278] [controller_manager]: ResourceManager has already loaded a urdf and is initialized. Ignoring attempt to reload a robot description.
+[gazebo-1] [INFO] [1798485413.031670365] [arm_controller]: Received new action goal
+[gazebo-1] [INFO] [1798485413.031765424] [arm_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1798485479.888121392] [arm_controller]: Goal reached, success!
+[gazebo-1] [INFO] [1798485479.934582405] [arm_controller]: Received new action goal
+[gazebo-1] [INFO] [1798485479.934638240] [arm_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1798485488.987533561] [arm_controller]: Goal reached, success!
+[gazebo-1] [INFO] [1798485497.108992273] [arm_controller]: Received new action goal
+[gazebo-1] [INFO] [1798485497.109038019] [arm_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1798485505.612010467] [arm_controller]: Goal reached, success!
+[gazebo-1] [INFO] [1798485508.228635296] [arm_controller]: Received new action goal
+[gazebo-1] [INFO] [1798485508.228671363] [arm_controller]: Accepted new action goal
+[gazebo-1] [INFO] [1798485509.117424452] [arm_controller]: Got request to cancel goal
+[gazebo-1] [INFO] [1798485509.117459679] [arm_controller]: Canceling active action goal because cancel callback received.
