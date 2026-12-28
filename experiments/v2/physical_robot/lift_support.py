@@ -44,13 +44,32 @@ def proxy_bounds(tcp_p,tcp_q,rel_p,rel_q,size):
 
 
 def reverse_trajectory(data):
-    result=copy.deepcopy(data); points=result['joint_trajectory']['points']
+    """Reverse a near-rest lift for lowering, with explicit rest endpoints.
+
+    Only small endpoint residuals are normalised. Larger endpoint velocities
+    require replanning rather than silently changing the motion profile.
+    Interior velocities change sign; acceleration is unchanged under reversal.
+    """
+    result=copy.deepcopy(data); jt=result['joint_trajectory']; points=jt['points']
+    n=len(jt['joint_names'])
+    if n!=6 or len(points)<2: raise ValueError('Invalid lift trajectory')
     def ns(p):
         t=p['time_from_start']; return t['sec']*10**9+t['nanosec']
-    end=ns(points[-1]); start=ns(points[0]); points.reverse()
+    times=[ns(p) for p in points]
+    if times[0]<0 or any(b<=a for a,b in zip(times,times[1:])): raise ValueError('Invalid lift timestamps')
+    for key in ('velocities','accelerations'):
+        sizes={len(p.get(key,[])) for p in points}
+        if sizes not in ({0},{n}) or any(not math.isfinite(v) for p in points for v in p.get(key,[])):
+            raise ValueError('Invalid lift '+key)
+    for p in (points[0],points[-1]):
+        if any(abs(v)>.005 for v in p.get('velocities',[])):
+            raise ValueError('Lift endpoint is not near rest; replan before lowering')
+    end=times[-1]; start=times[0]; points.reverse()
     for p in points:
         t=end-ns(p)+start; p['time_from_start']={'sec':t//10**9,'nanosec':t%10**9}
         p['velocities']=[-v for v in p.get('velocities',[])]
+    for p in (points[0],points[-1]):
+        if p['velocities']: p['velocities']=[0.]*n
     return result
 
 

@@ -49,6 +49,15 @@ def trajectory_data(data,scale=2.):
     return names,out
 
 
+def lower_preflight(path):
+    names,points=trajectory_data(json.loads(path.read_text()),scale=4.)
+    if any(v!=0. for v in points[0][2]+points[-1][2]):
+        raise ValueError('Lower trajectory requires zero endpoint velocities')
+    return {'points':len(points),'duration_s':points[-1][0]/1e9,
+            'start_velocity_rad_s':points[0][2],'end_velocity_rad_s':points[-1][2],
+            'passed':True}
+
+
 def main():
     import rclpy
     from rclpy.node import Node
@@ -226,6 +235,7 @@ def main():
         report['stages'][phase].update(passed=True,samples=hold_n)
         if a.lift_simulation:
             loaded_fingers={n:state()[n][0] for n in FINGERS}; phase='lift_plan'; report['stages'][phase]=prepare_lift(node,call,live_state,manifest,run); report['stages'][phase]['passed']=True
+            report['lower_preflight']=lower_preflight(run/'lower_plan.json')
             execute('lift',run/'lift_plan.json')
             phase='lift_hold'; hold_start=now(); wait_condition(lambda:now()-hold_start>=2.5,60); report['stages'][phase]={'passed':True}
             execute('lower',run/'lower_plan.json')
