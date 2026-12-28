@@ -1,0 +1,67 @@
+{
+  "outcome": "stationary_contact_hold_pass",
+  "stages": {
+    "open": {
+      "started_sim_s": 37.36,
+      "passed": true
+    },
+    "measured_plan": {
+      "passed": true
+    },
+    "pregrasp": {
+      "started_sim_s": 41.856,
+      "start_error_rad": 2.459634600978092e-18,
+      "action_status": 4,
+      "error_code": 0,
+      "error_string": "Goal successfully reached!",
+      "endpoint_error_rad": 0.00018756011184439814,
+      "passed": true
+    },
+    "descent": {
+      "started_sim_s": 104.225,
+      "start_error_rad": 0.00018756011184439814,
+      "action_status": 4,
+      "error_code": 0,
+      "error_string": "Goal successfully reached!",
+      "endpoint_error_rad": 0.00013997110183439077,
+      "passed": true
+    },
+    "contact_close": {
+      "started_sim_s": 112.343,
+      "passed": true
+    },
+    "contact_hold": {
+      "passed": true,
+      "samples": 72
+    },
+    "release": {
+      "started_sim_s": 117.843,
+      "passed": true
+    }
+  },
+  "lift_attempted": false,
+  "attachment_used": false,
+  "simulation_only": true,
+  "open_control": "PI_plus_nominal_gravity_feedforward",
+  "arm_time_scale": 4.0,
+  "contact_message_counts": {
+    "left": 5185,
+    "right": 5183
+  },
+  "observed_contact_pairs": {
+    "left": [
+      [
+        "ramp::gripper_left_finger_link::gripper_left_finger_link_collision",
+        "target_box::link::c"
+      ]
+    ],
+    "right": [
+      [
+        "ramp::gripper_right_finger_link::gripper_right_finger_link_collision",
+        "target_box::link::c"
+      ]
+    ]
+  },
+  "command_cap_n": 3.0,
+  "limitations": "Stationary nominal simulation only. Base GT used as setup/drift check. Contact identity and freshness gate; no measured force, lift, payload transport, or independent watchdog. Stop simulator immediately after trial."
+}
