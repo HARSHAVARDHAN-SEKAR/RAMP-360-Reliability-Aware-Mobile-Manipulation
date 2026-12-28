@@ -1,0 +1,10 @@
+generated_by: ramp_benchmark
+timestamp: 2026-12-28T12:23:39
+config: src/ramp_core/config/ramp_core.yaml
+experiment: experiments/v2/heldout_kinematic.yaml
+seed: 2027
+n_scenarios: 2
+episodes_per_scenario: 1
+rows: 60
+wall_time_s: 0.51539655100000004
+threads: 16

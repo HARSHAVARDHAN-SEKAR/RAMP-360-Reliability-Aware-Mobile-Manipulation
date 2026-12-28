@@ -290,3 +290,21 @@ TEST(LookPose, PutsTheCameraAboveTheTarget)
   // Looking down: flange z axis points to -z.
   EXPECT_NEAR(flange.linear().col(2).z(), -1.0, 1e-6);
 }
+
+TEST(Clearance, ZeroMarginNoiseFindsDeterministicFeasiblePose)
+{
+  const Scenario s = simpleScenario();
+  RobotModel robot;
+  PlannerParams params;
+  NoiseModel n;
+  n.exec_sigma_xy = n.exec_sigma_yaw = 0.0;
+  ClearancePlanner planner(robot, s.scene, params, n);
+  auto a = planner.plan({s.start, s.object, s.edge});
+  auto b = planner.plan({s.start, s.object, s.edge});
+  ASSERT_TRUE(a.ok);
+  EXPECT_EQ(a.goal.x, b.goal.x);
+  EXPECT_EQ(a.goal.y, b.goal.y);
+  EXPECT_GE(a.clearance, params.execution.grasp.clearance_min);
+  EXPECT_FALSE(s.scene.baseCollides(robot, a.goal, params.base_margin));
+  EXPECT_EQ(a.est_success, -1.0); // deterministic method does not predict probabilities
+}

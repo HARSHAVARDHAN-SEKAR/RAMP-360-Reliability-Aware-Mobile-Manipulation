@@ -1,0 +1,20 @@
+# Proposed held-out kinematic protocol. Separate seed from V1 (2026).
+# Does not represent Gazebo contact or real hardware.
+seed: 2027
+noise:
+  loc_sigma_xy: 0.052
+  loc_sigma_yaw: 0.060
+  obj_sigma_xy: 0.02
+  obj_sigma_z: 0.01
+  rel_sigma: 0.005
+  exec_clip_xy: 0.25
+  exec_clip_yaw: 0.25
+n_scenarios: 20
+episodes_per_scenario: 4
+modes: [closed_loop, open_loop]
+levels:
+  - {name: low, exec_sigma_xy: 0.03, exec_sigma_yaw: 0.03}
+  - {name: moderate, exec_sigma_xy: 0.06, exec_sigma_yaw: 0.06}
+  - {name: high, exec_sigma_xy: 0.10, exec_sigma_yaw: 0.10}
+methods: [A_sequential, B_reachability, D_clearance, C_robust, C_fixed_model]
+fixed_model_level: moderate

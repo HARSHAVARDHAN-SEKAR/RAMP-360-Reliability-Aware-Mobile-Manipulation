@@ -135,6 +135,60 @@ PlanResult ReachabilityPlanner::plan(const PlanRequest & req)
   return res;
 }
 
+// Deterministic, bias-aware margin baseline. All sampled envelope points must
+// satisfy the existing geometric tests. This is NOT a continuous safety guarantee.
+PlanResult ClearancePlanner::plan(const PlanRequest & req)
+{
+  const auto t0 = Clock::now();
+  PlanResult res;
+  auto cands = scoreNominal(req);
+  res.n_candidates = static_cast<int>(cands.size());
+  const CandidateScore * best = nullptr;
+  for (auto & c : cands) {
+    if (!c.nominal_feasible) {continue;}
+    const double beta = wrapAngle(approachAngle(req.start, c.pose) - c.pose.theta);
+    const Pose2D bias(noise_.exec_bias_x + noise_.exec_bias_approach * std::cos(beta),
+      noise_.exec_bias_y + noise_.exec_bias_approach * std::sin(beta), noise_.exec_bias_yaw);
+    const double d = noise_.exec_sigma_xy;
+    const double a = noise_.exec_sigma_yaw;
+    const std::vector<Pose2D> offsets{{0,0,0},{d,0,0},{-d,0,0},{0,d,0},{0,-d,0},
+      {0,0,a},{0,0,-a}};
+    bool feasible = true;
+    double clearance = c.clearance, manip = c.manipulability;
+    for (const auto & offset : offsets) {
+      const Pose2D reached = c.pose.compose(Pose2D(bias.x + offset.x,
+        bias.y + offset.y, bias.theta + offset.theta));
+      if (scene_.baseCollides(robot_, reached, params_.base_margin)) {
+        feasible = false; break;
+      }
+      const auto check = evaluateNominal(reached, req);
+      if (!check.nominal_feasible) {feasible = false; break;}
+      clearance = std::min(clearance, check.clearance);
+      manip = std::min(manip, check.manipulability);
+    }
+    if (!feasible) {continue;}
+    ++res.n_feasible;
+    c.score = std::min(manip / params_.manip_ref, 1.0) +
+      std::min(clearance / 0.10, 1.0) - params_.nav_weight * c.nav_dist;
+    c.clearance = clearance;
+    c.manipulability = manip;
+    if (!best || c.score > best->score) {best = &c;}
+  }
+  if (best) {
+    res.ok = true;
+    res.goal = best->pose;
+    res.nav_dist = best->nav_dist;
+    res.manipulability = best->manipulability;
+    res.clearance = best->clearance;
+  } else {
+    res.rejected = true;
+    res.reason = FailReason::NoCandidate;
+  }
+  if (keep_candidates_) {res.candidates = std::move(cands);}
+  res.plan_ms = msSince(t0);
+  return res;
+}
+
 // ---------------------------------------------------------------- C: robust
 int RobustPlanner::countSuccesses(
   const Pose2D & goal, const PlanRequest & req, int first, int n) const
@@ -244,6 +298,9 @@ std::unique_ptr<Planner> makePlanner(
   }
   if (method == "reachability" || method == "B") {
     return std::make_unique<ReachabilityPlanner>(robot, scene, params);
+  }
+  if (method == "clearance" || method == "D") {
+    return std::make_unique<ClearancePlanner>(robot, scene, params, noise);
   }
   if (method == "robust" || method == "C") {
     return std::make_unique<RobustPlanner>(robot, scene, params, noise, seed);
