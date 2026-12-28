@@ -1,0 +1,18 @@
+seed: 2031
+n_scenarios: 40
+episodes_per_scenario: 6
+modes: [closed_loop, open_loop]
+noise:
+  loc_sigma_xy: 0.052
+  loc_sigma_yaw: 0.060
+  obj_sigma_xy: 0.02
+  obj_sigma_z: 0.01
+  rel_sigma: 0.005
+  exec_clip_xy: 0.25
+  exec_clip_yaw: 0.25
+levels:
+  - {name: nominal, exec_sigma_xy: 0.034, exec_sigma_yaw: 0.068, exec_bias_approach: -0.084, exec_bias_yaw: -0.014}
+  - {name: shifted, exec_sigma_xy: 0.05, exec_sigma_yaw: 0.068, exec_bias_approach: -0.111, exec_bias_yaw: -0.014}
+  - {name: severe, exec_sigma_xy: 0.10, exec_sigma_yaw: 0.12, exec_bias_approach: -0.18, exec_bias_yaw: -0.03}
+methods: [A_sequential, B_reachability, D_clearance, C_robust, C_fixed_model]
+fixed_model_level: nominal
