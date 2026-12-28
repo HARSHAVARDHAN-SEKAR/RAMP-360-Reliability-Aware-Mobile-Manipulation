@@ -1,0 +1,21 @@
+{
+  "outcome": "jaw_motion_failed",
+  "stages": {
+    "open": {
+      "passed": false,
+      "samples": 48,
+      "max_error_m": 0.002455525191780982
+    },
+    "close": {
+      "passed": false,
+      "samples": 48,
+      "max_error_m": 0.002466632107067984
+    },
+    "reopen": {
+      "passed": false,
+      "samples": 48,
+      "max_error_m": 0.002445345614571031
+    }
+  },
+  "note": "No payload lift tested; effort commands are not measured contact force."
+}
