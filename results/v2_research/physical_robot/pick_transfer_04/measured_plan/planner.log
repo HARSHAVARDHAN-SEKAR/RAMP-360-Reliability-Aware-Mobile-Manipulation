@@ -1,0 +1,31 @@
+{
+  "outcome": "nominal_pick_path_unavailable",
+  "execution_attempted": false,
+  "nominal_scene": true,
+  "measured_open_fingers_required": true,
+  "attempts": [
+    {
+      "yaw_index": 2,
+      "pregrasp_error_code": 99999,
+      "pregrasp_points": 0
+    }
+  ],
+  "requested_yaw_index": 2,
+  "base_pose_verification_only": {
+    "position_error_m": 0.0001023786031999025,
+    "yaw_error_rad": 1.9980775760597425e-05
+  },
+  "actual_finger_positions_m": {
+    "gripper_left_finger_joint": 0.01799979822864532,
+    "gripper_right_finger_joint": 0.018022598983747026
+  },
+  "scene_objects": [
+    "wall_south",
+    "wall_north",
+    "wall_west",
+    "wall_east",
+    "counter",
+    "workbench",
+    "target_box"
+  ]
+}

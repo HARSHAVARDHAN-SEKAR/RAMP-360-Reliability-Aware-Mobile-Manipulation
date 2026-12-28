@@ -1,0 +1,229 @@
+{
+  "outcome": "invalid_run",
+  "stages": {
+    "open": {
+      "started_sim_s": 33.52,
+      "passed": true
+    },
+    "measured_plan": {
+      "passed": true,
+      "selected_yaw_index": 1
+    },
+    "pregrasp": {
+      "started_sim_s": 46.246,
+      "start_error_rad": 2.751135907717876e-18,
+      "action_status": 4,
+      "error_code": 0,
+      "error_string": "Goal successfully reached!",
+      "endpoint_error_rad": 0.00017097329905135794,
+      "passed": true
+    },
+    "descent": {
+      "started_sim_s": 128.404,
+      "start_error_rad": 0.00017097329905135794,
+      "action_status": 4,
+      "error_code": 0,
+      "error_string": "Goal successfully reached!",
+      "endpoint_error_rad": 0.00014110039439962918,
+      "passed": true
+    },
+    "contact_close": {
+      "started_sim_s": 136.03,
+      "passed": true
+    },
+    "contact_hold": {
+      "passed": true,
+      "samples": 73
+    },
+    "lift_plan": {
+      "fraction": 1.0,
+      "points": 20,
+      "max_joint_step_rad": 0.0270012493133045,
+      "min_nominal_support_clearance_m": 2.220446049250313e-16,
+      "end_nominal_support_clearance_m": 0.11999999908719716,
+      "planning_proxy_only": true,
+      "allowed_support_pair": [
+        "target_box",
+        "counter"
+      ],
+      "passed": true
+    },
+    "lift": {
+      "started_sim_s": 143.119,
+      "start_error_rad": 2.220446049250313e-15,
+      "action_status": 4,
+      "error_code": 0,
+      "error_string": "Goal successfully reached!",
+      "endpoint_error_rad": 0.0001689399065663011,
+      "passed": true
+    },
+    "lift_hold": {
+      "passed": true
+    },
+    "transport": {
+      "started_sim_s": 153.067,
+      "start_error_rad": 7.435829729729448e-12
+    }
+  },
+  "lift_attempted": true,
+  "attachment_used": false,
+  "simulation_only": true,
+  "open_control": "PI_plus_nominal_gravity_feedforward",
+  "arm_time_scale": 4.0,
+  "transport_time_scale": 8.0,
+  "loaded_center_control": {
+    "enabled": true,
+    "phases": [
+      "transport",
+      "lower"
+    ],
+    "kp_n_m": 150.0,
+    "kd_ns_m": 1.0,
+    "differential_cap_n": 0.5,
+    "nominal_closing_n": 3.0,
+    "applied_samples_by_phase": {
+      "lift": 0,
+      "lift_hold": 0,
+      "transport": 94,
+      "lower": 0
+    }
+  },
+  "requested_yaw_index": null,
+  "selected_yaw_index": 1,
+  "loaded_reference_m": {
+    "gripper_left_finger_joint": -0.00012789505740500178,
+    "gripper_right_finger_joint": 0.00012864386847679117
+  },
+  "lower_preflight": {
+    "points": 20,
+    "duration_s": 7.408251572,
+    "start_velocity_rad_s": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "end_velocity_rad_s": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "passed": true
+  },
+  "transport_preflight": {
+    "points": 15,
+    "duration_s": 11.087206376,
+    "start_velocity_rad_s": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "end_velocity_rad_s": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "passed": true
+  },
+  "loaded_fault_snapshot": {
+    "phase": "transport",
+    "sim_s": 155.0,
+    "joint_stamp_s": 155.0,
+    "positions_m": {
+      "gripper_left_finger_joint": -0.0011980964124259003,
+      "gripper_right_finger_joint": 0.0012147693183561722
+    },
+    "velocities_m_s": {
+      "gripper_left_finger_joint": -0.008400995243694802,
+      "gripper_right_finger_joint": 0.0084008568590907
+    },
+    "reference_m": {
+      "gripper_left_finger_joint": -0.00012789505740500178,
+      "gripper_right_finger_joint": 0.00012864386847679117
+    },
+    "displacement": {
+      "left_m": -0.0010702013550208985,
+      "right_m": 0.001086125449879381,
+      "gap_change_m": 1.5924094858482457e-05,
+      "center_change_m": 0.0010781634024501397,
+      "max_abs_m": 0.001086125449879381
+    },
+    "bilateral": true,
+    "contacts": {
+      "left": {
+        "target_hit": true,
+        "age_sim_s": 0.0010000000000047748
+      },
+      "right": {
+        "target_hit": true,
+        "age_sim_s": 0.0010000000000047748
+      }
+    },
+    "gravity_feedforward_n": [
+      -1.5688336245284494e-07,
+      1.5688336245284494e-07
+    ],
+    "last_command_n": {
+      "left": -2.863568936323681,
+      "right": -3.136431063676319
+    },
+    "arm_positions_rad": {
+      "ur_shoulder_pan_joint": -3.588246554264312,
+      "ur_shoulder_lift_joint": -3.255713637308368,
+      "ur_elbow_joint": 1.252228392158807,
+      "ur_wrist_1_joint": -2.708903930415561,
+      "ur_wrist_2_joint": -4.71238905093926,
+      "ur_wrist_3_joint": 2.5217127435067246
+    }
+  },
+  "reason": "Loaded jaw displacement exceeds 1 mm",
+  "failed_stage": "transport",
+  "arm_cancel_requested": true,
+  "cleanup_zero_effort_requested": true,
+  "planning_proxy_requested": true,
+  "transfer_requested": true,
+  "placement_evaluation": {
+    "passed": false,
+    "reason": "placement hold not completed"
+  },
+  "lift_evaluation": {
+    "passed": true,
+    "hold_samples": 122,
+    "baseline_object_z_m": 0.7705994239340137,
+    "min_object_rise_m": 0.1184258473285229,
+    "max_object_rise_m": 0.11856357803525697,
+    "hold_vertical_range_m": 0.00013773070673406274,
+    "hold_bilateral_fraction": 1.0
+  },
+  "contact_message_counts": {
+    "left": 18532,
+    "right": 18526
+  },
+  "observed_contact_pairs": {
+    "left": [
+      [
+        "ramp::gripper_left_finger_link::gripper_left_finger_link_collision",
+        "target_box::link::c"
+      ]
+    ],
+    "right": [
+      [
+        "ramp::gripper_right_finger_link::gripper_right_finger_link_collision",
+        "target_box::link::c"
+      ]
+    ]
+  },
+  "command_cap_n": 3.5,
+  "limitations": "Stationary nominal simulation only. Base GT used as setup/drift check. Contact identity and freshness gate; no measured force, mobile-base payload transport, or independent watchdog. Planning proxy remains until simulator shutdown; no further arm motion after release. Lift mode uses a nominal MoveIt collision proxy (not a Gazebo attachment), sampled vertical clearance and offline GT scoring. Stop simulator immediately after trial."
+}

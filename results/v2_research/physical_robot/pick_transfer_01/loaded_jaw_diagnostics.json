@@ -1,0 +1,125 @@
+{
+  "reference": "Last recorded contact_hold sample; approximation of original guard reference",
+  "reference_sim_s": 130.672,
+  "reference_left_m": 2.9326111374310047e-05,
+  "reference_right_m": -2.843223010013747e-05,
+  "warning": "The original guard checked feedback before writing rows; the violating sample may be absent.",
+  "stages": {
+    "lift_plan": {
+      "samples": 76,
+      "start_sim_s": 130.692,
+      "last_sim_s": 132.231,
+      "start_displacement_m": {
+        "left_m": -8.917254606332595e-10,
+        "right_m": -8.36035182309882e-10,
+        "gap_change_m": -1.7277606429431415e-09,
+        "center_change_m": 2.7845139161688766e-11,
+        "max_abs_m": 8.917254606332595e-10
+      },
+      "max_displacement_sim_s": 132.231,
+      "max_displacement_m": {
+        "left_m": -6.995489176190288e-08,
+        "right_m": -6.463886223652456e-08,
+        "gap_change_m": -1.3459375399842743e-07,
+        "center_change_m": 2.6580147626891593e-09,
+        "max_abs_m": 6.995489176190288e-08
+      },
+      "last_displacement_m": {
+        "left_m": -6.995489176190288e-08,
+        "right_m": -6.463886223652456e-08,
+        "gap_change_m": -1.3459375399842743e-07,
+        "center_change_m": 2.6580147626891593e-09,
+        "max_abs_m": 6.995489176190288e-08
+      },
+      "last_bilateral": "True",
+      "last_object_z_m": 0.7705999943684771
+    },
+    "lift": {
+      "samples": 374,
+      "start_sim_s": 132.251,
+      "last_sim_s": 139.894,
+      "start_displacement_m": {
+        "left_m": -7.085404307327585e-08,
+        "right_m": -6.546427445671958e-08,
+        "gap_change_m": -1.3631831752999543e-07,
+        "center_change_m": 2.6948843082781322e-09,
+        "max_abs_m": 7.085404307327585e-08
+      },
+      "max_displacement_sim_s": 136.073,
+      "max_displacement_m": {
+        "left_m": -1.3598874794503066e-05,
+        "right_m": 4.7393961617355146e-05,
+        "gap_change_m": 3.379508682285208e-05,
+        "center_change_m": 3.0496418205929106e-05,
+        "max_abs_m": 4.7393961617355146e-05
+      },
+      "last_displacement_m": {
+        "left_m": 2.476029464664116e-05,
+        "right_m": 1.7181349782376264e-05,
+        "gap_change_m": 4.194164442901742e-05,
+        "center_change_m": -3.789472432132447e-06,
+        "max_abs_m": 2.476029464664116e-05
+      },
+      "last_bilateral": "True",
+      "last_object_z_m": 0.8875266395890539
+    },
+    "lift_hold": {
+      "samples": 122,
+      "start_sim_s": 139.915,
+      "last_sim_s": 142.387,
+      "start_displacement_m": {
+        "left_m": 2.4716265286721788e-05,
+        "right_m": 1.722117917948359e-05,
+        "gap_change_m": 4.193744446620538e-05,
+        "center_change_m": -3.7475430536190984e-06,
+        "max_abs_m": 2.4716265286721788e-05
+      },
+      "max_displacement_sim_s": 142.387,
+      "max_displacement_m": {
+        "left_m": 2.505596702798463e-05,
+        "right_m": 1.6362820999346022e-05,
+        "gap_change_m": 4.141878802733065e-05,
+        "center_change_m": -4.346573014319303e-06,
+        "max_abs_m": 2.505596702798463e-05
+      },
+      "last_displacement_m": {
+        "left_m": 2.505596702798463e-05,
+        "right_m": 1.6362820999346022e-05,
+        "gap_change_m": 4.141878802733065e-05,
+        "center_change_m": -4.346573014319303e-06,
+        "max_abs_m": 2.505596702798463e-05
+      },
+      "last_bilateral": "True",
+      "last_object_z_m": 0.8876455060551458
+    },
+    "transport": {
+      "samples": 40,
+      "start_sim_s": 142.407,
+      "last_sim_s": 143.204,
+      "start_displacement_m": {
+        "left_m": 2.5064344522352625e-05,
+        "right_m": 1.635024403592807e-05,
+        "gap_change_m": 4.141458855828069e-05,
+        "center_change_m": -4.357050243212278e-06,
+        "max_abs_m": 2.5064344522352625e-05
+      },
+      "max_displacement_sim_s": 143.204,
+      "max_displacement_m": {
+        "left_m": -0.0009388716595283763,
+        "right_m": 0.0009801182363408682,
+        "gap_change_m": 4.124657681249186e-05,
+        "center_change_m": 0.0009594949479346223,
+        "max_abs_m": 0.0009801182363408682
+      },
+      "last_displacement_m": {
+        "left_m": -0.0009388716595283763,
+        "right_m": 0.0009801182363408682,
+        "gap_change_m": 4.124657681249186e-05,
+        "center_change_m": 0.0009594949479346223,
+        "max_abs_m": 0.0009801182363408682
+      },
+      "last_bilateral": "True",
+      "last_object_z_m": 0.8876455116053907
+    }
+  }
+}

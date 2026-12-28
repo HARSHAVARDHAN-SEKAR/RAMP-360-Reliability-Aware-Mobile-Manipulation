@@ -14,6 +14,7 @@ from pathlib import Path
 import subprocess
 import xml.etree.ElementTree as ET
 import yaml
+from support_touchdown import configure_sensor, SUPPORT_CONFIG
 
 SIDES = ('left', 'right')
 JOINTS = [f'gripper_{s}_finger_joint' for s in SIDES]
@@ -114,23 +115,31 @@ def main():
     from ament_index_python.packages import get_package_share_directory as share
     p = argparse.ArgumentParser(); p.add_argument('--out',type=Path,required=True)
     p.add_argument('--scenario',choices=['demo_open','demo_clutter','demo_overhead'],default='demo_open')
-    a=p.parse_args(); out=a.out.resolve(); out.mkdir(parents=True,exist_ok=False)
+    p.add_argument('--support-touchdown',action='store_true',help='Instrument demo_open counter contact')
+    a=p.parse_args()
+    if a.support_touchdown and a.scenario!='demo_open': p.error('Touchdown is commissioned only for demo_open')
+    out=a.out.resolve(); out.mkdir(parents=True,exist_ok=False)
     gz=Path(share('ramp_gazebo')); desc=Path(share('ramp_description')); control=Path(share('ramp_control'))
     resources=os.pathsep.join([str(Path(share('ur_description')).parent),str(desc.parent),str(gz/'models'),os.environ.get('GZ_SIM_RESOURCE_PATH','')])
     env=dict(os.environ,GZ_SIM_RESOURCE_PATH=resources)
     config=effort_controllers(yaml.safe_load((control/'config/controllers.yaml').read_text()))
     (out/'controllers.yaml').write_text(yaml.safe_dump(config,sort_keys=False))
-    (out/'bridge.yaml').write_text(yaml.safe_dump(contact_bridge(yaml.safe_load((gz/'config/bridge.yaml').read_text())),sort_keys=False))
+    bridge=contact_bridge(yaml.safe_load((gz/'config/bridge.yaml').read_text()))
+    world=contact_world(ET.parse(gz/'worlds'/f'{a.scenario}.sdf').getroot())
+    if a.support_touchdown: configure_sensor(world,bridge)
+    (out/'bridge.yaml').write_text(yaml.safe_dump(bridge,sort_keys=False))
     raw=subprocess.run(['xacro',str(desc/'urdf/ramp.urdf.xacro'),'sim:=true',f'controllers_file:={out / "controllers.yaml"}'],check=True,capture_output=True,text=True,env=env,timeout=60)
     write_xml(effort_urdf(ET.fromstring(raw.stdout)),out/'robot.urdf')
     converted=subprocess.run(['gz','sdf','-p',str(out/'robot.urdf')],check=True,capture_output=True,text=True,env=env,timeout=60)
     (out/'conversion.log').write_text(raw.stderr+converted.stderr)
     sdf,names=contact_sdf(ET.fromstring(converted.stdout)); write_xml(sdf,out/'robot.sdf')
-    write_xml(contact_world(ET.parse(gz/'worlds'/f'{a.scenario}.sdf').getroot()),out/'world.sdf')
+    write_xml(world,out/'world.sdf')
     start=yaml.safe_load((gz/'scenarios'/f'{a.scenario}.yaml').read_text())['start']
     for path in (out/'robot.sdf',out/'world.sdf'):
         subprocess.run(['gz','sdf','-k',str(path)],check=True,env=env,timeout=60)
-    (out/'manifest.json').write_text(json.dumps({'scenario':a.scenario,'start':start,'collision_names':names,'effort_limit_n':LIMIT,'joint_lower_m':LOWER,'joint_upper_m':UPPER,'mode':'full_robot_gripper_commissioning_no_mission'},indent=2)+'\n')
+    manifest={'scenario':a.scenario,'start':start,'collision_names':names,'effort_limit_n':LIMIT,'joint_lower_m':LOWER,'joint_upper_m':UPPER,'mode':'full_robot_gripper_commissioning_no_mission'}
+    if a.support_touchdown: manifest['support_contact']=SUPPORT_CONFIG.copy()
+    (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     print(f'Prepared {out}\nFinger collision names: {names}')
 
 if __name__=='__main__': main()

@@ -4,14 +4,18 @@
 """Plan-only variant using measured open jaws held by a separate commissioning process."""
 import argparse
 import copy
+import hashlib
 import json
 import math
 from pathlib import Path
 import time
+import xml.etree.ElementTree as ET
 
 FINGERS=['gripper_left_finger_joint','gripper_right_finger_joint']
 ARM=['ur_'+n+'_joint' for n in ('shoulder_pan','shoulder_lift','elbow','wrist_1','wrist_2','wrist_3')]
 FRAME='base_footprint'
+REFERENCE_JOINT_TOL_RAD=.0001
+REFERENCE_PLANNING_TIME_S=20.
 
 
 def top_down_quaternion(yaw):
@@ -37,6 +41,93 @@ def trajectory_ok(traj):
             and len(jt.points)>=2 and all(len(p.positions)==len(ARM) and all(map(math.isfinite,p.positions)) for p in jt.points))
 
 
+def yaw_candidates(index=None):
+    """Default search or a single explicitly requested orientation; no fallback."""
+    if index is None:
+        return tuple(range(4))
+    if type(index) is not int or index not in range(4):
+        raise ValueError('Pick yaw index must be 0, 1, 2 or 3')
+    return (index,)
+
+
+def pregrasp_attempts(index=None, use_reference=False):
+    candidates=yaw_candidates(index)
+    if not use_reference:
+        return tuple((k,'pose',8.) for k in candidates)
+    if index is None:
+        raise ValueError('Reference pregrasp requires an explicit yaw index')
+    # Two bounded joint-goal requests and one same-yaw pose-goal fallback.
+    return ((index,'reference_joint',REFERENCE_PLANNING_TIME_S),
+            (index,'reference_joint',REFERENCE_PLANNING_TIME_S),
+            (index,'pose',REFERENCE_PLANNING_TIME_S))
+
+
+def geometry_hash(urdf):
+    # The Gazebo plugin contains a run-specific controllers.yaml path.
+    # Compare the link/joint model used for kinematics and collision checks.
+    root=ET.parse(urdf).getroot()
+    model=ET.Element('robot',{'name':root.get('name','')})
+    for child in root:
+        if child.tag in ('link','joint'):
+            model.append(copy.deepcopy(child))
+    canonical=ET.canonicalize(ET.tostring(model,encoding='unicode'),strip_text=True)
+    return hashlib.sha256(canonical.encode()).hexdigest()
+
+
+def read_reference_pregrasp(reference_run, current_run, index):
+    """Import only six endpoint joint values, never a saved executable path."""
+    pregrasp_attempts(index,True)
+    reference_run=Path(reference_run).resolve()
+    current_run=Path(current_run).resolve()
+    if reference_run==current_run:
+        raise ValueError('Reference run must be a different completed run')
+    reference_manifest=json.loads((reference_run/'manifest.json').read_text())
+    current_manifest=json.loads((current_run/'manifest.json').read_text())
+    keys=('scenario','mode','start','geometry','collision_names','effort_limit_n',
+          'joint_lower_m','joint_upper_m')
+    if any(key not in reference_manifest or key not in current_manifest or
+           reference_manifest[key]!=current_manifest[key] for key in keys):
+        raise ValueError('Reference scenario, geometry or base pose does not match')
+    if reference_manifest['mode']!='stationary_pick_plan_only':
+        raise ValueError('Wrong reference run mode')
+    ref_hash=geometry_hash(reference_run/'robot.urdf')
+    if ref_hash!=geometry_hash(current_run/'robot.urdf'):
+        raise ValueError('Reference robot kinematics or collision geometry differs')
+    plan_dir=reference_run/'measured_plan'
+    plan=json.loads((plan_dir/'pick_plan_report.json').read_text())
+    execution=json.loads((reference_run/'approach_report.json').read_text())
+    if (plan.get('outcome')!='nominal_pick_path_planned' or
+        type(plan.get('selected_yaw_index')) is not int or plan['selected_yaw_index']!=index or
+        type(execution.get('selected_yaw_index')) is not int or execution['selected_yaw_index']!=index or
+        execution.get('simulation_only') is not True or
+        not all(execution.get('stages',{}).get(k,{}).get('passed') is True
+                for k in ('pregrasp','descent'))):
+        raise ValueError('Reference pregrasp and descent were not successfully executed at this yaw')
+    path=plan_dir/f'pregrasp_plan_{index}.json'
+    data=path.read_bytes()
+    jt=json.loads(data)['joint_trajectory']
+    names=jt['joint_names']; points=jt['points']
+    if (len(names)!=len(ARM) or set(names)!=set(ARM) or len(points)<2 or
+        len(points[-1]['positions'])!=len(ARM) or
+        not all(map(math.isfinite,points[-1]['positions']))):
+        raise ValueError('Invalid reference arm endpoint')
+    q=dict(zip(names,points[-1]['positions']))
+    root=ET.parse(current_run/'robot.urdf').getroot()
+    for name,value in q.items():
+        limit=root.find(f"joint[@name='{name}']/limit")
+        if limit is None or not float(limit.get('lower'))<=value<=float(limit.get('upper')):
+            raise ValueError('Reference endpoint outside joint limits: '+name)
+    return {'run':str(reference_run),'yaw_index':index,'robot_geometry_sha256':ref_hash,
+            'source_plan_sha256':hashlib.sha256(data).hexdigest(),
+            'joint_goal_rad':{name:q[name] for name in ARM}}
+
+
+def pose_constraints_valid(response):
+    # Require explicit evaluation of both the position and orientation constraint.
+    results=response.constraint_result
+    return bool(response.valid and len(results)==2 and all(r.result for r in results))
+
+
 def main():
     import rclpy
     from rclpy.node import Node
@@ -47,13 +138,15 @@ def main():
     from rosgraph_msgs.msg import Clock
     from geometry_msgs.msg import Pose
     from shape_msgs.msg import SolidPrimitive
-    from moveit_msgs.msg import CollisionObject, Constraints, PositionConstraint, OrientationConstraint, RobotState
+    from moveit_msgs.msg import CollisionObject, Constraints, PositionConstraint, OrientationConstraint, JointConstraint, RobotState
     from moveit_msgs.srv import ApplyPlanningScene, GetMotionPlan, GetCartesianPath, GetStateValidity
-    p=argparse.ArgumentParser(); p.add_argument('--run',type=Path,required=True); a=p.parse_args(); run=a.run.resolve()
+    p=argparse.ArgumentParser(); p.add_argument('--run',type=Path,required=True); p.add_argument('--pick-yaw-index',type=int,choices=range(4),default=None); p.add_argument('--reference-pregrasp-run',type=Path,help='Use a previously executed endpoint as a fresh joint-space planning goal'); a=p.parse_args(); run=a.run.resolve()
+    if a.reference_pregrasp_run is not None and a.pick_yaw_index is None: p.error('Reference pregrasp requires --pick-yaw-index')
     manifest=json.loads((run/'manifest.json').read_text())
     if manifest['mode']!='stationary_pick_plan_only': p.error('Wrong manifest mode')
     if (run/'pick_plan_report.json').exists(): p.error('Use a fresh run directory')
-    geom=manifest['geometry']; base=manifest['start']; report={'outcome':'invalid_run','execution_attempted':False,'nominal_scene':True,'measured_open_fingers_required':True,'attempts':[]}
+    geom=manifest['geometry']; base=manifest['start']; report={'outcome':'invalid_run','execution_attempted':False,'nominal_scene':True,'measured_open_fingers_required':True,'attempts':[],'requested_yaw_index':a.pick_yaw_index,
+        'reference_pregrasp_requested':a.reference_pregrasp_run is not None}
     rclpy.init(); node=Node('ramp_measured_pick_plan')
     latest={}
     def capture(key):
@@ -82,6 +175,10 @@ def main():
             raise TypeError(type(x).__name__)
         path.write_text(json.dumps(message_to_ordereddict(msg),indent=2,default=default,allow_nan=False)+'\n')
     try:
+        ref=None
+        if a.reference_pregrasp_run is not None:
+            ref=read_reference_pregrasp(a.reference_pregrasp_run,run.parent,a.pick_yaw_index)
+            report['reference_pregrasp']=ref
         deadline=time.monotonic()+30
         while time.monotonic()<deadline and rclpy.ok():
             rclpy.spin_once(node,timeout_sec=.05)
@@ -116,16 +213,42 @@ def main():
         valid=GetStateValidity.Request(); valid.robot_state=state; valid.group_name=''
         if not call(GetStateValidity,'/check_state_validity',valid).valid: raise RuntimeError('Measured open-gripper start state in collision or invalid')
         report['scene_objects']=[b['name'] for b in geom['boxes']]
-        for k in range(4):
+        reference_valid=None
+        for k,strategy,planning_time in pregrasp_attempts(a.pick_yaw_index,ref is not None):
             yaw=geom['tool_yaw']+k*math.pi/2; pre=pose(geom['pregrasp'],yaw,True); grasp=pose(geom['grasp'],yaw,True)
-            req=GetMotionPlan.Request(); m=req.motion_plan_request; m.group_name='arm'; m.start_state=state; m.num_planning_attempts=3; m.allowed_planning_time=8.; m.max_velocity_scaling_factor=.15; m.max_acceleration_scaling_factor=.15
+            req=GetMotionPlan.Request(); m=req.motion_plan_request; m.group_name='arm'; m.start_state=state; m.num_planning_attempts=3; m.allowed_planning_time=planning_time; m.max_velocity_scaling_factor=.15; m.max_acceleration_scaling_factor=.15
             c=Constraints(); pc=PositionConstraint(); pc.header.frame_id=FRAME; pc.link_name='tcp_link'; pc.weight=1.
             sphere=SolidPrimitive(); sphere.type=SolidPrimitive.SPHERE; sphere.dimensions=[.004]
             pc.constraint_region.primitives=[sphere]; pc.constraint_region.primitive_poses=[pre]
             oc=OrientationConstraint(); oc.header.frame_id=FRAME; oc.link_name='tcp_link'; oc.orientation=pre.orientation; oc.absolute_x_axis_tolerance=.025; oc.absolute_y_axis_tolerance=.025; oc.absolute_z_axis_tolerance=.025; oc.weight=1.
             c.position_constraints=[pc]; c.orientation_constraints=[oc]; m.goal_constraints=[c]
+            entry={'yaw_index':k,'strategy':strategy,'attempt':len(report['attempts'])+1,
+                   'allowed_planning_time_s':planning_time}
+            report['attempts'].append(entry)
+            if strategy=='reference_joint':
+                q=ref['joint_goal_rad']
+                if reference_valid is None:
+                    seed=copy.deepcopy(state)
+                    seed.joint_state.position=endpoint_state(list(state.joint_state.name),
+                        list(state.joint_state.position),list(q),list(q.values()))
+                    check=GetStateValidity.Request(); check.robot_state=seed
+                    check.group_name=''; check.constraints=c
+                    reference_valid=pose_constraints_valid(call(GetStateValidity,'/check_state_validity',check))
+                    report['reference_endpoint_collision_and_pose_valid']=reference_valid
+                if not reference_valid:
+                    entry['skipped']='Reference endpoint failed current pose or collision constraints'
+                    continue
+                goal=Constraints()
+                for name in ARM:
+                    jc=JointConstraint(); jc.joint_name=name; jc.position=q[name]
+                    jc.tolerance_above=REFERENCE_JOINT_TOL_RAD; jc.tolerance_below=REFERENCE_JOINT_TOL_RAD
+                    jc.weight=1.; goal.joint_constraints.append(jc)
+                m.goal_constraints=[goal]
+            started=time.monotonic()
             res=call(GetMotionPlan,'/plan_kinematic_path',req).motion_plan_response
-            entry={'yaw_index':k,'pregrasp_error_code':res.error_code.val,'pregrasp_points':len(res.trajectory.joint_trajectory.points)}; report['attempts'].append(entry)
+            entry.update(pregrasp_error_code=res.error_code.val,
+                         pregrasp_points=len(res.trajectory.joint_trajectory.points),
+                         service_elapsed_wall_s=time.monotonic()-started)
             if res.error_code.val!=1 or not trajectory_ok(res.trajectory): continue
             entry['pregrasp_start_error_rad']=start_error(state.joint_state.name,state.joint_state.position,res.trajectory)
             if entry['pregrasp_start_error_rad']>.05: continue
@@ -134,7 +257,22 @@ def main():
             valid.robot_state=end
             if not call(GetStateValidity,'/check_state_validity',valid).valid: entry['pregrasp_endpoint_valid']=False; continue
             entry['pregrasp_endpoint_valid']=True
-            write_msg(run/f'pregrasp_plan_{k}.json',res.trajectory)
+            if ref is not None:
+                # A joint-goal planner need not satisfy the original TCP pose.
+                # Explicitly recheck the original pose constraints at the new endpoint.
+                check=GetStateValidity.Request(); check.robot_state=end
+                check.group_name=''; check.constraints=c
+                entry['pregrasp_pose_constraints_valid']=pose_constraints_valid(call(GetStateValidity,'/check_state_validity',check))
+                if not entry['pregrasp_pose_constraints_valid']: continue
+            if strategy=='reference_joint':
+                actual=dict(zip(jt.joint_names,jt.points[-1].positions))
+                entry['reference_endpoint_error_rad']=max(abs(actual[n]-q[n]) for n in ARM)
+                if entry['reference_endpoint_error_rad']>REFERENCE_JOINT_TOL_RAD+1e-8: continue
+            # Keep each candidate separate; only publish canonical paths as a pair.
+            if ref is not None:
+                write_msg(run/f"pregrasp_candidate_{entry['attempt']}_{k}.json",res.trajectory)
+            else:
+                write_msg(run/f'pregrasp_plan_{k}.json',res.trajectory)
             cart=GetCartesianPath.Request(); cart.header.frame_id=FRAME; cart.start_state=end; cart.group_name='arm'; cart.link_name='tcp_link'; cart.waypoints=[grasp]; cart.max_step=.005; cart.avoid_collisions=True; cart.jump_threshold=2.
             if hasattr(cart,'revolute_jump_threshold'): cart.revolute_jump_threshold=.20
             if hasattr(cart,'max_velocity_scaling_factor'): cart.max_velocity_scaling_factor=.10; cart.max_acceleration_scaling_factor=.10
@@ -151,8 +289,11 @@ def main():
             valid.robot_state=copy.deepcopy(end); valid.robot_state.joint_state.position=endpoint_state(list(end.joint_state.name),list(end.joint_state.position),list(path.joint_names),list(path.points[-1].positions))
             if not call(GetStateValidity,'/check_state_validity',valid).valid: entry['descent_endpoint_valid']=False; continue
             entry['descent_endpoint_valid']=True
+            if ref is not None:
+                write_msg(run/f'pregrasp_plan_{k}.json',res.trajectory)
             write_msg(run/f'descent_plan_{k}.json',desc.solution)
-            report.update(outcome='nominal_pick_path_planned',selected_yaw_index=k); break
+            report.update(outcome='nominal_pick_path_planned',selected_yaw_index=k,
+                          selected_pregrasp_strategy=strategy); break
         else: report['outcome']='nominal_pick_path_unavailable'
     except (Exception,KeyboardInterrupt) as exc:
         report['reason']=str(exc) or 'interrupted'

@@ -124,7 +124,7 @@ def proxy_status(scene, expected_world):
     return {'world_objects':world,'target_proxy_count':len(attached),'target_proxy_link_ok':link_ok,'touch_links_ok':touch_ok,'support_pair_allowed':allowed,'missing_world_objects':missing,'passed':bool(link_ok and touch_ok and allowed and not missing and 'target_box' not in world)}
 
 
-def prepare_lift(node,call,live_state,manifest,run):
+def prepare_lift(node,call,live_state,manifest,run,transfer=False):
     """Plan and check a vertical path using a nominal attached planning proxy.
     Caller maintains grip, monitors contact, and aborts on loss during every call.
     Temporary support allowance is only for target_box/counter, with a separate
@@ -194,4 +194,43 @@ def prepare_lift(node,call,live_state,manifest,run):
         raise TypeError(type(x).__name__)
     data=json.loads(json.dumps(message_to_ordereddict(res.solution),default=default,allow_nan=False))
     for filename,d in [('lift_plan.json',data),('lower_plan.json',reverse_trajectory(data))]: (run/filename).write_text(json.dumps(d,indent=2)+'\n')
+    if transfer:
+        from transport_support import transfer_goal, check_transfer_point
+        delta, target_map = transfer_goal(manifest)
+        # Plan both loaded segments before lifting. The payload proxy stays in
+        # MoveIt, and the caller maintains physical grip during these calls.
+        future=copy.deepcopy(end[2]); future.joint_state.velocity=[0.]*len(future.joint_state.name)
+        future.is_diff=True
+        high=p0+np.array([0.,0.,LIFT_M]); shifted=high+delta
+        segments={}
+        for name,begin_xyz,end_xyz in [('transport',high,shifted),('lower',shifted,p0+delta)]:
+            target=copy.deepcopy(tcp)
+            target.position.x,target.position.y,target.position.z=map(float,end_xyz)
+            cart.start_state=future; cart.waypoints=[target]
+            rr=call(GetCartesianPath,'/compute_cartesian_path',cart)
+            if rr.error_code.val!=1 or not math.isfinite(rr.fraction) or rr.fraction<.999 or not trajectory_ok(rr.solution):
+                raise RuntimeError('Incomplete loaded '+name+' plan')
+            if start_error(future.joint_state.name,future.joint_state.position,rr.solution)>.008:
+                raise RuntimeError(name+' start mismatch')
+            path2=rr.solution.joint_trajectory
+            step=max(abs(b-a) for p,q in zip(path2.points,path2.points[1:]) for a,b in zip(p.positions,q.positions))
+            if step>.20: raise RuntimeError('Excessive '+name+' joint step')
+            previous=-math.inf; min_clearance=math.inf
+            for i,point in enumerate(path2.points):
+                test=copy.deepcopy(future)
+                test.joint_state.position=endpoint_state(list(future.joint_state.name),list(future.joint_state.position),list(path2.joint_names),list(point.positions))
+                v=GetStateValidity.Request(); v.robot_state=test
+                if not call(GetStateValidity,'/check_state_validity',v).valid: raise RuntimeError(name+' waypoint in collision')
+                pp,qq=pose_array(fk(test)); center,bottom=proxy_bounds(pp,qq,rel_p,rel_q,box['size'])
+                if abs(np.dot(qq,q0))<math.cos(.025/2): raise RuntimeError(name+' orientation deviation')
+                previous=check_transfer_point(pp,center,bottom,begin_xyz,end_xyz,box,counter,support_z,name,previous,i==len(path2.points)-1)
+                min_clearance=min(min_clearance,bottom-support_z)
+            future=copy.deepcopy(test)
+            raw=json.loads(json.dumps(message_to_ordereddict(rr.solution),default=default,allow_nan=False))
+            # Double reversal retains order and timing, normalising only small
+            # endpoint velocity residuals using the existing tested guard.
+            rest=reverse_trajectory(reverse_trajectory(raw))
+            (run/(name+'_plan.json')).write_text(json.dumps(rest,indent=2)+'\n')
+            segments[name]={'fraction':float(rr.fraction),'points':len(path2.points),'max_joint_step_rad':step,'min_nominal_support_clearance_m':min_clearance}
+        (run/'transfer_plan_report.json').write_text(json.dumps({'target_map_m':target_map,'delta_base_m':delta.tolist(),'segments':segments,'planning_proxy_only':True},indent=2)+'\n')
     return {'fraction':float(res.fraction),'points':len(path.points),'max_joint_step_rad':jump,'min_nominal_support_clearance_m':minimum,'end_nominal_support_clearance_m':end[1]-support_z,'planning_proxy_only':True,'allowed_support_pair':['target_box','counter']}
