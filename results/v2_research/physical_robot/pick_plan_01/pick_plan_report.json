@@ -1,0 +1,39 @@
+{
+  "outcome": "nominal_pick_path_planned",
+  "execution_attempted": false,
+  "nominal_scene": true,
+  "hypothetical_open_fingers_m": 0.018,
+  "attempts": [
+    {
+      "yaw_index": 0,
+      "pregrasp_error_code": 1,
+      "pregrasp_points": 90,
+      "pregrasp_start_error_rad": 0.0,
+      "pregrasp_endpoint_valid": true,
+      "descent_fraction": 1.0,
+      "descent_error_code": 1,
+      "descent_points": 21,
+      "descent_start_error_rad": 0.0,
+      "max_descent_joint_step_rad": 0.028421035751012402,
+      "descent_endpoint_valid": true
+    }
+  ],
+  "base_pose_verification_only": {
+    "position_error_m": 5.475658129295188e-05,
+    "yaw_error_rad": 4.926725405418608e-06
+  },
+  "actual_finger_positions_m": {
+    "gripper_left_finger_joint": 0.02000000000000032,
+    "gripper_right_finger_joint": -0.0060000000000003184
+  },
+  "scene_objects": [
+    "wall_south",
+    "wall_north",
+    "wall_west",
+    "wall_east",
+    "counter",
+    "workbench",
+    "target_box"
+  ],
+  "selected_yaw_index": 0
+}
