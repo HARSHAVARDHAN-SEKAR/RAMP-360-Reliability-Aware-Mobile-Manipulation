@@ -1,0 +1,70 @@
+{
+  "outcome": "invalid_run",
+  "stages": {
+    "open": {
+      "started_sim_s": 68.841,
+      "passed": true
+    },
+    "measured_plan": {
+      "passed": true
+    },
+    "pregrasp": {
+      "started_sim_s": 80.445,
+      "start_error_rad": 5.015790300430773e-19,
+      "action_status": 4,
+      "error_code": 0,
+      "error_string": "Goal successfully reached!",
+      "endpoint_error_rad": 0.00021348763215733868,
+      "passed": true
+    },
+    "descent": {
+      "started_sim_s": 143.976,
+      "start_error_rad": 0.00021348763215733868,
+      "action_status": 4,
+      "error_code": 0,
+      "error_string": "Goal successfully reached!",
+      "endpoint_error_rad": 0.0001763633143549992,
+      "passed": true
+    },
+    "contact_close": {
+      "started_sim_s": 152.091,
+      "passed": true
+    },
+    "contact_hold": {
+      "passed": true,
+      "samples": 74
+    }
+  },
+  "lift_attempted": false,
+  "attachment_used": false,
+  "simulation_only": true,
+  "open_control": "PI_plus_nominal_gravity_feedforward",
+  "arm_time_scale": 4.0,
+  "reason": "Planning proxy rejected",
+  "failed_stage": "lift_plan",
+  "planning_proxy_requested": true,
+  "lift_evaluation": {
+    "passed": false,
+    "reason": "insufficient fresh object telemetry"
+  },
+  "contact_message_counts": {
+    "left": 5144,
+    "right": 5135
+  },
+  "observed_contact_pairs": {
+    "left": [
+      [
+        "ramp::gripper_left_finger_link::gripper_left_finger_link_collision",
+        "target_box::link::c"
+      ]
+    ],
+    "right": [
+      [
+        "ramp::gripper_right_finger_link::gripper_right_finger_link_collision",
+        "target_box::link::c"
+      ]
+    ]
+  },
+  "command_cap_n": 3.0,
+  "limitations": "Stationary nominal simulation only. Base GT used as setup/drift check. Contact identity and freshness gate; no measured force, payload transport, or independent watchdog. Lift mode uses a nominal MoveIt collision proxy (not a Gazebo attachment), sampled vertical clearance and offline GT scoring. Stop simulator immediately after trial."
+}

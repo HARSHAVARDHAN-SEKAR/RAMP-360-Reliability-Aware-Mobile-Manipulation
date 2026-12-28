@@ -2,7 +2,7 @@
 # Copyright 2026 Harshavardhan Coimbatore Sekar
 # SPDX-License-Identifier: Apache-2.0
 """Simulation only. Open, replan, execute arm approach, contact hold, release.
-No lift, no attachment, no navigation. Stop simulator after this test.
+Optional vertical lift/lower with a MoveIt-only proxy. No Gazebo attachment or navigation. Stop simulator after this test.
 """
 import argparse
 import csv
@@ -16,6 +16,7 @@ import time
 from probe import ramp_target
 from jaw_gravity import FingerGravity, GravityPI
 from plan_pick import ARM, FINGERS
+from lift_support import prepare_lift, score_lift
 
 OPEN=.018
 OPEN_TOL=.0005
@@ -48,6 +49,15 @@ def trajectory_data(data,scale=2.):
     return names,out
 
 
+def lower_preflight(path):
+    names,points=trajectory_data(json.loads(path.read_text()),scale=4.)
+    if any(v!=0. for v in points[0][2]+points[-1][2]):
+        raise ValueError('Lower trajectory requires zero endpoint velocities')
+    return {'points':len(points),'duration_s':points[-1][0]/1e9,
+            'start_velocity_rad_s':points[0][2],'end_velocity_rad_s':points[-1][2],
+            'passed':True}
+
+
 def main():
     import rclpy
     from rclpy.node import Node
@@ -64,7 +74,7 @@ def main():
     from ros_gz_interfaces.msg import Contacts
     from moveit_msgs.srv import GetStateValidity
     from moveit_msgs.msg import RobotState
-    p=argparse.ArgumentParser(); p.add_argument('--run',type=Path,required=True); p.add_argument('--execute-simulation',action='store_true'); a=p.parse_args()
+    p=argparse.ArgumentParser(); p.add_argument('--run',type=Path,required=True); p.add_argument('--execute-simulation',action='store_true'); p.add_argument('--lift-simulation',action='store_true'); a=p.parse_args()
     if not a.execute_simulation: p.error('Explicit --execute-simulation required; simulation only')
     run=a.run.resolve(); manifest=json.loads((run/'manifest.json').read_text())
     if manifest['mode']!='stationary_pick_plan_only': p.error('Use prepare_pick.py')
@@ -73,7 +83,7 @@ def main():
     plan_dir=run/'measured_plan'; plan_dir.mkdir(); shutil.copyfile(run/'manifest.json',plan_dir/'manifest.json')
     rclpy.init(); node=Node('ramp_stationary_approach_contact')
     latest={}; contacts={s:(-math.inf,False) for s in SIDES}; pairs={s:set() for s in SIDES}; counts={s:0 for s in SIDES}; unexpected={s:False for s in SIDES}
-    rows=[]; report={'outcome':'invalid_run','stages':{},'lift_attempted':False,'attachment_used':False,'simulation_only':True,'open_control':'PI_plus_nominal_gravity_feedforward','arm_time_scale':4.0}; phase='startup'; clock_prev=None; clock_wall=time.monotonic(); last_state=None; last_send=-math.inf; regs=[]; initial=[]; phase_start=0.; mode='open'; handle=None; pending=None; child=None
+    rows=[]; report={'outcome':'invalid_run','stages':{},'lift_attempted':False,'attachment_used':False,'simulation_only':True,'open_control':'PI_plus_nominal_gravity_feedforward','arm_time_scale':4.0}; phase='startup'; clock_prev=None; clock_wall=time.monotonic(); last_state=None; last_send=-math.inf; regs=[]; initial=[]; phase_start=0.; mode='open'; handle=None; pending=None; child=None; baseline_z=math.nan; loaded_fingers=None
     def sec(t): return t.sec+t.nanosec*1e-9
     def capture(k): return lambda m: latest.update({k:(m,time.monotonic())})
     def on_contact(side,m):
@@ -82,6 +92,7 @@ def main():
         if any(not x for x in hit): unexpected[side]=True
         contacts[side]=(sec(latest['clock'][0].clock) if 'clock' in latest else -math.inf,any(hit))
     subs=[node.create_subscription(Clock,'/clock',capture('clock'),qos_profile_sensor_data),node.create_subscription(JointState,'/joint_states',capture('joints'),qos_profile_sensor_data),node.create_subscription(Odometry,'/ramp/ground_truth/odom',capture('base'),qos_profile_sensor_data)]
+    if a.lift_simulation: subs.append(node.create_subscription(Odometry,'/ramp/ground_truth/object',capture('object'),qos_profile_sensor_data))
     for side in SIDES: subs.append(node.create_subscription(Contacts,f'/ramp/gripper/{side}_contact',lambda m,s=side:on_contact(s,m),qos_profile_sensor_data))
     pub=node.create_publisher(Float64MultiArray,'/gripper_effort_controller/commands',10)
     action=ActionClient(node,FollowJointTrajectory,'/arm_controller/follow_joint_trajectory')
@@ -122,6 +133,9 @@ def main():
                 report['jaw_drift_snapshot']={'sim_s':t,'positions_m':{n:st[n][0] for n in FINGERS},'velocities_m_s':{n:st[n][1] for n in FINGERS},'gravity_feedforward_n':gravity.efforts(st),'arm_positions_rad':{n:st[n][0] for n in ARM},'last_command':rows[-1] if rows else None}
                 raise RuntimeError('Open jaw drift during planning/execution')
             if any(hit and 0<=t-ts<=.15 for ts,hit in contacts.values()): raise RuntimeError('Premature object contact')
+        if phase in ('lift_plan','lift','lift_hold','lower'):
+            if not bilateral(): raise RuntimeError('Bilateral contact lost during loaded motion')
+            if loaded_fingers is None or any(abs(st[n][0]-loaded_fingers[n])>.001 for n in FINGERS): raise RuntimeError('Loaded jaw displacement exceeds 1 mm')
         if t-last_send<.02 or stamp==last_state: return False
         dt=0. if last_state is None else stamp-last_state
         if not 0<=dt<=.10: raise RuntimeError('Invalid feedback interval')
@@ -131,6 +145,10 @@ def main():
         else: efforts=[-min(MAX_EFFORT,.75*max(0.,t-phase_start))]*2
         send(efforts)
         rows.append(dict(phase=phase,sim_s=t,left_m=st[FINGERS[0]][0],right_m=st[FINGERS[1]][0],left_velocity=st[FINGERS[0]][1],right_velocity=st[FINGERS[1]][1],left_command_n=efforts[0],right_command_n=efforts[1],left_gravity_n=bias[0],right_gravity_n=bias[1],bilateral=bilateral(),**{n:st[n][0] for n in ARM}))
+        if a.lift_simulation:
+            obj=latest.get('object'); fresh=bool(obj and time.monotonic()-obj[1]<.5 and abs(t-sec(obj[0].header.stamp))<.2)
+            z=float(obj[0].pose.pose.position.z) if fresh else math.nan
+            rows[-1].update(object_gt_fresh=fresh and math.isfinite(z),object_z_m=z)
         return True
     def wait_condition(pred,wall):
         deadline=time.monotonic()+wall
@@ -146,8 +164,17 @@ def main():
             stable=(now() if stable is None else stable) if ok else None
             return stable is not None and now()-stable>=1.
         wait_condition(settled,100); report['stages'][name]['passed']=True
+    def live_state():
+        st=RobotState(); st.joint_state=latest['joints'][0]; st.is_diff=phase in ('lift_plan','lift','lift_hold','lower'); return st
+    def call(typ,topic,req):
+        cli=node.create_client(typ,topic)
+        try:
+            wait_condition(cli.service_is_ready,15); f=cli.call_async(req); wait_condition(f.done,45)
+            if f.result() is None: raise RuntimeError('No response from '+topic)
+            return f.result()
+        finally: node.destroy_client(cli)
     def validate_live():
-        req=GetStateValidity.Request(); req.robot_state=RobotState(); req.robot_state.joint_state=latest['joints'][0]; req.robot_state.is_diff=False; req.group_name=''
+        req=GetStateValidity.Request(); req.robot_state=live_state(); req.group_name=''
         f=validity.call_async(req); wait_condition(f.done,15)
         if f.result() is None or not f.result().valid: raise RuntimeError('Measured state invalid in planning scene')
     def execute(name,path):
@@ -161,6 +188,7 @@ def main():
         for ns,q,v,acc in points:
             pt=JointTrajectoryPoint(); pt.positions=q; pt.velocities=v; pt.accelerations=acc; pt.time_from_start.sec=ns//10**9; pt.time_from_start.nanosec=ns%10**9; goal.trajectory.points.append(pt)
         goal.path_tolerance=[JointTolerance(name=n,position=.08) for n in names]; goal.goal_tolerance=[JointTolerance(name=n,position=.006,velocity=.03) for n in names]; goal.goal_time_tolerance.sec=5
+        if name=='lift': report['lift_attempted']=True
         pending=action.send_goal_async(goal); wait_condition(pending.done,15); handle=pending.result(); pending=None
         if handle is None or not handle.accepted: raise RuntimeError('Arm trajectory rejected')
         f=handle.get_result_async(); wait_condition(f.done,max(90.,points[-1][0]/1e9*15+30)); result=f.result(); handle=None
@@ -185,6 +213,10 @@ def main():
         if child.returncode!=0: raise RuntimeError('Measured-state planning failed; inspect measured_plan/planner.log')
         plan=json.loads((plan_dir/'pick_plan_report.json').read_text()); k=plan['selected_yaw_index']; report['stages'][phase]['passed']=True
         execute('pregrasp',plan_dir/f'pregrasp_plan_{k}.json'); execute('descent',plan_dir/f'descent_plan_{k}.json')
+        if a.lift_simulation:
+            # Baseline is evaluation telemetry only; never used to command motion.
+            zs=[r['object_z_m'] for r in rows if r.get('object_gt_fresh') and r['phase']=='open']
+            baseline_z=float(sorted(zs)[len(zs)//2]) if zs else math.nan
         begin('contact_close','close'); stable=None
         def contact_ready():
             nonlocal stable
@@ -200,7 +232,17 @@ def main():
                 hold_n+=1
                 if not bilateral(): raise RuntimeError('Contact lost during hold')
         if hold_n<20: raise RuntimeError('Insufficient contact hold samples')
-        report['stages'][phase].update(passed=True,samples=hold_n); settle_open('release'); report['outcome']='stationary_contact_hold_pass'
+        report['stages'][phase].update(passed=True,samples=hold_n)
+        if a.lift_simulation:
+            loaded_fingers={n:state()[n][0] for n in FINGERS}; phase='lift_plan'; report['stages'][phase]=prepare_lift(node,call,live_state,manifest,run); report['stages'][phase]['passed']=True
+            report['lower_preflight']=lower_preflight(run/'lower_plan.json')
+            execute('lift',run/'lift_plan.json')
+            phase='lift_hold'; hold_start=now(); wait_condition(lambda:now()-hold_start>=2.5,60); report['stages'][phase]={'passed':True}
+            execute('lower',run/'lower_plan.json')
+        settle_open('release')
+        if a.lift_simulation:
+            report['lift_evaluation']=score_lift(rows,baseline_z); report['outcome']='stationary_physical_lift_pass' if report['lift_evaluation']['passed'] else 'lift_evaluation_failed'
+        else: report['outcome']='stationary_contact_hold_pass'
     except (Exception,KeyboardInterrupt) as e:
         report['reason']=str(e) or 'interrupted'; report['failed_stage']=phase
     finally:
@@ -220,9 +262,12 @@ def main():
         if rows:
             with (run/'approach_trace.csv').open('x') as f:
                 w=csv.DictWriter(f,fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
-        report.update(contact_message_counts=counts,observed_contact_pairs={s:sorted(v) for s,v in pairs.items()},command_cap_n=MAX_EFFORT,limitations='Stationary nominal simulation only. Base GT used as setup/drift check. Contact identity and freshness gate; no measured force, lift, payload transport, or independent watchdog. Stop simulator immediately after trial.')
+        if a.lift_simulation: report['planning_proxy_requested']=True
+        if a.lift_simulation and 'lift_evaluation' not in report:
+            report['lift_evaluation']=score_lift(rows,baseline_z) if report['lift_attempted'] else {'passed':False,'reason':'lift not attempted'}
+        report.update(contact_message_counts=counts,observed_contact_pairs={s:sorted(v) for s,v in pairs.items()},command_cap_n=MAX_EFFORT,limitations='Stationary nominal simulation only. Base GT used as setup/drift check. Contact identity and freshness gate; no measured force, payload transport, or independent watchdog. Lift mode uses a nominal MoveIt collision proxy (not a Gazebo attachment), sampled vertical clearance and offline GT scoring. Stop simulator immediately after trial.')
         (run/'approach_report.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n'); print(json.dumps(report,indent=2)); node.destroy_node()
         if rclpy.ok(): rclpy.shutdown()
-    return 0 if report['outcome']=='stationary_contact_hold_pass' else 2
+    return 0 if report['outcome'] in ('stationary_contact_hold_pass','stationary_physical_lift_pass') else 2
 
 if __name__=='__main__': raise SystemExit(main())
