@@ -1,0 +1,29 @@
+{
+  "hold_samples": 51,
+  "baseline_object_z_m": 0.14999908413005128,
+  "min_measured_lift_m": 0.1470177600000098,
+  "min_object_rise_m": 0.0,
+  "max_relative_vertical_error_m": 0.14701776000001474,
+  "hold_bilateral_fraction": 0.0,
+  "outcome": "unstable_or_dropped",
+  "gate_passed": true,
+  "contact_message_counts": {
+    "left": 4629,
+    "right": 4628
+  },
+  "observed_contact_pairs": {
+    "left": [
+      [
+        "gripper_rig::left_finger::pad",
+        "target_box::payload::pad"
+      ]
+    ],
+    "right": [
+      [
+        "gripper_rig::right_finger::pad",
+        "target_box::payload::pad"
+      ]
+    ]
+  },
+  "limitations": "Isolated Gazebo fixture; ground truth used only for offline lift scoring. PID force cap is not measured force. No full RAMP robot integration."
+}
