@@ -1,0 +1,8 @@
+{
+  "mass_kg": 0.2,
+  "friction_configured": 1.0,
+  "offset_y_m": 0.0,
+  "pid_force_cap_n": 25.0,
+  "fixture": "gripper_rig",
+  "physics_step_s": 0.001
+}
