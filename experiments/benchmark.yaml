@@ -1,0 +1,38 @@
+# Kinematic benchmark definition (ramp_benchmark --experiment experiments/benchmark.yaml).
+#
+# Levels sweep the Nav2 ARRIVAL error (where the base really stops relative to the goal).
+# Everything else comes from the `noise:` section of src/ramp_core/config/ramp_core.yaml.
+# After measuring your own Nav2 arrival error in Gazebo (docs/experiments.md, step 3),
+# add it here as an extra level so the results include the configuration you actually run.
+
+seed: 2026
+
+# Noise pinned for this experiment (overrides the config), so the committed results stay
+# reproducible after ramp_core.yaml is updated with values measured in Gazebo.
+# exec_sigma_* are set per level below; biases are zero in every level.
+noise:
+  loc_sigma_xy: 0.03
+  loc_sigma_yaw: 0.02
+  obj_sigma_xy: 0.02
+  obj_sigma_z: 0.01
+  rel_sigma: 0.005
+  exec_clip_xy: 0.25
+  exec_clip_yaw: 0.25
+n_scenarios: 60
+episodes_per_scenario: 8
+
+# closed_loop: re-perceive the object from the arrival pose before reaching (realistic).
+# open_loop:   reach for the pre-drive estimate through the localisation estimate.
+modes: [closed_loop, open_loop]
+
+levels:
+  - {name: L0, exec_sigma_xy: 0.00, exec_sigma_yaw: 0.00}
+  - {name: L1, exec_sigma_xy: 0.03, exec_sigma_yaw: 0.03}
+  - {name: L2, exec_sigma_xy: 0.06, exec_sigma_yaw: 0.06}
+  - {name: L3, exec_sigma_xy: 0.10, exec_sigma_yaw: 0.10}
+  - {name: L4, exec_sigma_xy: 0.15, exec_sigma_yaw: 0.15}
+
+methods: [A_sequential, B_reachability, C_robust, C_fixed_model]
+
+# C_fixed_model always assumes this level, whatever the true level is (model mismatch test).
+fixed_model_level: L2

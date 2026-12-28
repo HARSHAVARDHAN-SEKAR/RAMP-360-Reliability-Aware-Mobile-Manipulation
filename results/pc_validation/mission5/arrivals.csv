@@ -1,0 +1,3 @@
+wall_time,scenario,method,recovery,fault,seed,task,from_x,from_y,goal_x,goal_y,goal_yaw,reached_x,reached_y,reached_yaw,believed_x,believed_y,believed_yaw,nav_s
+1798117190,demo_open,robust,recover,stale_prior,1,pick,3.24704,1.9485,3.72496,4.79135,1.8326,3.70548,4.68237,1.88571,3.71954,4.777,1.86911,15.138
+1798117235,demo_open,robust,recover,stale_prior,1,place,3.71697,4.77033,6.95048,2.475,0,6.83118,2.53717,0.0395479,6.92224,2.51048,0.0670542,18.022

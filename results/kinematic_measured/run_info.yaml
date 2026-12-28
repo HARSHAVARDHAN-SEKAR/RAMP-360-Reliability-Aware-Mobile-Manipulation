@@ -1,0 +1,10 @@
+generated_by: ramp_benchmark
+timestamp: 2026-12-08T15:09:16
+config: src/ramp_core/config/ramp_core.yaml
+experiment: experiments/benchmark_measured.yaml
+seed: 2026
+n_scenarios: 60
+episodes_per_scenario: 8
+rows: 1920
+wall_time_s: 58.715424827
+threads: 1

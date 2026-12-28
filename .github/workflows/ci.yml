@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  # Fast: the ROS-independent planner core, its unit tests and a tiny benchmark.
+  core:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libeigen3-dev libyaml-cpp-dev libgtest-dev python3-yaml python3-numpy
+      - name: Build
+        run: |
+          cmake -S src/ramp_core -B build-core -DCMAKE_BUILD_TYPE=Release
+          cmake --build build-core -j
+      - name: Unit tests
+        run: ctest --test-dir build-core --output-on-failure
+      - name: Benchmark smoke run
+        run: |
+          ./build-core/ramp_benchmark --config src/ramp_core/config/ramp_core.yaml \
+            --experiment experiments/benchmark.yaml --out /tmp/bench --scenarios 3 --episodes 1
+          test "$(wc -l < /tmp/bench/episodes.csv)" -gt 1
+
+  # Full workspace: every package builds against ROS 2 Jazzy (planner, perception, EKF,
+  # supervisor with BehaviorTree.CPP, safety monitor), URDF and planner model agree.
+  ros:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: src_repo
+      - name: Workspace
+        run: |
+          mkdir -p /ws && cp -r src_repo/src /ws/src && cp -r src_repo/scripts /ws/scripts
+      - name: rosdep
+        shell: bash
+        run: |
+          apt-get update
+          rosdep update
+          cd /ws && rosdep install --from-paths src --ignore-src --rosdistro jazzy -r -y
+      - name: colcon build
+        shell: bash
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          cd /ws && colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release
+      - name: Tests
+        shell: bash
+        run: |
+          source /opt/ros/jazzy/setup.bash && cd /ws && source install/setup.bash
+          colcon test --packages-select ramp_core ramp_perception && colcon test-result --verbose
+      - name: URDF vs planner model
+        shell: bash
+        run: |
+          apt-get install -y python3-numpy python3-yaml
+          source /opt/ros/jazzy/setup.bash && cd /ws && source install/setup.bash
+          xacro src/ramp_description/urdf/ramp.urdf.xacro > /tmp/ramp.urdf
+          check_urdf /tmp/ramp.urdf
+          python3 scripts/check_model_consistency.py /tmp/ramp.urdf src/ramp_core/config/ramp_core.yaml

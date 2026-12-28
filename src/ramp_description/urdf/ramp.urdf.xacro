@@ -1,0 +1,87 @@
+<?xml version="1.0"?>
+<!--
+  RAMP-360 mobile manipulator: differential-drive base + 0.30 m column + UR5e + parallel gripper,
+  front LiDAR, base IMU and a wrist RGB-D camera.
+
+  xacro args
+    sim               true: gz_ros2_control + Gazebo plugins; false: mock hardware (MoveIt demo)
+    controllers_file  ros2_control controller parameters (loaded by gz_ros2_control)
+    grasp_child_model name of the Gazebo model the DetachableJoint plugin attaches to the wrist
+
+  Frames used elsewhere:  base_footprint (root, MoveIt planning frame), base_link,
+  ur_base_link (arm mount), ur_tool0, tcp_link (grasp point), lidar_link, imu_link,
+  wrist_camera_link / wrist_camera_optical_frame.
+-->
+<robot name="ramp" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:arg name="sim" default="true"/>
+  <xacro:arg name="controllers_file" default="$(find ramp_control)/config/controllers.yaml"/>
+  <xacro:arg name="grasp_child_model" default="grasped_box"/>
+
+  <xacro:include filename="$(find ramp_description)/urdf/inertial.xacro"/>
+  <xacro:include filename="$(find ramp_description)/urdf/mobile_base.xacro"/>
+  <xacro:include filename="$(find ramp_description)/urdf/gripper.xacro"/>
+  <xacro:include filename="$(find ramp_description)/urdf/sensors.xacro"/>
+  <xacro:include filename="$(find ramp_description)/urdf/ramp.ros2_control.xacro"/>
+  <xacro:include filename="$(find ur_description)/urdf/ur_macro.xacro"/>
+
+  <!-- Arm folded back over the deck: stays inside the footprint while driving. -->
+  <xacro:property name="stow" value="${dict(shoulder_pan_joint=pi, shoulder_lift_joint=-2.0, elbow_joint=2.4, wrist_1_joint=-2.0, wrist_2_joint=-1.5708, wrist_3_joint=0.0)}"/>
+
+  <xacro:mobile_base/>
+
+  <xacro:ur_robot
+    name="ur"
+    tf_prefix="ur_"
+    parent="arm_mount_link"
+    joint_limits_parameters_file="$(find ur_description)/config/ur5e/joint_limits.yaml"
+    kinematics_parameters_file="$(find ur_description)/config/ur5e/default_kinematics.yaml"
+    physical_parameters_file="$(find ur_description)/config/ur5e/physical_parameters.yaml"
+    visual_parameters_file="$(find ur_description)/config/ur5e/visual_parameters.yaml">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </xacro:ur_robot>
+
+  <xacro:parallel_gripper parent="ur_tool0"/>
+  <xacro:front_lidar parent="base_link" x="0.26" z="0.425"/>
+  <xacro:base_imu parent="base_link" z="0.20"/>
+  <xacro:wrist_rgbd_camera parent="gripper_base_link" x="0.055" z="0.035"/>
+
+  <xacro:ramp_ros2_control sim="$(arg sim)" tf_prefix="ur_" initial_positions="${stow}"/>
+
+  <xacro:if value="$(arg sim)">
+    <gazebo>
+      <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+        <parameters>$(arg controllers_file)</parameters>
+      </plugin>
+    </gazebo>
+
+    <!-- Ground-truth pose for EVALUATION ONLY (Nav2 arrival error).  Never fed to the robot. -->
+    <gazebo>
+      <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+        <odom_frame>map</odom_frame>
+        <robot_base_frame>base_footprint</robot_base_frame>
+        <odom_topic>/ramp/ground_truth/odom</odom_topic>
+        <tf_topic>/ramp/ground_truth/tf</tf_topic>
+        <odom_publish_frequency>50</odom_publish_frequency>
+        <dimensions>2</dimensions>
+      </plugin>
+    </gazebo>
+
+    <!--
+      Emulated grasp.  The plugin attaches <child_model> to the wrist as soon as a model with
+      that name exists.  The object on the counter is called "target_box"; at grasp time the
+      mission node removes it and spawns "grasped_box" at the gripper, which attaches here.
+      Fixed joints are lumped in SDF, so the parent must be the last moving link (wrist 3).
+    -->
+    <gazebo>
+      <plugin filename="gz-sim-detachable-joint-system" name="gz::sim::systems::DetachableJoint">
+        <parent_link>ur_wrist_3_link</parent_link>
+        <child_model>$(arg grasp_child_model)</child_model>
+        <child_link>link</child_link>
+        <detach_topic>/ramp/gripper/detach</detach_topic>
+        <suppress_child_warning>true</suppress_child_warning>
+      </plugin>
+    </gazebo>
+  </xacro:if>
+
+</robot>

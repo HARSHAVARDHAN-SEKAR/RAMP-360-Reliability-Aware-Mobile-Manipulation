@@ -1,0 +1,202 @@
+<?xml version="1.0"?>
+<!--
+  Differential-drive base with a column for the arm.
+  Geometry is mirrored in ramp_core/config/ramp_core.yaml (robot: section):
+    footprint 0.60 x 0.50 m, deck top 0.40 m, column top (arm mount) 0.70 m at x = +0.15 m.
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:property name="base_length" value="0.60"/>
+  <xacro:property name="base_width" value="0.50"/>
+  <xacro:property name="deck_height" value="0.40"/>
+  <xacro:property name="ground_clearance" value="0.05"/>
+  <xacro:property name="wheel_radius" value="0.10"/>
+  <xacro:property name="wheel_width" value="0.05"/>
+  <xacro:property name="wheel_separation" value="0.42"/>
+  <xacro:property name="caster_radius" value="0.05"/>
+  <xacro:property name="caster_x" value="0.22"/>
+  <xacro:property name="column_x" value="0.15"/>
+  <xacro:property name="column_radius" value="0.07"/>
+  <xacro:property name="column_top" value="0.70"/>
+
+  <!-- Robot-wide materials (URDF needs a named material defined before it is referenced). -->
+  <material name="ramp_shell"><color rgba="0.86 0.87 0.88 1.0"/></material>
+  <material name="ramp_bumper"><color rgba="0.16 0.17 0.19 1.0"/></material>
+  <material name="ramp_deck"><color rgba="0.24 0.25 0.27 1.0"/></material>
+  <material name="ramp_status"><color rgba="0.10 0.55 0.95 1.0"/></material>
+  <material name="ramp_alu"><color rgba="0.74 0.75 0.77 1.0"/></material>
+  <material name="ramp_dark"><color rgba="0.15 0.15 0.17 1.0"/></material>
+  <material name="ramp_hub"><color rgba="0.55 0.57 0.60 1.0"/></material>
+  <material name="ramp_rubber"><color rgba="0.05 0.05 0.05 1.0"/></material>
+  <material name="ramp_grey"><color rgba="0.35 0.37 0.40 1.0"/></material>
+
+  <!-- Rounded rectangle (corner radius r) filling the footprint between heights z0 and z1. -->
+  <xacro:property name="corner_r" value="0.06"/>
+  <xacro:macro name="rounded_slab" params="z0 z1 material">
+    <visual>
+      <origin xyz="0 0 ${(z0 + z1) / 2}"/>
+      <geometry><box size="${base_length - 2 * corner_r} ${base_width} ${z1 - z0}"/></geometry>
+      <material name="${material}"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 ${(z0 + z1) / 2}"/>
+      <geometry><box size="${base_length} ${base_width - 2 * corner_r} ${z1 - z0}"/></geometry>
+      <material name="${material}"/>
+    </visual>
+    <xacro:corner x="${base_length / 2 - corner_r}" y="${base_width / 2 - corner_r}" z0="${z0}" z1="${z1}" material="${material}"/>
+    <xacro:corner x="${base_length / 2 - corner_r}" y="${-(base_width / 2 - corner_r)}" z0="${z0}" z1="${z1}" material="${material}"/>
+    <xacro:corner x="${-(base_length / 2 - corner_r)}" y="${base_width / 2 - corner_r}" z0="${z0}" z1="${z1}" material="${material}"/>
+    <xacro:corner x="${-(base_length / 2 - corner_r)}" y="${-(base_width / 2 - corner_r)}" z0="${z0}" z1="${z1}" material="${material}"/>
+  </xacro:macro>
+  <xacro:macro name="corner" params="x y z0 z1 material">
+    <visual>
+      <origin xyz="${x} ${y} ${(z0 + z1) / 2}"/>
+      <geometry><cylinder radius="${corner_r}" length="${z1 - z0}"/></geometry>
+      <material name="${material}"/>
+    </visual>
+  </xacro:macro>
+  <xacro:macro name="status_strip" params="y">
+    <visual>
+      <origin xyz="0 ${y} 0.30"/>
+      <geometry><box size="${base_length - 2 * corner_r - 0.06} 0.004 0.018"/></geometry>
+      <material name="ramp_status"/>
+    </visual>
+  </xacro:macro>
+
+  <xacro:macro name="mobile_base">
+    <link name="base_footprint"/>
+
+    <!-- base_link sits on the floor plane, like base_footprint, so planar poses are identical. -->
+    <link name="base_link">
+      <!-- Visual only: rounded industrial-AMR body (light shell, dark bumper band, anti-slip
+           deck plate, blue status strips).  Everything stays inside the collision box below,
+           which is what the planner, Nav2's footprint and MoveIt use. -->
+      <xacro:rounded_slab z0="${ground_clearance}" z1="0.13" material="ramp_bumper"/>
+      <xacro:rounded_slab z0="0.13" z1="${deck_height - 0.015}" material="ramp_shell"/>
+      <visual>
+        <origin xyz="0 0 ${deck_height - 0.0075}"/>
+        <geometry><box size="${base_length - 0.04} ${base_width - 0.04} 0.015"/></geometry>
+        <material name="ramp_deck"/>
+      </visual>
+      <xacro:status_strip y="${base_width / 2 - 0.002}"/>
+      <xacro:status_strip y="${-(base_width / 2 - 0.002)}"/>
+      <collision>
+        <origin xyz="0 0 ${(deck_height + ground_clearance) / 2}"/>
+        <geometry><box size="${base_length} ${base_width} ${deck_height - ground_clearance}"/></geometry>
+      </collision>
+      <!-- Heavy, low battery pack keeps the arm from tipping the base. -->
+      <xacro:ramp_box_inertial m="45.0" x="${base_length}" y="${base_width}" z="0.25">
+        <origin xyz="0 0 0.18"/>
+      </xacro:ramp_box_inertial>
+    </link>
+    <joint name="base_footprint_joint" type="fixed">
+      <parent link="base_footprint"/>
+      <child link="base_link"/>
+      <origin xyz="0 0 0"/>
+    </joint>
+
+    <link name="column_link">
+      <visual>
+        <origin xyz="0 0 ${(column_top - deck_height) / 2}"/>
+        <geometry><cylinder radius="${column_radius - 0.003}" length="${column_top - deck_height}"/></geometry>
+        <material name="ramp_alu"/>
+      </visual>
+      <visual>
+        <origin xyz="0 0 0.02"/>
+        <geometry><cylinder radius="${column_radius}" length="0.04"/></geometry>
+        <material name="ramp_dark"/>
+      </visual>
+      <visual>
+        <origin xyz="0 0 ${column_top - deck_height - 0.02}"/>
+        <geometry><cylinder radius="${column_radius}" length="0.04"/></geometry>
+        <material name="ramp_dark"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 ${(column_top - deck_height) / 2}"/>
+        <geometry><cylinder radius="${column_radius}" length="${column_top - deck_height}"/></geometry>
+      </collision>
+      <xacro:ramp_cylinder_inertial m="5.0" r="${column_radius}" h="${column_top - deck_height}">
+        <origin xyz="0 0 ${(column_top - deck_height) / 2}"/>
+      </xacro:ramp_cylinder_inertial>
+    </link>
+    <joint name="column_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="column_link"/>
+      <origin xyz="${column_x} 0 ${deck_height}"/>
+    </joint>
+
+    <!-- Arm mount frame at the top of the column; ur_base_link attaches here. -->
+    <link name="arm_mount_link"/>
+    <joint name="arm_mount_joint" type="fixed">
+      <parent link="column_link"/>
+      <child link="arm_mount_link"/>
+      <origin xyz="0 0 ${column_top - deck_height}"/>
+    </joint>
+
+    <xacro:macro name="drive_wheel" params="side y">
+      <link name="${side}_wheel_link">
+        <visual>
+          <origin rpy="${pi/2} 0 0"/>
+          <geometry><cylinder radius="${wheel_radius}" length="${wheel_width}"/></geometry>
+          <material name="ramp_rubber"/>
+        </visual>
+        <visual>
+          <origin rpy="${pi/2} 0 0"/>
+          <geometry><cylinder radius="${0.6 * wheel_radius}" length="${wheel_width + 0.004}"/></geometry>
+          <material name="ramp_hub"/>
+        </visual>
+        <collision>
+          <origin rpy="${pi/2} 0 0"/>
+          <geometry><cylinder radius="${wheel_radius}" length="${wheel_width}"/></geometry>
+        </collision>
+        <xacro:ramp_cylinder_inertial m="2.0" r="${wheel_radius}" h="${wheel_width}">
+          <origin rpy="${pi/2} 0 0"/>
+        </xacro:ramp_cylinder_inertial>
+      </link>
+      <joint name="${side}_wheel_joint" type="continuous">
+        <parent link="base_link"/>
+        <child link="${side}_wheel_link"/>
+        <origin xyz="0 ${y} ${wheel_radius}"/>
+        <axis xyz="0 1 0"/>
+        <dynamics damping="0.05" friction="0.0"/>
+      </joint>
+      <gazebo reference="${side}_wheel_link">
+        <mu1>1.2</mu1>
+        <mu2>1.2</mu2>
+        <kp>1e6</kp>
+        <kd>100.0</kd>
+      </gazebo>
+    </xacro:macro>
+
+    <xacro:drive_wheel side="left" y="${wheel_separation / 2}"/>
+    <xacro:drive_wheel side="right" y="${-wheel_separation / 2}"/>
+
+    <xacro:macro name="caster" params="name x">
+      <link name="${name}_caster_link">
+        <visual>
+          <geometry><sphere radius="${caster_radius}"/></geometry>
+          <material name="ramp_rubber"/>
+        </visual>
+        <collision>
+          <geometry><sphere radius="${caster_radius}"/></geometry>
+        </collision>
+        <xacro:ramp_sphere_inertial m="0.5" r="${caster_radius}">
+          <origin xyz="0 0 0"/>
+        </xacro:ramp_sphere_inertial>
+      </link>
+      <joint name="${name}_caster_joint" type="fixed">
+        <parent link="base_link"/>
+        <child link="${name}_caster_link"/>
+        <origin xyz="${x} 0 ${caster_radius}"/>
+      </joint>
+      <gazebo reference="${name}_caster_link">
+        <mu1>0.0</mu1>
+        <mu2>0.0</mu2>
+      </gazebo>
+    </xacro:macro>
+
+    <xacro:caster name="front" x="${caster_x}"/>
+    <xacro:caster name="rear" x="${-caster_x}"/>
+  </xacro:macro>
+
+</robot>

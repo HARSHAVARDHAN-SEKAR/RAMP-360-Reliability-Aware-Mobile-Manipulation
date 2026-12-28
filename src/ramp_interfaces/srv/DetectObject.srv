@@ -1,0 +1,14 @@
+# Ask ramp_perception for the box pose from the wrist camera.  The detector uses only clouds
+# stamped after `not_before` (the arm must have stopped at the look pose first) and averages
+# the first `n_frames` that contain the box.
+builtin_interfaces/Time not_before
+int32 n_frames
+float64 timeout_s
+---
+bool success
+# Box centre and yaw in the map frame, with the detector's covariance (x, y, z, -, -, yaw)
+geometry_msgs/PoseWithCovarianceStamped pose
+# Number of top-face points used, and whether the box touched the image border (partial view)
+int32 n_points
+bool partial
+string message

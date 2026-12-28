@@ -1,0 +1,44 @@
+# The repository is mounted as the colcon workspace (/root/ramp_ws, with src/ inside),
+# so build/, install/ and log/ appear in your checkout and survive container restarts.
+#
+#   xhost +local:docker                                   # allow GUI windows (host, once per login)
+#   docker compose -f docker/docker-compose.yml up -d ramp          # Intel/AMD/software rendering
+#   docker compose -f docker/docker-compose.yml up -d ramp-nvidia   # NVIDIA GPU (needs nvidia-container-toolkit)
+#   docker exec -it ramp360_dev bash
+services:
+  ramp:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: ramp360:jazzy
+    container_name: ramp360_dev
+    network_mode: host
+    ipc: host
+    stdin_open: true
+    tty: true
+    environment:
+      - DISPLAY=${DISPLAY:-:0}
+      - QT_X11_NO_MITSHM=1
+      - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-0}
+    devices:
+      - /dev/dri:/dev/dri
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ..:/root/ramp_ws
+
+  ramp-nvidia:
+    extends:
+      service: ramp
+    container_name: ramp360_dev
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - __NV_PRIME_RENDER_OFFLOAD=1
+      - __GLX_VENDOR_LIBRARY_NAME=nvidia
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

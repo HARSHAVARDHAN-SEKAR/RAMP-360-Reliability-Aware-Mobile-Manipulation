@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<!--
+  Simple parallel-jaw gripper on ur_tool0.  tcp_link is the point between the finger tips,
+  0.16 m along tool z (matches robot.tcp_offset in ramp_core.yaml).
+  Each finger is a prismatic joint; 0.0 = closed on a 6 cm box, 0.02 = fully open (10 cm).
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="parallel_gripper" params="parent prefix:=gripper_">
+    <link name="${prefix}base_link">
+      <visual>
+        <origin xyz="0 0 0.035"/>
+        <geometry><box size="0.07 0.14 0.07"/></geometry>
+        <material name="ramp_dark"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0.035"/>
+        <geometry><box size="0.07 0.14 0.07"/></geometry>
+      </collision>
+      <xacro:ramp_box_inertial m="0.6" x="0.07" y="0.14" z="0.07">
+        <origin xyz="0 0 0.035"/>
+      </xacro:ramp_box_inertial>
+    </link>
+    <joint name="${prefix}mount_joint" type="fixed">
+      <parent link="${parent}"/>
+      <child link="${prefix}base_link"/>
+      <origin xyz="0 0 0"/>
+    </joint>
+
+    <xacro:macro name="finger" params="side sign">
+      <link name="${prefix}${side}_finger_link">
+        <visual>
+          <origin xyz="0 ${sign*0.0075} 0.045"/>
+          <geometry><box size="0.025 0.015 0.09"/></geometry>
+          <material name="ramp_grey"/>
+        </visual>
+        <collision>
+          <origin xyz="0 ${sign*0.0075} 0.045"/>
+          <geometry><box size="0.025 0.015 0.09"/></geometry>
+        </collision>
+        <xacro:ramp_box_inertial m="0.08" x="0.025" y="0.015" z="0.09">
+          <origin xyz="0 ${sign*0.0075} 0.045"/>
+        </xacro:ramp_box_inertial>
+      </link>
+      <!-- Finger inner face at |y| = 0.03 + q, so q = 0 grips a 6 cm box. -->
+      <joint name="${prefix}${side}_finger_joint" type="prismatic">
+        <parent link="${prefix}base_link"/>
+        <child link="${prefix}${side}_finger_link"/>
+        <origin xyz="0 ${sign*0.03} 0.07"/>
+        <axis xyz="0 ${sign} 0"/>
+        <limit lower="0.0" upper="0.02" effort="60.0" velocity="0.10"/>
+        <dynamics damping="1.0"/>
+      </joint>
+      <gazebo reference="${prefix}${side}_finger_link">
+        <mu1>1.5</mu1>
+        <mu2>1.5</mu2>
+      </gazebo>
+    </xacro:macro>
+
+    <xacro:finger side="left" sign="1"/>
+    <xacro:finger side="right" sign="-1"/>
+
+    <link name="tcp_link"/>
+    <joint name="tcp_joint" type="fixed">
+      <parent link="${prefix}base_link"/>
+      <child link="tcp_link"/>
+      <origin xyz="0 0 0.16"/>
+    </joint>
+  </xacro:macro>
+
+</robot>

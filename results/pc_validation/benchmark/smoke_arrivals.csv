@@ -1,0 +1,6 @@
+wall_time,scenario,method,recovery,fault,seed,task,from_x,from_y,goal_x,goal_y,goal_yaw,reached_x,reached_y,reached_yaw,believed_x,believed_y,believed_yaw,nav_s
+1798118291,demo_open,sequential,none,none,1,pick,3.24704,1.9485,3.68848,5,1.5708,3.68721,4.82077,1.66609,3.67199,4.97617,1.65082,15.216
+1798118353,demo_open,sequential,none,none,1,place,3.67201,4.97617,7,2.1,0,6.92949,2.14701,0.0596474,6.96476,2.10401,0.0569642,41.878
+1798118413,demo_open,reachability,none,none,1,pick,3.24704,1.9485,3.68848,4.61324,1.5708,3.69901,4.51824,1.62706,3.65964,4.58121,1.62702,13.878
+1798118480,demo_open,robust,none,none,1,pick,3.24704,1.9485,3.68848,4.76324,1.5708,3.68085,4.62456,1.63687,3.66279,4.71974,1.63882,13.95
+1798118525,demo_open,robust,none,none,1,place,3.66279,4.71973,6.95048,2.475,0,6.84751,2.52494,0.0716575,6.92558,2.49905,0.0911283,18.058

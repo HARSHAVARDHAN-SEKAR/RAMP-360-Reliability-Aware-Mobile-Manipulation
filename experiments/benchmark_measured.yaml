@@ -1,0 +1,26 @@
+# Kinematic benchmark at the arrival error MEASURED in Gazebo
+# (results/gazebo/goal_error_demo_open.csv -> scripts/fit_exec_noise.py).
+#
+# C_fixed_model here = C planning with the measured SPREAD but WITHOUT the stop-short bias
+# (fixed_model_level names no level, so it falls back to the pinned noise below, biases 0).
+# It isolates what modelling the bias is worth.
+seed: 2026
+n_scenarios: 60
+episodes_per_scenario: 8
+
+noise:
+  exec_sigma_xy: 0.034
+  exec_sigma_yaw: 0.068
+  exec_clip_xy: 0.25
+  exec_clip_yaw: 0.25
+  loc_sigma_xy: 0.052
+  loc_sigma_yaw: 0.060
+  obj_sigma_xy: 0.02
+  obj_sigma_z: 0.01
+  rel_sigma: 0.005
+
+modes: [closed_loop]
+levels:
+  - {name: measured, exec_sigma_xy: 0.034, exec_sigma_yaw: 0.068, exec_bias_approach: -0.084, exec_bias_yaw: -0.014}
+methods: [A_sequential, B_reachability, C_robust, C_fixed_model]
+fixed_model_level: none

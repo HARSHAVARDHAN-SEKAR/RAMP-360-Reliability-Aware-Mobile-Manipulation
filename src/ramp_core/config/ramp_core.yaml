@@ -1,0 +1,74 @@
+# RAMP-360 core configuration.  Units: m, rad.  Any key left out keeps its default.
+# Shared by: ramp_benchmark, ramp_plan_once, ramp_planner (ROS node).
+
+robot:
+  # Must match ramp_description/urdf/ramp.urdf.xacro.
+  base_length: 0.60
+  base_width: 0.50
+  base_height: 0.40
+  arm_mount: [0.15, 0.0, 0.70]   # ur_base_link in base_link (0.40 deck + 0.30 column)
+  arm_mount_yaw: 3.14159265      # DH base frame yaw relative to base_link (see robot_model.hpp)
+  tcp_offset: 0.16               # ur_tool0 -> tcp_link
+  finger_allowance: 0.05
+  link_radius: [0.075, 0.060, 0.050, 0.045, 0.045, 0.045, 0.045]
+
+planner:
+  candidates:
+    r_min: 0.45
+    r_max: 1.05
+    r_step: 0.075
+    bearing_step_deg: 15.0
+    heading_offsets_deg: [-60.0, -30.0, 0.0, 30.0, 60.0]
+  grasp:
+    clearance_min: 0.03
+    manip_min: 0.008
+    pregrasp_height: 0.12
+    yaw_symmetry: 4
+    grasp_depth: 0.03
+    tolerance_xy: 0.02
+    tolerance_z: 0.02
+  base_margin: 0.05
+  seq_edge_standoff: 0.40
+  nav_weight: 0.10
+  manip_ref: 0.06
+  mc_stage1: 24
+  mc_stage2: 200
+  keep_stage2: 10
+  p_min: 0.80
+  tie_eps: 0.03
+
+# Noise model the robust planner ASSUMES.  The arrival-error (exec_*) and localisation
+# (loc_*) values were MEASURED in Gazebo: 14 goals, each approached from the start pose,
+# ground truth vs goal (results/gazebo/goal_error_demo_open.csv, scripts/fit_exec_noise.py).
+# The robot stops short along its approach in 14/14 arrivals: Nav2's stateful goal checker
+# accepts the first pose inside its 5 cm tolerance, judged on AMCL's estimate.
+noise:
+  exec_sigma_xy: 0.034
+  exec_sigma_yaw: 0.068
+  exec_bias_approach: -0.084
+  exec_bias_yaw: -0.014
+  exec_clip_xy: 0.25
+  exec_clip_yaw: 0.25
+  loc_sigma_xy: 0.052
+  loc_sigma_yaw: 0.060
+  obj_sigma_xy: 0.02      # simulated detector (assumed, used by the mission node too)
+  obj_sigma_z: 0.01
+  rel_sigma: 0.005
+  reperceive: true
+
+scenarios:
+  room_x: 8.0
+  room_y: 6.0
+  counter_x0: 2.0
+  counter_x1: 6.0
+  counter_depth: 0.60
+  counter_h_min: 0.70
+  counter_h_max: 0.80
+  obj_depth_min: 0.08
+  obj_depth_max: 0.50
+  overhead_prob: 0.35
+  overhead_gap_min: 0.50
+  overhead_gap_max: 0.65
+  overhead_depth: 0.40
+  clutter_max: 3
+  clutter_spread: 1.2

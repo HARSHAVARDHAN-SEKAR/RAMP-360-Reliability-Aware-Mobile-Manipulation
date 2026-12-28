@@ -1,0 +1,45 @@
+# colcon
+build/
+install/
+log/
+# python
+__pycache__/
+*.pyc
+.venv/
+# editors
+.vscode/
+.idea/
+*.swp
+# local trial logs (summaries and CSVs under results/ ARE committed)
+results/**/logs/
+
+# ROS 2 generated workspace
+/build/
+/install/
+/log/
+
+# Local recordings and temporary files
+/recordings/
+/docker_build.log
+__pycache__/
+*.pyc
+*.db3
+*.mcap
+*.swp
+.env
+
+# Generated ROS 2 workspace
+/build/
+/install/
+/log/
+
+# Local artifacts
+/recordings/
+/docker_build.log
+.venv/
+__pycache__/
+*.pyc
+*.db3
+*.mcap
+*.swp
+.env

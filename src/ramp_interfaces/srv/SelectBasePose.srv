@@ -1,0 +1,32 @@
+# Ask the base-placement planner where the mobile base should stop to pick or place a box.
+
+# Estimated object pose in the map frame (position = geometric centre of the box).
+geometry_msgs/PoseStamped object_pose
+# Object extent x, y, z [m]
+float64[3] object_size
+# Current base pose in the map frame (used for the travel-distance term).
+float64 start_x
+float64 start_y
+float64 start_yaw
+# "sequential" (A), "reachability" (B) or "robust" (C).  Empty = node default.
+string method
+# "pick" (default): box on the pick surface; closed-loop model (the wrist camera re-measures
+#   the box after arrival); scenario edge for method A.
+# "place": object_pose = where the box should rest on the place surface; open-loop model (the
+#   drop point is only known in the map, so localisation error counts); place-surface edge;
+#   tolerance = the scenario's place region.
+string task
+---
+# A goal was produced AND the method decided to attempt it.
+bool success
+# The method refused (no admissible candidate, or predicted success below p_min).
+bool rejected
+geometry_msgs/PoseStamped base_goal
+# Monte-Carlo P(success) for "robust"; -1 for methods that do not estimate it.
+float64 estimated_success
+float64 manipulability
+float64 clearance
+float64 planning_time_ms
+int32 n_candidates
+int32 n_feasible
+string message

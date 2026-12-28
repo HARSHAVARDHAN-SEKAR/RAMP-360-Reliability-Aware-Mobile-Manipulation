@@ -1,0 +1,16 @@
+# ramp_perception box detector.  sigma_* is the detector's error model, measured against
+# Gazebo ground truth (scripts/fit_perception_error.py on the mission CSV).
+box_detector:
+  ros__parameters:
+    cloud_topic: /wrist_camera/points
+    target_frame: map
+    object_size: [0.06, 0.06, 0.10]
+    top_band: 0.008
+    min_top_points: 25
+    red_min: 80
+    red_ratio: 1.6
+    border_px: 2
+    sigma_xy: 0.004
+    sigma_z: 0.004
+    sigma_yaw: 0.04
+    partial_inflation: 4.0

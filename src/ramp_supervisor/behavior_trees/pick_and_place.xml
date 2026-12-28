@@ -1,0 +1,143 @@
+<?xml version="1.0"?>
+<!--
+  RAMP-360 pick-and-place mission (BehaviorTree.CPP v4).
+
+  Every check is a condition; every recovery is a Fallback branch that starts with
+  RecoveryEnabled, so the same tree runs in all three supervisor modes:
+    none     checks always pass, no recovery      (the original pipeline)
+    refuse   checks can fail -> the mission ends with that reason (a safe refusal)
+    recover  a failed check triggers its recovery branch; AlwaysFailure inside a branch
+             makes the enclosing RetryUntilSuccessful drive / look / move again
+  approach_attempts and arm_attempts are 1 except in recover mode (set by the node).
+-->
+<root BTCPP_format="4" main_tree_to_execute="PickAndPlace">
+
+  <BehaviorTree ID="PickAndPlace">
+    <Sequence>
+      <SubTree ID="Pick" _autoremap="true"/>
+      <Fallback>
+        <Inverter>
+          <HasPlaceTask/>
+        </Inverter>
+        <SubTree ID="Place" _autoremap="true"/>
+      </Fallback>
+    </Sequence>
+  </BehaviorTree>
+
+  <!-- Never manipulate on a doubtful map pose: the planning scene and the box's map pose are
+       built on it.  Recovery: back off, turn on the spot, then drive to the goal again. -->
+  <BehaviorTree ID="EnsureLocalised">
+    <Fallback>
+      <LocalisationOk/>
+      <Sequence>
+        <RecoveryEnabled/>
+        <Relocalise/>
+        <AlwaysFailure/>
+      </Sequence>
+    </Fallback>
+  </BehaviorTree>
+
+  <BehaviorTree ID="Pick">
+    <Sequence>
+      <PlanBasePose task="pick" estimate="prior" recovery="false"/>
+      <RetryUntilSuccessful num_attempts="{approach_attempts}">
+        <Sequence>
+          <NavigateToBase/>
+          <SubTree ID="EnsureLocalised" _autoremap="true"/>
+          <!-- Find the box with the wrist camera; if it is not in view, look again from higher. -->
+          <Fallback>
+            <LookAndDetect height="{look_height}" centre="estimate" recovery=""/>
+            <Sequence>
+              <RecoveryEnabled/>
+              <LookAndDetect height="{look_height_wide}" centre="estimate" recovery="relook"/>
+            </Sequence>
+          </Fallback>
+          <!-- A box cut by the image border gives a biased centre: look again, centred on it.
+               If the camera cannot be put above it from here (the box is far from where it
+               was expected), plan a new base pose for the partial measurement and drive. -->
+          <Fallback>
+            <DetectionComplete/>
+            <Sequence>
+              <RecoveryEnabled/>
+              <Fallback>
+                <Sequence>
+                  <LookAndDetect height="{look_height}" centre="measured" recovery="relook"/>
+                  <DetectionComplete/>
+                </Sequence>
+                <Sequence>
+                  <PlanBasePose task="pick" estimate="measured" recovery="true"/>
+                  <AlwaysFailure/>
+                </Sequence>
+              </Fallback>
+            </Sequence>
+          </Fallback>
+          <!-- Can the grasp succeed from where the base really stopped?  If not, plan a new
+               base pose for the box where it was actually measured and drive there. -->
+          <Fallback>
+            <ReliableFromHere task="pick"/>
+            <Sequence>
+              <RecoveryEnabled/>
+              <PlanBasePose task="pick" estimate="measured" recovery="true"/>
+              <AlwaysFailure/>
+            </Sequence>
+          </Fallback>
+        </Sequence>
+      </RetryUntilSuccessful>
+      <RetryUntilSuccessful num_attempts="{arm_attempts}">
+        <Fallback>
+          <ExecutePick/>
+          <Sequence>
+            <RecoveryEnabled/>
+            <Fallback>
+              <!-- Safety monitor cancelled the arm: wait for the zone to clear, then resume. -->
+              <Sequence>
+                <LastFailureIs kind="protective_stop"/>
+                <WaitSafetyClear/>
+              </Sequence>
+              <!-- Missed the box: measure it again before the next attempt. -->
+              <Sequence>
+                <LastFailureIs kind="grasp_miss"/>
+                <LookAndDetect height="{look_height}" centre="measured" recovery="regrasp"/>
+              </Sequence>
+            </Fallback>
+            <AlwaysFailure/>
+          </Sequence>
+        </Fallback>
+      </RetryUntilSuccessful>
+    </Sequence>
+  </BehaviorTree>
+
+  <BehaviorTree ID="Place">
+    <Sequence>
+      <PlanBasePose task="place" estimate="prior" recovery="false"/>
+      <RetryUntilSuccessful num_attempts="{approach_attempts}">
+        <Sequence>
+          <NavigateToBase/>
+          <SubTree ID="EnsureLocalised" _autoremap="true"/>
+          <!-- The drop point is only known in the map: localisation error counts here. -->
+          <Fallback>
+            <ReliableFromHere task="place"/>
+            <Sequence>
+              <RecoveryEnabled/>
+              <PlanBasePose task="place" estimate="prior" recovery="true"/>
+              <AlwaysFailure/>
+            </Sequence>
+          </Fallback>
+        </Sequence>
+      </RetryUntilSuccessful>
+      <RetryUntilSuccessful num_attempts="{arm_attempts}">
+        <Fallback>
+          <ExecutePlace/>
+          <Sequence>
+            <RecoveryEnabled/>
+            <LastFailureIs kind="protective_stop"/>
+            <WaitSafetyClear/>
+            <AlwaysFailure/>
+          </Sequence>
+        </Fallback>
+      </RetryUntilSuccessful>
+      <VerifyPlacement/>
+      <StowArm/>
+    </Sequence>
+  </BehaviorTree>
+</root>

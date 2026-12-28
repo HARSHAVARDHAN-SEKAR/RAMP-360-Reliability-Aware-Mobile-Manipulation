@@ -1,0 +1,49 @@
+# RAMP-360 scenario 24 for Gazebo (scripts/scenario_to_world.py). Units: m, rad. Frame: map.
+id: 24
+counter_height: 0.7851785034069709
+has_overhead: false
+bounds_min: [0, 0]
+bounds_max: [8, 6]
+boxes:
+- name: wall_south
+  min: [-0.1, -0.1, 0]
+  max: [8.1, 0, 2]
+- name: wall_north
+  min: [-0.1, 6, 0]
+  max: [8.1, 6.1, 2]
+- name: wall_west
+  min: [-0.1, 0, 0]
+  max: [0, 6, 2]
+- name: wall_east
+  min: [8, 0, 0]
+  max: [8.1, 6, 2]
+- name: counter
+  min: [2, 5.4, 0]
+  max: [6, 6, 0.7851785034069709]
+- name: clutter_0
+  min: [5.658661723058257, 4.66826761676194, 0]
+  max: [6.054059387298199, 5.03270785503086, 0.9782018307003377]
+- name: clutter_1
+  min: [6.319259139678541, 4.554898007648395, 0]
+  max: [6.599648420669235, 4.855426871988044, 0.6733772940040721]
+- name: clutter_2
+  min: [5.143531468725842, 4.645264541289711, 0]
+  max: [5.476697786511308, 5.128964466326499, 0.7821808456000974]
+- name: workbench
+  min: [7.4, 1.4, 0.0]
+  max: [8.0, 2.8, 0.75]
+object:
+  position: [5.269033193214682, 5.485286868420441, 0.835178503406971]
+  yaw: -0.38868220997374214
+  size: [0.06, 0.06, 0.1]
+edge:
+  point: [2, 5.4]
+  normal: [0, -1]
+start: {x: 5.724977759760171, y: 2.037228517368133, yaw: 0.9669164350592041}
+place:
+  position: [7.6, 2.1, 0.8]
+  yaw: 0.0
+  edge:
+    point: [7.4, 2.1]
+    normal: [-1.0, 0.0]
+  region_half: 0.15

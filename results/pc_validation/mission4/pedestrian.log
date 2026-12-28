@@ -1,0 +1,5 @@
+Waiting for robot ground truth in demo_open ...
+Pedestrian spawned; waiting for robot to approach crossing.
+Crossing starts at sim t=24.62 s
+Crossing finished; logging robot for 10 more sim seconds.
+Crossing experiment complete. CSV: results/pc_validation/mission4/pedestrian.csv
