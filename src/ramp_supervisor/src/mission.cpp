@@ -251,6 +251,7 @@ Mission::Mission(rclcpp::Node::SharedPtr node)
   fault_ = param("fault", std::string("none"));
   do_place_ = param("place", true);
   active_view_ = param("active_view", false);
+  view_retry_guard_ = param("view_retry_guard", false);
   p_min_here_ = param("p_min_here", 0.80);
   nav_timeout_s_ = param("nav_timeout_s", 180.0);
   look_height_ = param("look_height", 0.30);
@@ -610,17 +611,23 @@ bool Mission::lookAndDetect(double height, bool centre_on_measured, const std::s
   const double yaw_in_base = ramp::wrapAngle(target.yaw - base->theta);
 
   ramp::GraspCheckResult look;
+  const bool view_recovery = task_ == "pick" && !recovery_kind.empty() &&
+      mode_ == RecoveryMode::Recover;
+  const auto view_started = std::chrono::steady_clock::now();
+  bool active_selected = false;
   // Optional recovery-only view selection. No simulator truth enters the score.
   // Actual arm motion still goes through MoveIt and the existing safety supervisor.
-  if (active_view_ && task_ == "pick" && !recovery_kind.empty() &&
-      mode_ == RecoveryMode::Recover) {
+  if (active_view_ && view_recovery) {
     const auto current = arm_->getCurrentJointValues();
     const double sigma = measured_ && measured_partial_ ?
       std::clamp(measured_sigma_xy_ * 3.0, 0.02, 0.15) :
       std::clamp(noise_.obj_sigma_xy, 0.02, 0.15);
     const double radius = 0.5 * std::hypot(target.size.x(), target.size.y());
     double best = -std::numeric_limits<double>::infinity();
-    if (current.size() == 6) {
+    double best_visibility = 0.0;
+    std::optional<ramp::ViewAttempt> best_attempt;
+    int guard_rejected = 0;
+    if (current.size() == 6 && (!view_retry_guard_ || view_attempts_.budgetAvailable())) {
       for (double h : {0.24, 0.30, 0.36, 0.42, 0.48}) {
         for (const auto & offset : std::array<ramp::Vec2, 5>{
             ramp::Vec2(0, 0), ramp::Vec2(.06, 0), ramp::Vec2(-.06, 0),
@@ -651,8 +658,15 @@ bool Mission::lookAndDetect(double height, bool centre_on_measured, const std::s
           }
           const auto score = ramp::scoreTopDownView(h, offset.x(), offset.y(), radius,
               sigma, travel);
+          const ramp::ViewAttempt attempt{base->x, base->y, base->theta, cand.q_grasp};
+          if (view_retry_guard_ && !view_attempts_.allows(attempt, score.visibility, score.utility)) {
+            ++guard_rejected;
+            continue;
+          }
           if (score.visibility > 0 && score.utility > best) {
             best = score.utility;
+            best_visibility = score.visibility;
+            best_attempt = attempt;
             look = cand;
             RCLCPP_INFO(node_->get_logger(),
                 "V2_VIEW candidate_best h=%.2f dx=%.2f dy=%.2f vis=%.3f gain=%.3f utility=%.3f",
@@ -661,8 +675,18 @@ bool Mission::lookAndDetect(double height, bool centre_on_measured, const std::s
         }
       }
     }
+    if (view_retry_guard_) {
+      // Count attempts before executing motion: failures consume budget too.
+      if (look.feasible && (!best_attempt ||
+          !view_attempts_.remember(*best_attempt, best_visibility, best))) {
+        look = ramp::GraspCheckResult{};
+      }
+      RCLCPP_INFO(node_->get_logger(), "V2_VIEW_GUARD used=%zu rejected=%d budget_available=%d",
+          view_attempts_.count(), guard_rejected, static_cast<int>(view_attempts_.budgetAvailable()));
+    }
+    active_selected = look.feasible;
     RCLCPP_INFO(node_->get_logger(), "V2_VIEW selection=%s score=%.3f",
-        look.feasible ? "active" : "fixed_fallback", best);
+        active_selected ? "active" : "fixed_fallback", best);
   }
   for (double h : {height, height - 0.06, height - 0.12}) {
     if (look.feasible) {break;}
@@ -717,6 +741,14 @@ bool Mission::lookAndDetect(double height, bool centre_on_measured, const std::s
     }
   } else if (!look.feasible) {
     last_failure_msg_ = std::string("no look pose: ") + ramp::toString(look.reason);
+  }
+  if (view_recovery) {
+    const double wall_s = std::chrono::duration<double>(
+        std::chrono::steady_clock::now() - view_started).count();
+    const char * status = detected ? (measured_partial_ ? "partial" : "complete") :
+        (last_failure_kind_ == "protective_stop" ? "protective_stop" : "no_detection");
+    RCLCPP_INFO(node_->get_logger(), "V2_VIEW_RESULT selection=%s outcome=%s wall_s=%.3f",
+        active_selected ? "active" : "fixed", status, wall_s);
   }
   if (detected) {
     return true;

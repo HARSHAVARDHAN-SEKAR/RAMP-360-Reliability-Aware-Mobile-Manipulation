@@ -1,0 +1,85 @@
+{
+  "fixed": {
+    "n": 1,
+    "outcomes": {
+      "success": 1
+    },
+    "completion": 1.0,
+    "mean_relooks": 1.0,
+    "mean_replans": 0.0,
+    "mean_recovery_s_all": 5.778,
+    "mean_mission_s_success": 80.72,
+    "view_selection_events": {},
+    "trials_with_active_selection": 0,
+    "view_result_events": {
+      "fixed/complete": 1
+    }
+  },
+  "active": {
+    "n": 1,
+    "outcomes": {
+      "success": 1
+    },
+    "completion": 1.0,
+    "mean_relooks": 1.0,
+    "mean_replans": 0.0,
+    "mean_recovery_s_all": 4.8,
+    "mean_mission_s_success": 75.962,
+    "view_selection_events": {
+      "active": 1
+    },
+    "trials_with_active_selection": 1,
+    "view_result_events": {
+      "active/complete": 1
+    }
+  },
+  "guarded": {
+    "n": 1,
+    "outcomes": {
+      "success": 1
+    },
+    "completion": 1.0,
+    "mean_relooks": 3.0,
+    "mean_replans": 0.0,
+    "mean_recovery_s_all": 61.822,
+    "mean_mission_s_success": 160.02,
+    "view_selection_events": {
+      "active": 2,
+      "fixed_fallback": 1
+    },
+    "trials_with_active_selection": 1,
+    "view_result_events": {
+      "active/no_detection": 1,
+      "active/partial": 1,
+      "fixed/complete": 1
+    }
+  },
+  "active_minus_fixed": {
+    "paired_outcomes": {
+      "success -> success": 1
+    },
+    "mean_recovery_delta_s_all": -0.9779999999999998,
+    "median_recovery_delta_s_all": -0.9779999999999998,
+    "mean_mission_delta_s_both_success": -4.757999999999996,
+    "n_both_success": 1
+  },
+  "guarded_minus_fixed": {
+    "paired_outcomes": {
+      "success -> success": 1
+    },
+    "mean_recovery_delta_s_all": 56.044000000000004,
+    "median_recovery_delta_s_all": 56.044000000000004,
+    "mean_mission_delta_s_both_success": 79.30000000000001,
+    "n_both_success": 1
+  },
+  "guarded_minus_active": {
+    "paired_outcomes": {
+      "success -> success": 1
+    },
+    "mean_recovery_delta_s_all": 57.022000000000006,
+    "median_recovery_delta_s_all": 57.022000000000006,
+    "mean_mission_delta_s_both_success": 84.058,
+    "n_both_success": 1
+  },
+  "limitation": "Matched scenario and planner seeds, not deterministic identical Gazebo execution. Guard limits active choices only; fixed fallback and motion execution may still be slow. Pilot; no causal isolation of guard components."
+}

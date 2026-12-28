@@ -96,6 +96,7 @@ def _setup(context):
                 "method": method, "seed": seed, "recovery": recovery, "fault": fault,
                 "place": arg("place").lower() == "true",
                 "active_view": arg("active_view").lower() == "true",
+                "view_retry_guard": arg("view_retry_guard").lower() == "true",
                 "results_csv": results_csv, "arrivals_csv": arrivals_csv,
                 "core_config": core_config, "bt_log_dir": arg("bt_log_dir")}])
         # Give Gazebo, the controllers and the Nav2 lifecycle a head start; the node also
@@ -137,6 +138,8 @@ def generate_launch_description():
                               description="experimental map-filtered LiDAR base velocity interlock"),
         DeclareLaunchArgument("active_view", default_value="false",
                               description="experimental recovery-only next-view scoring"),
+        DeclareLaunchArgument("view_retry_guard", default_value="false",
+                              description="bound active selections and suppress similar retries; requires active_view"),
         DeclareLaunchArgument("results_csv", default_value=""),
         DeclareLaunchArgument("arrivals_csv", default_value="",
                               description="default: arrivals.csv next to results_csv"),

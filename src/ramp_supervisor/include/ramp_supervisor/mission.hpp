@@ -22,6 +22,7 @@
 #include "ramp_core/config.hpp"
 #include "ramp_core/grasp_check.hpp"
 #include "ramp_core/scenario.hpp"
+#include "ramp_core/view_retry_guard.hpp"
 #include "ramp_interfaces/msg/localization_health.hpp"
 #include "ramp_interfaces/msg/safety_state.hpp"
 #include "ramp_interfaces/srv/detect_object.hpp"
@@ -154,7 +155,8 @@ private:
   std::string method_, scenario_name_, results_csv_, arrivals_csv_, world_, fault_;
   int64_t seed_{1};
   bool do_place_{true};
-  bool active_view_{false};
+  bool active_view_{false}, view_retry_guard_{false};
+  ramp::ViewRetryGuard view_attempts_;
   int max_approach_attempts_{3}, max_arm_attempts_{3};
   double p_min_here_{0.80}, nav_timeout_s_{180.0}, look_height_{0.30}, look_height_wide_{0.42};
   double prior_offset_m_{0.0}, kidnap_dxy_{0.30}, kidnap_dyaw_{0.15};
