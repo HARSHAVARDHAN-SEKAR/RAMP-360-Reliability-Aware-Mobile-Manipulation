@@ -1,0 +1,82 @@
+{
+  "baseline": {
+    "reachability": {
+      "n": 30,
+      "success": 0,
+      "refused": 0
+    },
+    "robust": {
+      "n": 30,
+      "success": 28,
+      "refused": 1
+    },
+    "sequential": {
+      "n": 30,
+      "success": 9,
+      "refused": 0
+    }
+  },
+  "recovery": {
+    "n": 24,
+    "success": 22,
+    "refused": 0
+  },
+  "arrival_replay": {
+    "n": 222,
+    "truth_mean_m": -0.11113622895558088,
+    "short_count": 222,
+    "prediction_rmse_m": {
+      "fixed_prediction_m": 0.03558462038660867,
+      "oracle_prediction_m": 0.023047868631797988,
+      "proxy_prediction_m": 0.07932178810406751
+    },
+    "oracle_final_mean_m": [
+      -0.105903116977321,
+      0.018520781751025946
+    ],
+    "proxy_final_mean_m": [
+      -0.030851522392181967,
+      0.010113411319216524
+    ],
+    "warning": "Oracle uses simulation ground truth and is not deployable. AMCL residual is not an independent reference. This is chronological offline replay, not closed-loop planner improvement."
+  },
+  "pick_calibration": {
+    "eligible": 29,
+    "excluded_robust_rows": 1,
+    "endpoint": "picked given recorded arrival; not overall task completion",
+    "split": "seeds 1-5 development; seeds 6+ held-out, same worlds",
+    "train_raw": {
+      "n": 14,
+      "positives": 14,
+      "brier": 0.0005751162537142859,
+      "ece": 0.018494857142857035,
+      "log_loss": 0.01879003354650536,
+      "bins": [
+        {
+          "lo": 0.8,
+          "hi": 1.0,
+          "count": 14,
+          "mean_prediction": 0.981505142857143,
+          "frequency": 1.0
+        }
+      ]
+    },
+    "test_raw": {
+      "n": 15,
+      "positives": 15,
+      "brier": 0.00039992261913333356,
+      "ece": 0.016368999999999856,
+      "log_loss": 0.01657333844860385,
+      "bins": [
+        {
+          "lo": 0.8,
+          "hi": 1.0,
+          "count": 15,
+          "mean_prediction": 0.9836310000000001,
+          "frequency": 1.0
+        }
+      ]
+    },
+    "fit_status": "not_fit: both development and held-out sets must contain both labels; collect more varied attempts"
+  }
+}

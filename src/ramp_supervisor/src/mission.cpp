@@ -3,6 +3,8 @@
 #include "ramp_supervisor/mission.hpp"
 
 #include "ramp_core/execution_model.hpp"
+#include "ramp_core/view_score.hpp"
+#include <algorithm>
 
 #include <ament_index_cpp/get_package_share_directory.hpp>
 #include <moveit/planning_scene_interface/planning_scene_interface.hpp>
@@ -248,6 +250,7 @@ Mission::Mission(rclcpp::Node::SharedPtr node)
   const std::string mode = param("recovery", std::string("recover"));
   fault_ = param("fault", std::string("none"));
   do_place_ = param("place", true);
+  active_view_ = param("active_view", false);
   p_min_here_ = param("p_min_here", 0.80);
   nav_timeout_s_ = param("nav_timeout_s", 180.0);
   look_height_ = param("look_height", 0.30);
@@ -607,7 +610,62 @@ bool Mission::lookAndDetect(double height, bool centre_on_measured, const std::s
   const double yaw_in_base = ramp::wrapAngle(target.yaw - base->theta);
 
   ramp::GraspCheckResult look;
+  // Optional recovery-only view selection. No simulator truth enters the score.
+  // Actual arm motion still goes through MoveIt and the existing safety supervisor.
+  if (active_view_ && task_ == "pick" && !recovery_kind.empty() &&
+      mode_ == RecoveryMode::Recover) {
+    const auto current = arm_->getCurrentJointValues();
+    const double sigma = measured_ && measured_partial_ ?
+      std::clamp(measured_sigma_xy_ * 3.0, 0.02, 0.15) :
+      std::clamp(noise_.obj_sigma_xy, 0.02, 0.15);
+    const double radius = 0.5 * std::hypot(target.size.x(), target.size.y());
+    double best = -std::numeric_limits<double>::infinity();
+    if (current.size() == 6) {
+      for (double h : {0.24, 0.30, 0.36, 0.42, 0.48}) {
+        for (const auto & offset : std::array<ramp::Vec2, 5>{
+            ramp::Vec2(0, 0), ramp::Vec2(.06, 0), ramp::Vec2(-.06, 0),
+            ramp::Vec2(0, .06), ramp::Vec2(0, -.06)}) {
+          ramp::Vec3 centre = target_in_base;
+          centre.head<2>() += offset;
+          auto cand = ramp::checkLookPose(robot_, scenario_.scene, *base, centre,
+              yaw_in_base, h, look_, params_.execution.grasp);
+          if (!cand.feasible) {continue;}
+          // Reject central line-of-sight obstructions by known static furniture.
+          const ramp::Vec2 xy = base->transformPoint(centre.head<2>());
+          const ramp::Vec3 camera(xy.x(), xy.y(), centre.z() + h);
+          const ramp::Vec2 obj_xy = base->transformPoint(target_in_base.head<2>());
+          const ramp::Vec3 aim(obj_xy.x(), obj_xy.y(), target_in_base.z());
+          bool blocked = false;
+          for (int j = 0; j < 20 && !blocked; ++j) {
+            const double t = j / 20.0;
+            const ramp::Vec3 ray = (1.0-t)*camera + t*aim;
+            for (const auto & box : scenario_.scene.boxes) {
+              if ((ray.array() >= box.min.array()).all() &&
+                  (ray.array() <= box.max.array()).all()) {blocked = true; break;}
+            }
+          }
+          if (blocked) {continue;}
+          double travel = 0;
+          for (size_t j = 0; j < current.size(); ++j) {
+            travel += std::abs(cand.q_grasp[j] - current[j]);
+          }
+          const auto score = ramp::scoreTopDownView(h, offset.x(), offset.y(), radius,
+              sigma, travel);
+          if (score.visibility > 0 && score.utility > best) {
+            best = score.utility;
+            look = cand;
+            RCLCPP_INFO(node_->get_logger(),
+                "V2_VIEW candidate_best h=%.2f dx=%.2f dy=%.2f vis=%.3f gain=%.3f utility=%.3f",
+                h, offset.x(), offset.y(), score.visibility, score.information, score.utility);
+          }
+        }
+      }
+    }
+    RCLCPP_INFO(node_->get_logger(), "V2_VIEW selection=%s score=%.3f",
+        look.feasible ? "active" : "fixed_fallback", best);
+  }
   for (double h : {height, height - 0.06, height - 0.12}) {
+    if (look.feasible) {break;}
     look = ramp::checkLookPose(robot_, scenario_.scene, *base, target_in_base, yaw_in_base, h, look_,
         params_.execution.grasp);
     if (look.feasible) {

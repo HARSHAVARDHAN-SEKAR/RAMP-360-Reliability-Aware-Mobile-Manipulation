@@ -1,5 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
 project(ramp_description)
 find_package(ament_cmake REQUIRED)
-install(DIRECTORY urdf launch rviz config DESTINATION share/${PROJECT_NAME})
+install(DIRECTORY urdf config DESTINATION share/${PROJECT_NAME})
+# Git does not preserve empty optional directories.
+foreach(dir launch rviz)
+  if(IS_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/${dir}")
+    install(DIRECTORY ${dir} DESTINATION share/${PROJECT_NAME})
+  endif()
+endforeach()
 ament_package()

@@ -57,6 +57,7 @@ set(RAMP_TESTS
   test/test_kinematics.cpp
   test/test_scene.cpp
   test/test_planners.cpp
+  test/test_view_score.cpp
 )
 
 if(ament_cmake_FOUND)

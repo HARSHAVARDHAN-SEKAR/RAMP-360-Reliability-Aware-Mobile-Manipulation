@@ -64,5 +64,8 @@ target_link_libraries(safety_monitor_node
   tf2_geometry_msgs::tf2_geometry_msgs)
 
 install(TARGETS mission_supervisor_node safety_monitor_node DESTINATION lib/${PROJECT_NAME})
-install(DIRECTORY behavior_trees config DESTINATION share/${PROJECT_NAME})
+install(DIRECTORY behavior_trees DESTINATION share/${PROJECT_NAME})
+if(IS_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/config")
+  install(DIRECTORY config DESTINATION share/${PROJECT_NAME})
+endif()
 ament_package()

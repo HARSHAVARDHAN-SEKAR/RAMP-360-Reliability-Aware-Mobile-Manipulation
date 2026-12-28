@@ -1,0 +1,538 @@
+{
+  "endpoint": "kinematic execution success among attempted fixed-model goals",
+  "limitations": "Not Gazebo or real grasps; conditional on attempted goals; shadow runs excluded; calibration not deployed.",
+  "development_seed": 2031,
+  "heldout_seed": 2032,
+  "modes": {
+    "closed_loop": {
+      "development_n": 514,
+      "heldout_n": 563,
+      "development_positive": 399,
+      "heldout_positive": 447,
+      "development_raw": {
+        "n": 514,
+        "positives": 399,
+        "brier": 0.21192534050583658,
+        "ece": 0.20306186770428003,
+        "log_loss": 1.551914566459845,
+        "bins": [
+          {
+            "lo": 0.8,
+            "hi": 1.0,
+            "count": 514,
+            "mean_prediction": 0.9793264591439688,
+            "frequency": 0.7762645914396887
+          }
+        ]
+      },
+      "heldout_raw": {
+        "n": 563,
+        "positives": 447,
+        "brier": 0.1956153641563055,
+        "ece": 0.18762238010657195,
+        "log_loss": 1.3445531962415163,
+        "bins": [
+          {
+            "lo": 0.8,
+            "hi": 1.0,
+            "count": 563,
+            "mean_prediction": 0.9815833037300178,
+            "frequency": 0.7939609236234458
+          }
+        ]
+      },
+      "fit_status": "fit_development_only",
+      "weights": [
+        0.05576223726649441,
+        0.8552141290319752
+      ],
+      "heldout_calibrated": {
+        "n": 563,
+        "positives": 447,
+        "brier": 0.16368685793799365,
+        "ece": 0.036035642694934485,
+        "log_loss": 0.5090619233806399,
+        "bins": [
+          {
+            "lo": 0.6,
+            "hi": 0.8,
+            "count": 448,
+            "mean_prediction": 0.7473258664503071,
+            "frequency": 0.7879464285714286
+          },
+          {
+            "lo": 0.8,
+            "hi": 1.0,
+            "count": 115,
+            "mean_prediction": 0.8355656957129189,
+            "frequency": 0.8173913043478261
+          }
+        ]
+      },
+      "heldout_by_level": {
+        "nominal": {
+          "raw": {
+            "n": 188,
+            "positives": 183,
+            "brier": 0.024648957446808506,
+            "ece": 0.007331914893616953,
+            "log_loss": 0.10997768928018695,
+            "bins": [
+              {
+                "lo": 0.8,
+                "hi": 1.0,
+                "count": 188,
+                "mean_prediction": 0.9807361702127659,
+                "frequency": 0.973404255319149
+              }
+            ]
+          },
+          "calibrated": {
+            "n": 188,
+            "positives": 183,
+            "brier": 0.07020341425784285,
+            "ece": 0.2106133123203181,
+            "log_loss": 0.2995294003946388,
+            "bins": [
+              {
+                "lo": 0.6,
+                "hi": 0.8,
+                "count": 155,
+                "mean_prediction": 0.7472969633887346,
+                "frequency": 0.967741935483871
+              },
+              {
+                "lo": 0.8,
+                "hi": 1.0,
+                "count": 33,
+                "mean_prediction": 0.835565695712919,
+                "frequency": 1.0
+              }
+            ]
+          }
+        },
+        "severe": {
+          "raw": {
+            "n": 187,
+            "positives": 99,
+            "brier": 0.44985887652406414,
+            "ece": 0.4520358288770055,
+            "log_loss": 3.395946234079135,
+            "bins": [
+              {
+                "lo": 0.8,
+                "hi": 1.0,
+                "count": 187,
+                "mean_prediction": 0.9814475935828878,
+                "frequency": 0.5294117647058824
+              }
+            ]
+          },
+          "calibrated": {
+            "n": 187,
+            "positives": 99,
+            "brier": 0.30540902049409724,
+            "ece": 0.23770781395032684,
+            "log_loss": 0.8295952422990464,
+            "bins": [
+              {
+                "lo": 0.6,
+                "hi": 0.8,
+                "count": 144,
+                "mean_prediction": 0.746680807590664,
+                "frequency": 0.5277777777777778
+              },
+              {
+                "lo": 0.8,
+                "hi": 1.0,
+                "count": 43,
+                "mean_prediction": 0.8355656957129187,
+                "frequency": 0.5348837209302325
+              }
+            ]
+          }
+        },
+        "shifted": {
+          "raw": {
+            "n": 188,
+            "positives": 165,
+            "brier": 0.11369061760638301,
+            "ece": 0.10490585106382988,
+            "log_loss": 0.5386473304601078,
+            "bins": [
+              {
+                "lo": 0.8,
+                "hi": 1.0,
+                "count": 188,
+                "mean_prediction": 0.982565425531915,
+                "frequency": 0.8776595744680851
+              }
+            ]
+          },
+          "calibrated": {
+            "n": 188,
+            "positives": 165,
+            "brier": 0.11620198035223286,
+            "ece": 0.11151071976472357,
+            "log_loss": 0.39976609191056667,
+            "bins": [
+              {
+                "lo": 0.6,
+                "hi": 0.8,
+                "count": 149,
+                "mean_prediction": 0.7479793459827391,
+                "frequency": 0.8523489932885906
+              },
+              {
+                "lo": 0.8,
+                "hi": 1.0,
+                "count": 39,
+                "mean_prediction": 0.835565695712919,
+                "frequency": 0.9743589743589743
+              }
+            ]
+          }
+        }
+      }
+    },
+    "open_loop": {
+      "development_n": 0,
+      "heldout_n": 0,
+      "development_positive": 0,
+      "heldout_positive": 0,
+      "fit_status": "not_fit: require >=20 attempts and both labels in each set"
+    }
+  },
+  "heldout_planner_comparison": [
+    {
+      "mode": "closed_loop",
+      "level": "nominal",
+      "method": "A_sequential",
+      "n": 240,
+      "attempted": 240,
+      "rejected": 0,
+      "success": 152,
+      "completion": 0.6333333333333333,
+      "attempted_failure": 88
+    },
+    {
+      "mode": "closed_loop",
+      "level": "nominal",
+      "method": "B_reachability",
+      "n": 240,
+      "attempted": 212,
+      "rejected": 28,
+      "success": 51,
+      "completion": 0.2125,
+      "attempted_failure": 161
+    },
+    {
+      "mode": "closed_loop",
+      "level": "nominal",
+      "method": "C_fixed_model",
+      "n": 240,
+      "attempted": 188,
+      "rejected": 52,
+      "success": 183,
+      "completion": 0.7625,
+      "attempted_failure": 5
+    },
+    {
+      "mode": "closed_loop",
+      "level": "nominal",
+      "method": "C_robust",
+      "n": 240,
+      "attempted": 188,
+      "rejected": 52,
+      "success": 183,
+      "completion": 0.7625,
+      "attempted_failure": 5
+    },
+    {
+      "mode": "closed_loop",
+      "level": "nominal",
+      "method": "D_clearance",
+      "n": 240,
+      "attempted": 183,
+      "rejected": 57,
+      "success": 175,
+      "completion": 0.7291666666666666,
+      "attempted_failure": 8
+    },
+    {
+      "mode": "closed_loop",
+      "level": "severe",
+      "method": "A_sequential",
+      "n": 240,
+      "attempted": 240,
+      "rejected": 0,
+      "success": 116,
+      "completion": 0.48333333333333334,
+      "attempted_failure": 124
+    },
+    {
+      "mode": "closed_loop",
+      "level": "severe",
+      "method": "B_reachability",
+      "n": 240,
+      "attempted": 212,
+      "rejected": 28,
+      "success": 19,
+      "completion": 0.07916666666666666,
+      "attempted_failure": 193
+    },
+    {
+      "mode": "closed_loop",
+      "level": "severe",
+      "method": "C_fixed_model",
+      "n": 240,
+      "attempted": 187,
+      "rejected": 53,
+      "success": 99,
+      "completion": 0.4125,
+      "attempted_failure": 88
+    },
+    {
+      "mode": "closed_loop",
+      "level": "severe",
+      "method": "C_robust",
+      "n": 240,
+      "attempted": 114,
+      "rejected": 126,
+      "success": 107,
+      "completion": 0.44583333333333336,
+      "attempted_failure": 7
+    },
+    {
+      "mode": "closed_loop",
+      "level": "severe",
+      "method": "D_clearance",
+      "n": 240,
+      "attempted": 183,
+      "rejected": 57,
+      "success": 83,
+      "completion": 0.3458333333333333,
+      "attempted_failure": 100
+    },
+    {
+      "mode": "closed_loop",
+      "level": "shifted",
+      "method": "A_sequential",
+      "n": 240,
+      "attempted": 240,
+      "rejected": 0,
+      "success": 149,
+      "completion": 0.6208333333333333,
+      "attempted_failure": 91
+    },
+    {
+      "mode": "closed_loop",
+      "level": "shifted",
+      "method": "B_reachability",
+      "n": 240,
+      "attempted": 212,
+      "rejected": 28,
+      "success": 22,
+      "completion": 0.09166666666666666,
+      "attempted_failure": 190
+    },
+    {
+      "mode": "closed_loop",
+      "level": "shifted",
+      "method": "C_fixed_model",
+      "n": 240,
+      "attempted": 188,
+      "rejected": 52,
+      "success": 165,
+      "completion": 0.6875,
+      "attempted_failure": 23
+    },
+    {
+      "mode": "closed_loop",
+      "level": "shifted",
+      "method": "C_robust",
+      "n": 240,
+      "attempted": 177,
+      "rejected": 63,
+      "success": 171,
+      "completion": 0.7125,
+      "attempted_failure": 6
+    },
+    {
+      "mode": "closed_loop",
+      "level": "shifted",
+      "method": "D_clearance",
+      "n": 240,
+      "attempted": 183,
+      "rejected": 57,
+      "success": 155,
+      "completion": 0.6458333333333334,
+      "attempted_failure": 28
+    },
+    {
+      "mode": "open_loop",
+      "level": "nominal",
+      "method": "A_sequential",
+      "n": 240,
+      "attempted": 240,
+      "rejected": 0,
+      "success": 6,
+      "completion": 0.025,
+      "attempted_failure": 234
+    },
+    {
+      "mode": "open_loop",
+      "level": "nominal",
+      "method": "B_reachability",
+      "n": 240,
+      "attempted": 212,
+      "rejected": 28,
+      "success": 4,
+      "completion": 0.016666666666666666,
+      "attempted_failure": 208
+    },
+    {
+      "mode": "open_loop",
+      "level": "nominal",
+      "method": "C_fixed_model",
+      "n": 240,
+      "attempted": 0,
+      "rejected": 240,
+      "success": 0,
+      "completion": 0.0,
+      "attempted_failure": 0
+    },
+    {
+      "mode": "open_loop",
+      "level": "nominal",
+      "method": "C_robust",
+      "n": 240,
+      "attempted": 0,
+      "rejected": 240,
+      "success": 0,
+      "completion": 0.0,
+      "attempted_failure": 0
+    },
+    {
+      "mode": "open_loop",
+      "level": "nominal",
+      "method": "D_clearance",
+      "n": 240,
+      "attempted": 183,
+      "rejected": 57,
+      "success": 9,
+      "completion": 0.0375,
+      "attempted_failure": 174
+    },
+    {
+      "mode": "open_loop",
+      "level": "severe",
+      "method": "A_sequential",
+      "n": 240,
+      "attempted": 240,
+      "rejected": 0,
+      "success": 7,
+      "completion": 0.029166666666666667,
+      "attempted_failure": 233
+    },
+    {
+      "mode": "open_loop",
+      "level": "severe",
+      "method": "B_reachability",
+      "n": 240,
+      "attempted": 212,
+      "rejected": 28,
+      "success": 1,
+      "completion": 0.004166666666666667,
+      "attempted_failure": 211
+    },
+    {
+      "mode": "open_loop",
+      "level": "severe",
+      "method": "C_fixed_model",
+      "n": 240,
+      "attempted": 0,
+      "rejected": 240,
+      "success": 0,
+      "completion": 0.0,
+      "attempted_failure": 0
+    },
+    {
+      "mode": "open_loop",
+      "level": "severe",
+      "method": "C_robust",
+      "n": 240,
+      "attempted": 0,
+      "rejected": 240,
+      "success": 0,
+      "completion": 0.0,
+      "attempted_failure": 0
+    },
+    {
+      "mode": "open_loop",
+      "level": "severe",
+      "method": "D_clearance",
+      "n": 240,
+      "attempted": 183,
+      "rejected": 57,
+      "success": 4,
+      "completion": 0.016666666666666666,
+      "attempted_failure": 179
+    },
+    {
+      "mode": "open_loop",
+      "level": "shifted",
+      "method": "A_sequential",
+      "n": 240,
+      "attempted": 240,
+      "rejected": 0,
+      "success": 5,
+      "completion": 0.020833333333333332,
+      "attempted_failure": 235
+    },
+    {
+      "mode": "open_loop",
+      "level": "shifted",
+      "method": "B_reachability",
+      "n": 240,
+      "attempted": 212,
+      "rejected": 28,
+      "success": 2,
+      "completion": 0.008333333333333333,
+      "attempted_failure": 210
+    },
+    {
+      "mode": "open_loop",
+      "level": "shifted",
+      "method": "C_fixed_model",
+      "n": 240,
+      "attempted": 0,
+      "rejected": 240,
+      "success": 0,
+      "completion": 0.0,
+      "attempted_failure": 0
+    },
+    {
+      "mode": "open_loop",
+      "level": "shifted",
+      "method": "C_robust",
+      "n": 240,
+      "attempted": 0,
+      "rejected": 240,
+      "success": 0,
+      "completion": 0.0,
+      "attempted_failure": 0
+    },
+    {
+      "mode": "open_loop",
+      "level": "shifted",
+      "method": "D_clearance",
+      "n": 240,
+      "attempted": 183,
+      "rejected": 57,
+      "success": 3,
+      "completion": 0.0125,
+      "attempted_failure": 180
+    }
+  ]
+}

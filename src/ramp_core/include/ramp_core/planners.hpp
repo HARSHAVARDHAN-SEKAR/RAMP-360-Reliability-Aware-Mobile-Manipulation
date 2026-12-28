@@ -124,6 +124,19 @@ public:
   PlanResult plan(const PlanRequest & req) override;
 };
 
+/// Deterministic comparison: fixed measured bias and axial/yaw margins, no Monte Carlo.
+class ClearancePlanner : public Planner
+{
+public:
+  ClearancePlanner(const RobotModel & robot, const Scene & scene,
+    const PlannerParams & params, const NoiseModel & noise)
+  : Planner(robot, scene, params), noise_(noise) {}
+  std::string name() const override {return "D_clearance";}
+  PlanResult plan(const PlanRequest & req) override;
+private:
+  NoiseModel noise_;
+};
+
 class RobustPlanner : public Planner
 {
 public:

@@ -212,6 +212,8 @@ int main(int argc, char ** argv)
               planner = std::make_unique<SequentialPlanner>(robot, sc.scene, params);
             } else if (m == "B_reachability") {
               planner = std::make_unique<ReachabilityPlanner>(robot, sc.scene, params);
+            } else if (m == "D_clearance") {
+              planner = std::make_unique<ClearancePlanner>(robot, sc.scene, params, assumed_fixed);
             } else if (m == "C_robust") {
               planner = std::make_unique<RobustPlanner>(robot, sc.scene, params, noise, pseed);
             } else if (m == "C_fixed_model") {
