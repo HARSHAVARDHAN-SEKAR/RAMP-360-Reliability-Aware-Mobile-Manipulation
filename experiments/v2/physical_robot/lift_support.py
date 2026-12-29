@@ -8,6 +8,7 @@ import json
 import math
 import numpy as np
 from plan_pick import ARM, FRAME, endpoint_state, trajectory_ok, start_error
+from stand_off_seating import config as stand_off_config, check_clearance, stand_off_at_rest
 
 LIFT_M=.12
 
@@ -124,12 +125,13 @@ def proxy_status(scene, expected_world):
     return {'world_objects':world,'target_proxy_count':len(attached),'target_proxy_link_ok':link_ok,'touch_links_ok':touch_ok,'support_pair_allowed':allowed,'missing_world_objects':missing,'passed':bool(link_ok and touch_ok and allowed and not missing and 'target_box' not in world)}
 
 
-def prepare_lift(node,call,live_state,manifest,run,transfer=False):
+def prepare_lift(node,call,live_state,manifest,run,transfer=False,stand_off=False,stand_off_profile='original'):
     """Plan and check a vertical path using a nominal attached planning proxy.
     Caller maintains grip, monitors contact, and aborts on loss during every call.
     Temporary support allowance is only for target_box/counter, with a separate
     sampled geometric no-penetration check. No real-time collision guarantee.
     """
+    if stand_off and not transfer: raise ValueError("Stand-off requires transfer")
     from geometry_msgs.msg import Pose
     from shape_msgs.msg import SolidPrimitive
     from moveit_msgs.msg import AttachedCollisionObject, CollisionObject, PlanningSceneComponents
@@ -194,6 +196,7 @@ def prepare_lift(node,call,live_state,manifest,run,transfer=False):
         raise TypeError(type(x).__name__)
     data=json.loads(json.dumps(message_to_ordereddict(res.solution),default=default,allow_nan=False))
     for filename,d in [('lift_plan.json',data),('lower_plan.json',reverse_trajectory(data))]: (run/filename).write_text(json.dumps(d,indent=2)+'\n')
+    stand_off_plan=None
     if transfer:
         from transport_support import transfer_goal, check_transfer_point
         delta, target_map = transfer_goal(manifest)
@@ -203,7 +206,8 @@ def prepare_lift(node,call,live_state,manifest,run,transfer=False):
         future.is_diff=True
         high=p0+np.array([0.,0.,LIFT_M]); shifted=high+delta
         segments={}
-        for name,begin_xyz,end_xyz in [('transport',high,shifted),('lower',shifted,p0+delta)]:
+        lower_goal=p0+delta+np.array([0.,0.,stand_off_config(stand_off_profile)['nominal_stand_off_m'] if stand_off else 0.])
+        for name,begin_xyz,end_xyz in [('transport',high,shifted),('lower',shifted,lower_goal)]:
             target=copy.deepcopy(tcp)
             target.position.x,target.position.y,target.position.z=map(float,end_xyz)
             cart.start_state=future; cart.waypoints=[target]
@@ -225,6 +229,8 @@ def prepare_lift(node,call,live_state,manifest,run,transfer=False):
                 if abs(np.dot(qq,q0))<math.cos(.025/2): raise RuntimeError(name+' orientation deviation')
                 previous=check_transfer_point(pp,center,bottom,begin_xyz,end_xyz,box,counter,support_z,name,previous,i==len(path2.points)-1)
                 min_clearance=min(min_clearance,bottom-support_z)
+                if stand_off and name=='lower':
+                    check_clearance(bottom-support_z,terminal=i==len(path2.points)-1,profile=stand_off_profile)
             future=copy.deepcopy(test)
             raw=json.loads(json.dumps(message_to_ordereddict(rr.solution),default=default,allow_nan=False))
             # Double reversal retains order and timing, normalising only small
@@ -232,5 +238,42 @@ def prepare_lift(node,call,live_state,manifest,run,transfer=False):
             rest=reverse_trajectory(reverse_trajectory(raw))
             (run/(name+'_plan.json')).write_text(json.dumps(rest,indent=2)+'\n')
             segments[name]={'fraction':float(rr.fraction),'points':len(path2.points),'max_joint_step_rad':step,'min_nominal_support_clearance_m':min_clearance}
+            if stand_off and name=='lower':
+                stand_off_plan={'planned_min_clearance_m':float(min_clearance),
+                    'planned_end_clearance_m':float(bottom-support_z),
+                    'relative_payload_p':rel_p.tolist(),'relative_payload_q':rel_q.tolist(),
+                    'reference_tcp_q':q0.tolist(),'box_size':list(box['size']),
+                    'support_z':float(support_z),
+                    'target_center_xy':(np.asarray(box['position'])+delta)[:2].tolist()}
+                segments[name]['stand_off_plan']=stand_off_plan
         (run/'transfer_plan_report.json').write_text(json.dumps({'target_map_m':target_map,'delta_base_m':delta.tolist(),'segments':segments,'planning_proxy_only':True},indent=2)+'\n')
-    return {'fraction':float(res.fraction),'points':len(path.points),'max_joint_step_rad':jump,'min_nominal_support_clearance_m':minimum,'end_nominal_support_clearance_m':end[1]-support_z,'planning_proxy_only':True,'allowed_support_pair':['target_box','counter']}
+    result={'fraction':float(res.fraction),'points':len(path.points),'max_joint_step_rad':jump,'min_nominal_support_clearance_m':minimum,'end_nominal_support_clearance_m':end[1]-support_z,'planning_proxy_only':True,'allowed_support_pair':['target_box','counter']}
+
+    if stand_off: result['stand_off_plan']=stand_off_plan
+    return result
+
+
+def verify_stand_off_endpoint(call,live_state,manifest,plan,profile='original'):
+    """FK of measured arm joints, with the nominal (not measured) payload transform."""
+    from moveit_msgs.srv import GetPositionFK
+    from transport_support import support_contains
+    st=live_state()
+    js=st.joint_state
+    positions=dict(zip(js.name,js.position)); velocities=dict(zip(js.name,js.velocity))
+    reference=[positions[n] for n in ARM]
+    if not stand_off_at_rest(reference,[velocities[n] for n in ARM]):
+        raise RuntimeError('Stand-off endpoint arm not at rest')
+    req=GetPositionFK.Request(); req.header.frame_id=FRAME; req.fk_link_names=['tcp_link']; req.robot_state=st
+    res=call(GetPositionFK,'/compute_fk',req)
+    if res.error_code.val!=1 or len(res.pose_stamped)!=1: raise RuntimeError('Stand-off endpoint FK failed')
+    p,q=pose_array(res.pose_stamped[0].pose)
+    center,bottom=proxy_bounds(p,q,plan['relative_payload_p'],plan['relative_payload_q'],plan['box_size'])
+    box=next(b for b in manifest['geometry']['boxes'] if b['name']=='target_box')
+    counter=next(b for b in manifest['geometry']['boxes'] if b['name']=='counter')
+    if (not np.all(np.isfinite(center)) or not support_contains(center,box,counter) or
+            np.linalg.norm(center[:2]-np.array(plan['target_center_xy']))>.008 or
+            abs(np.dot(q,plan['reference_tcp_q']))<math.cos(.025/2)):
+        raise RuntimeError('Stand-off measured endpoint geometry mismatch')
+    clearance=check_clearance(bottom-plan['support_z'],terminal=True,profile=profile)
+    return {'passed':True,'planning_proxy_only':True,'nominal_proxy_clearance_m':float(clearance),
+            'arm_reference_rad':dict(zip(ARM,map(float,reference)))}

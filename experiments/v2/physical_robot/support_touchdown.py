@@ -12,6 +12,9 @@ SUPPORT_CONFIG={'topic':SUPPORT_TOPIC,'support_collision':SUPPORT_COLLISION,
 CONTACT_AGE_S=.10
 CONTACT_WALL_AGE_S=.5
 SETTLED_S=.10
+CONFIRM_DURATION_S=.10
+CONFIRM_MAX_GAP_S=.04
+CONFIRM_MIN_MESSAGES=3
 
 
 def configure_sensor(world, bridge):
@@ -116,3 +119,57 @@ class TouchdownSettle:
             self.reference=tuple(positions)
             return False
         return sim-self.start>=SETTLED_S and hits-self.first_hits>=2
+
+
+class TouchdownConfirmation:
+    """Reject brief contact bursts while following the original lower path.
+
+    Times refer to the current simulated clock at contact receipt, not measured
+    contact force. Count only new hits, and require a span of observed messages.
+    No extra downward waypoint, new trajectory, or ground-truth control.
+    """
+    def __init__(self):
+        self.first_contact=None
+        self.start=None
+        self.last=None
+        self.hits=None
+        self.messages=0
+        self.episodes=0
+        self.confirmed_sim_s=None
+        self.max_span_s=0.
+
+    def reset_episode(self):
+        self.start=self.last=self.hits=None
+        self.messages=0
+
+    def update(self,sim,hit,hit_stamp,hit_count):
+        if not (hit and math.isfinite(sim) and math.isfinite(hit_stamp) and
+                0<=sim-hit_stamp<=CONFIRM_MAX_GAP_S):
+            self.reset_episode()
+            return False
+        if self.first_contact is None:
+            self.first_contact=hit_stamp
+        if (self.start is None or hit_stamp<self.last or
+                hit_stamp-self.last>CONFIRM_MAX_GAP_S or hit_count<self.hits):
+            self.start=self.last=hit_stamp
+            self.hits=hit_count
+            self.messages=1
+            self.episodes+=1
+        elif hit_count>self.hits:
+            self.last=hit_stamp
+            self.hits=hit_count
+            # One observation per callback/poll, not inferred hidden hits.
+            self.messages+=1
+        span=self.last-self.start
+        self.max_span_s=max(self.max_span_s,span)
+        if span+1e-12>=CONFIRM_DURATION_S and self.messages>=CONFIRM_MIN_MESSAGES:
+            self.confirmed_sim_s=sim
+            return True
+        return False
+
+    def report(self):
+        return {'first_contact_sim_s':self.first_contact,
+                'confirmed_sim_s':self.confirmed_sim_s,
+                'episodes':self.episodes,'max_observed_contact_span_s':self.max_span_s,
+                'required_span_s':CONFIRM_DURATION_S,'max_gap_s':CONFIRM_MAX_GAP_S,
+                'min_observations':CONFIRM_MIN_MESSAGES}

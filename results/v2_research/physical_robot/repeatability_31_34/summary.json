@@ -1,0 +1,584 @@
+{
+  "planned_trials": 4,
+  "planned_run_numbers": [
+    31,
+    32,
+    33,
+    34
+  ],
+  "attempted_trials": 2,
+  "not_attempted": [
+    33,
+    34
+  ],
+  "counts": {
+    "passed": 1,
+    "trial_failed": 1,
+    "infrastructure_error": 0,
+    "interrupted": 0
+  },
+  "pass_fraction_of_planned": 0.25,
+  "pass_fraction_of_attempted": 0.5,
+  "all_planned_passed": false,
+  "all_cleanup_ok": false,
+  "configuration": {
+    "x": 3.662,
+    "y": 4.788,
+    "yaw_deg": 120,
+    "pick_yaw_index": 1,
+    "transport_time_scale": 8,
+    "lower_time_scale": 16,
+    "center_profile": "low-bandwidth",
+    "center_control": true,
+    "support_touchdown": true,
+    "gui": true,
+    "simulation_only": true,
+    "reference_pregrasp": "pick_transfer_07",
+    "protocol": "higher_preload_v5",
+    "confirmed_touchdown": true,
+    "stable_startup": true,
+    "confirmation_duration_sim_s": 0.1,
+    "confirmation_max_gap_sim_s": 0.04,
+    "confirmation_min_observations": 3,
+    "startup_stable_sim_s": 0.5,
+    "startup_stable_wall_s": 0.5,
+    "grasp_profile": {
+      "name": "deep_engagement_70mm",
+      "baseline_depth_m": 0.03,
+      "depth_m": 0.07,
+      "nominal_tip_clearance_m": 0.03
+    },
+    "support_wrench_diagnostics": true,
+    "force_seating": true,
+    "effective_touchdown_policy": "force_seating",
+    "support_load_policy": {
+      "stop_weight_fraction": 0.2,
+      "min_seating_mean_closing_n": 0.8,
+      "seating_rate_n_s": 0.75,
+      "seating_timeout_sim_s": 5.833333333333333,
+      "stable_load_min_fraction": 0.8,
+      "stable_load_max_fraction": 1.3,
+      "overload_fraction": 2.5,
+      "stable_load_sim_s": 0.2,
+      "load_max_gap_sim_s": 0.04,
+      "release_min_fraction": 0.6,
+      "starting_mean_closing_n": 4.0
+    },
+    "grasp_preload": {
+      "name": "higher_preload_4n",
+      "nominal_closing_n": 4.0,
+      "baseline_closing_n": 3.0,
+      "closing_ramp_rate_n_s": 0.75,
+      "closing_ramp_duration_sim_s": 5.333333333333333,
+      "command_cap_n": 4.5,
+      "finger_contact_wrenches": "diagnostic_only"
+    },
+    "finger_wrench_diagnostics": true
+  },
+  "trials": [
+    {
+      "run_number": 31,
+      "run": "/root/ramp_ws/results/v2_research/physical_robot/pick_transfer_31",
+      "ros_domain_id": "124",
+      "gz_partition": "ramp_physical_transfer_31",
+      "classification": "passed",
+      "reason": null,
+      "approach_returncode": 0,
+      "cleanup_ok": true,
+      "wall_duration_s": 178.21525497897528,
+      "reported_outcome": "stationary_physical_transfer_pass",
+      "failed_stage": null,
+      "lower_completion_mode": "contact_terminated",
+      "lift_min_rise_m": 0.11983757741413015,
+      "touchdown_policy": "force_seating",
+      "touchdown_confirmation": null,
+      "startup_sync": {
+        "passed": true,
+        "required_sim_s": 0.5,
+        "required_wall_s": 0.5,
+        "resets": 0,
+        "ready_sim_s": 4.993
+      },
+      "force_stop_observation": {
+        "sim_s": 159.821,
+        "source_stamp_s": 159.821,
+        "reported_z_n": 9.263275090096394
+      },
+      "support_load_seating": {
+        "configuration": {
+          "stop_weight_fraction": 0.2,
+          "min_seating_mean_closing_n": 0.8,
+          "seating_rate_n_s": 0.75,
+          "seating_timeout_sim_s": 5.833333333333333,
+          "stable_load_min_fraction": 0.8,
+          "stable_load_max_fraction": 1.3,
+          "overload_fraction": 2.5,
+          "stable_load_sim_s": 0.2,
+          "load_max_gap_sim_s": 0.04,
+          "release_min_fraction": 0.6,
+          "starting_mean_closing_n": 4.0
+        },
+        "rest_calibration_passed": true,
+        "verified": true,
+        "rest_calibration": {
+          "nominal_weight": {
+            "mass_kg": 0.2,
+            "gravity_m_s2": 9.8,
+            "weight_n": 1.9600000000000002,
+            "gravity_from_sdf": false
+          },
+          "rest_samples": 125,
+          "rest_median_reported_z_n": 1.9599999834203725,
+          "rest_median_horizontal_n": 2.298247346357655e-10,
+          "rest_consistent_with_nominal_weight": true,
+          "limitations": "Gazebo reported body wrenches, receipt-time freshness; not a calibrated physical force sensor."
+        },
+        "rest_distinct_source_samples": 125,
+        "stop_weight_fraction": 0.2,
+        "min_seating_mean_closing_n": 0.8,
+        "seating_rate_n_s": 0.75,
+        "seating_timeout_sim_s": 5.833333333333333,
+        "stable_load_min_fraction": 0.8,
+        "stable_load_max_fraction": 1.3,
+        "overload_fraction": 2.5,
+        "stable_load_sim_s": 0.2,
+        "load_max_gap_sim_s": 0.04,
+        "release_min_fraction": 0.6,
+        "starting_mean_closing_n": 4.0,
+        "weight_n": 1.9600000000000002,
+        "started_sim_s": 159.847,
+        "verified_sim_s": 164.542,
+        "min_mean_closing_n": 0.9842500000000101,
+        "final_mean_closing_n": 0.9842500000000101,
+        "max_stationary_reported_z_n": 3.4641561764498454,
+        "last_reported_z_n": 1.8537313879160848,
+        "stable_load_span_sim_s": 0.20400000000000773,
+        "stable_load_observations": 11
+      },
+      "grasp_profile": {
+        "name": "deep_engagement_70mm",
+        "baseline_depth_m": 0.03,
+        "depth_m": 0.07,
+        "nominal_tip_clearance_m": 0.03
+      },
+      "grasp_preload": {
+        "name": "higher_preload_4n",
+        "nominal_closing_n": 4.0,
+        "baseline_closing_n": 3.0,
+        "closing_ramp_rate_n_s": 0.75,
+        "closing_ramp_duration_sim_s": 5.333333333333333,
+        "command_cap_n": 4.5,
+        "finger_contact_wrenches": "diagnostic_only"
+      },
+      "finger_wrench_diagnostic": {
+        "diagnostic_only": true,
+        "valid_samples_by_phase": {
+          "contact_close": {
+            "left": 240,
+            "right": 240
+          },
+          "contact_hold": {
+            "left": 72,
+            "right": 72
+          },
+          "lift": {
+            "left": 353,
+            "right": 353
+          },
+          "lift_hold": {
+            "left": 120,
+            "right": 120
+          },
+          "transport": {
+            "left": 534,
+            "right": 534
+          },
+          "lower": {
+            "left": 1427,
+            "right": 1427
+          },
+          "seat": {
+            "left": 230,
+            "right": 230
+          },
+          "release": {
+            "left": 4,
+            "right": 4
+          },
+          "placement_hold": {
+            "left": 0,
+            "right": 0
+          }
+        },
+        "limitations": "Gazebo reported target-body wrench vectors and point positions; not calibrated finger forces, slip estimates or full contact patches; no use in control."
+      },
+      "payload_tilt_evaluation": {
+        "lift": {
+          "samples": 353,
+          "max_deg": 0.0018718005378132894,
+          "end_deg": 0.0018278276866807944
+        },
+        "lift_hold": {
+          "samples": 120,
+          "max_deg": 0.0018278837165884671,
+          "end_deg": 0.0018278837165884671
+        },
+        "transport": {
+          "samples": 534,
+          "max_deg": 0.0018292231376189198,
+          "end_deg": 0.0018292231376189198
+        },
+        "lower": {
+          "samples": 1427,
+          "max_deg": 0.0018323347004121388,
+          "end_deg": 0.0018323347004121388
+        },
+        "seat": {
+          "samples": 230,
+          "max_deg": 0.0018323347004121388,
+          "end_deg": 0.0005886383872878651
+        },
+        "release": {
+          "samples": 112,
+          "max_deg": 0.0019949193609942752,
+          "end_deg": 1.3793135379158992e-05
+        },
+        "placement_hold": {
+          "samples": 122,
+          "max_deg": 1.3793135379158992e-05,
+          "end_deg": 1.3793135379158992e-05
+        }
+      },
+      "support_wrench_diagnostic": {
+        "diagnostic_only": false,
+        "nominal_weight": {
+          "mass_kg": 0.2,
+          "gravity_m_s2": 9.8,
+          "weight_n": 1.9600000000000002,
+          "gravity_from_sdf": false
+        },
+        "rest_samples": 125,
+        "rest_median_reported_z_n": 1.9599999834203725,
+        "rest_median_horizontal_n": 2.298247346357655e-10,
+        "rest_consistent_with_nominal_weight": true,
+        "phases": {
+          "open": {
+            "samples": 125,
+            "valid_wrench_samples": 125,
+            "median_reported_z_n": 1.9599999834203725,
+            "min_reported_z_n": 1.9599999834203725,
+            "max_reported_z_n": 1.9599999834203725
+          },
+          "contact_close": {
+            "samples": 256,
+            "valid_wrench_samples": 256,
+            "median_reported_z_n": 1.9599182457191435,
+            "min_reported_z_n": 1.8159083719370073,
+            "max_reported_z_n": 3.1328972295782567
+          },
+          "contact_hold": {
+            "samples": 72,
+            "valid_wrench_samples": 72,
+            "median_reported_z_n": 1.960036430041591,
+            "min_reported_z_n": 1.9599134281541746,
+            "max_reported_z_n": 1.9600443758919512
+          },
+          "lift": {
+            "samples": 353,
+            "valid_wrench_samples": 2,
+            "median_reported_z_n": 0.0,
+            "min_reported_z_n": 0.0,
+            "max_reported_z_n": 0.0
+          },
+          "lift_hold": {
+            "samples": 120,
+            "valid_wrench_samples": 0,
+            "median_reported_z_n": null,
+            "min_reported_z_n": null,
+            "max_reported_z_n": null
+          },
+          "transport": {
+            "samples": 534,
+            "valid_wrench_samples": 0,
+            "median_reported_z_n": null,
+            "min_reported_z_n": null,
+            "max_reported_z_n": null
+          },
+          "lower": {
+            "samples": 1427,
+            "valid_wrench_samples": 1,
+            "median_reported_z_n": 9.231844350862177,
+            "min_reported_z_n": 9.231844350862177,
+            "max_reported_z_n": 9.231844350862177
+          },
+          "seat": {
+            "samples": 230,
+            "valid_wrench_samples": 35,
+            "median_reported_z_n": 2.8146497445445062,
+            "min_reported_z_n": 0.0,
+            "max_reported_z_n": 3.4641561764498454
+          },
+          "release": {
+            "samples": 112,
+            "valid_wrench_samples": 112,
+            "median_reported_z_n": 1.9599999922180023,
+            "min_reported_z_n": 1.8495809163956123,
+            "max_reported_z_n": 1.9599999922180023
+          },
+          "placement_hold": {
+            "samples": 122,
+            "valid_wrench_samples": 122,
+            "median_reported_z_n": 1.9599999922180023,
+            "min_reported_z_n": 1.9599999922180023,
+            "max_reported_z_n": 1.9599999922180023
+          }
+        },
+        "limitations": "Gazebo reported body wrenches with source-header and receipt freshness; not a calibrated physical force sensor."
+      },
+      "placement_xy_error_m": 2.27735370448224e-05,
+      "placement_height_error_m": 4.087412466879936e-05,
+      "placement_support_fraction": 1.0,
+      "placement_samples": 122,
+      "stamp_skews_seen": 0,
+      "max_sampled_loaded_finger_displacement_m": 4.892847004992408e-05,
+      "fault_snapshot_finger_displacement_m": null,
+      "max_loaded_finger_displacement_m": 4.892847004992408e-05,
+      "loaded_bilateral_recorded": true
+    },
+    {
+      "run_number": 32,
+      "run": "/root/ramp_ws/results/v2_research/physical_robot/pick_transfer_32",
+      "ros_domain_id": "125",
+      "gz_partition": "ramp_physical_transfer_32",
+      "classification": "trial_failed",
+      "reason": "Excessive stationary support reaction during seating",
+      "approach_returncode": 2,
+      "cleanup_ok": false,
+      "wall_duration_s": 177.7016808039043,
+      "cleanup_warning": "A launched process group did not disappear; next trial refused",
+      "reported_outcome": "invalid_run",
+      "failed_stage": "seat",
+      "lower_completion_mode": "trajectory_endpoint",
+      "lift_min_rise_m": 0.11991061663661406,
+      "touchdown_policy": "force_seating",
+      "touchdown_confirmation": null,
+      "startup_sync": {
+        "passed": true,
+        "required_sim_s": 0.5,
+        "required_wall_s": 0.5,
+        "resets": 0,
+        "ready_sim_s": 4.966
+      },
+      "force_stop_observation": {
+        "sim_s": 148.594,
+        "source_stamp_s": 148.594,
+        "reported_z_n": 9.261362340698899
+      },
+      "support_load_seating": {
+        "configuration": {
+          "stop_weight_fraction": 0.2,
+          "min_seating_mean_closing_n": 0.8,
+          "seating_rate_n_s": 0.75,
+          "seating_timeout_sim_s": 5.833333333333333,
+          "stable_load_min_fraction": 0.8,
+          "stable_load_max_fraction": 1.3,
+          "overload_fraction": 2.5,
+          "stable_load_sim_s": 0.2,
+          "load_max_gap_sim_s": 0.04,
+          "release_min_fraction": 0.6,
+          "starting_mean_closing_n": 4.0
+        },
+        "rest_calibration_passed": true,
+        "verified": false,
+        "rest_calibration": {
+          "nominal_weight": {
+            "mass_kg": 0.2,
+            "gravity_m_s2": 9.8,
+            "weight_n": 1.9600000000000002,
+            "gravity_from_sdf": false
+          },
+          "rest_samples": 125,
+          "rest_median_reported_z_n": 1.9599999834203725,
+          "rest_median_horizontal_n": 2.298247346357655e-10,
+          "rest_consistent_with_nominal_weight": true,
+          "limitations": "Gazebo reported body wrenches, receipt-time freshness; not a calibrated physical force sensor."
+        },
+        "rest_distinct_source_samples": 125,
+        "stop_weight_fraction": 0.2,
+        "min_seating_mean_closing_n": 0.8,
+        "seating_rate_n_s": 0.75,
+        "seating_timeout_sim_s": 5.833333333333333,
+        "stable_load_min_fraction": 0.8,
+        "stable_load_max_fraction": 1.3,
+        "overload_fraction": 2.5,
+        "stable_load_sim_s": 0.2,
+        "load_max_gap_sim_s": 0.04,
+        "release_min_fraction": 0.6,
+        "starting_mean_closing_n": 4.0,
+        "weight_n": 1.9600000000000002,
+        "started_sim_s": 148.594,
+        "verified_sim_s": null,
+        "min_mean_closing_n": 4.0,
+        "final_mean_closing_n": 4.0,
+        "max_stationary_reported_z_n": 9.240566326430583,
+        "last_reported_z_n": 9.240566326430583,
+        "stable_load_span_sim_s": 0.0,
+        "stable_load_observations": 0
+      },
+      "grasp_profile": {
+        "name": "deep_engagement_70mm",
+        "baseline_depth_m": 0.03,
+        "depth_m": 0.07,
+        "nominal_tip_clearance_m": 0.03
+      },
+      "grasp_preload": {
+        "name": "higher_preload_4n",
+        "nominal_closing_n": 4.0,
+        "baseline_closing_n": 3.0,
+        "closing_ramp_rate_n_s": 0.75,
+        "closing_ramp_duration_sim_s": 5.333333333333333,
+        "command_cap_n": 4.5,
+        "finger_contact_wrenches": "diagnostic_only"
+      },
+      "finger_wrench_diagnostic": {
+        "diagnostic_only": true,
+        "valid_samples_by_phase": {
+          "contact_close": {
+            "left": 241,
+            "right": 241
+          },
+          "contact_hold": {
+            "left": 72,
+            "right": 72
+          },
+          "lift": {
+            "left": 352,
+            "right": 352
+          },
+          "lift_hold": {
+            "left": 120,
+            "right": 120
+          },
+          "transport": {
+            "left": 531,
+            "right": 531
+          },
+          "lower": {
+            "left": 1420,
+            "right": 1420
+          },
+          "seat": {
+            "left": 0,
+            "right": 0
+          },
+          "release": {
+            "left": 0,
+            "right": 0
+          },
+          "placement_hold": {
+            "left": 0,
+            "right": 0
+          }
+        },
+        "limitations": "Gazebo reported target-body wrench vectors and point positions; not calibrated finger forces, slip estimates or full contact patches; no use in control."
+      },
+      "payload_tilt_evaluation": {
+        "lift": {
+          "samples": 352,
+          "max_deg": 0.0018933741060370138,
+          "end_deg": 0.0018727931184646142
+        },
+        "lift_hold": {
+          "samples": 120,
+          "max_deg": 0.0018727931184646142,
+          "end_deg": 0.0018727390160362246
+        },
+        "transport": {
+          "samples": 531,
+          "max_deg": 0.0018727390160362246,
+          "end_deg": 0.0018712940196256855
+        },
+        "lower": {
+          "samples": 1420,
+          "max_deg": 0.0018712940196256855,
+          "end_deg": 0.0018679736220700738
+        }
+      },
+      "support_wrench_diagnostic": {
+        "diagnostic_only": false,
+        "nominal_weight": {
+          "mass_kg": 0.2,
+          "gravity_m_s2": 9.8,
+          "weight_n": 1.9600000000000002,
+          "gravity_from_sdf": false
+        },
+        "rest_samples": 125,
+        "rest_median_reported_z_n": 1.9599999834203725,
+        "rest_median_horizontal_n": 2.298247346357655e-10,
+        "rest_consistent_with_nominal_weight": true,
+        "phases": {
+          "open": {
+            "samples": 125,
+            "valid_wrench_samples": 125,
+            "median_reported_z_n": 1.9599999834203725,
+            "min_reported_z_n": 1.9599999834203725,
+            "max_reported_z_n": 1.9599999834203725
+          },
+          "contact_close": {
+            "samples": 257,
+            "valid_wrench_samples": 257,
+            "median_reported_z_n": 1.9599247155613768,
+            "min_reported_z_n": 1.804664840315316,
+            "max_reported_z_n": 3.0691474553166995
+          },
+          "contact_hold": {
+            "samples": 72,
+            "valid_wrench_samples": 72,
+            "median_reported_z_n": 1.960043371313935,
+            "min_reported_z_n": 1.959920453782195,
+            "max_reported_z_n": 1.960050762791476
+          },
+          "lift": {
+            "samples": 352,
+            "valid_wrench_samples": 2,
+            "median_reported_z_n": 0.0,
+            "min_reported_z_n": 0.0,
+            "max_reported_z_n": 0.0
+          },
+          "lift_hold": {
+            "samples": 120,
+            "valid_wrench_samples": 0,
+            "median_reported_z_n": null,
+            "min_reported_z_n": null,
+            "max_reported_z_n": null
+          },
+          "transport": {
+            "samples": 531,
+            "valid_wrench_samples": 0,
+            "median_reported_z_n": null,
+            "min_reported_z_n": null,
+            "max_reported_z_n": null
+          },
+          "lower": {
+            "samples": 1420,
+            "valid_wrench_samples": 0,
+            "median_reported_z_n": null,
+            "min_reported_z_n": null,
+            "max_reported_z_n": null
+          }
+        },
+        "limitations": "Gazebo reported body wrenches with source-header and receipt freshness; not a calibrated physical force sensor."
+      },
+      "placement_xy_error_m": null,
+      "placement_height_error_m": null,
+      "placement_support_fraction": null,
+      "placement_samples": null,
+      "stamp_skews_seen": 0,
+      "max_sampled_loaded_finger_displacement_m": 4.676337829581597e-05,
+      "fault_snapshot_finger_displacement_m": null,
+      "max_loaded_finger_displacement_m": 4.676337829581597e-05,
+      "loaded_bilateral_recorded": true
+    }
+  ],
+  "note": "Observed nominal simulation outcomes, not a general reliability estimate. No failed trial retried."
+}

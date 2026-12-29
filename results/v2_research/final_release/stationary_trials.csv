@@ -1,0 +1,36 @@
+run,protocol,classification,failed_stage,reason,lift_passed,min_lift_mm,placement_error_mm,first_support_n,peak_stationary_support_n,cleanup_ok
+10,V1 contact touchdown,passed,,,True,114.43421736231608,19.764143773499182,,,True
+11,V1 contact touchdown,passed,,,True,118.94494194865524,5.426445851140876,,,True
+12,V1 contact touchdown,trial_failed,lower,Timed out in lower,True,116.12453834201585,,,,True
+13,V1 contact touchdown,trial_failed,open,Stale simulated feedback stamps,False,,,,,True
+14,V1 contact touchdown,trial_failed,lower,Timed out in lower,True,114.65042075837162,,,,True
+15,V2 confirmed touchdown,trial_failed,lower,Timed out waiting for stationary fresh support after lowering,True,113.06094234587948,,,,True
+16,V2 confirmed touchdown,trial_failed,release,Fresh target/counter support contact lost before placement completed,True,112.83198541823869,,,,True
+17,V2 confirmed touchdown,passed,,,True,113.88238317627952,7.02337375065197,,,True
+18,V2 confirmed touchdown,trial_failed,lower,Timed out waiting for stationary fresh support after lowering,True,113.73054143789541,,,,True
+19,V2 confirmed touchdown,trial_failed,lower,Timed out waiting for stationary fresh support after lowering,True,111.69046240144608,,,,True
+20,V3 deep engagement,trial_failed,lower,Timed out waiting for stationary fresh support after lowering,True,111.70852623814997,,,,True
+21,V3 deep engagement,missing,,,,,,,,
+22,V3 deep engagement,missing,,,,,,,,
+23,V3 deep engagement,missing,,,,,,,,
+24,V3 deep engagement,missing,,,,,,,,
+25,V4 force seating 3 N,passed,,,True,119.87349894655574,0.33015441683988533,7.566088885465246,3.497580812430449,True
+26,V4 force seating 3 N,trial_failed,seat,Load transfer did not establish sustained support,True,108.30300070499976,,3.6737455060880233,1.078512122676053,True
+27,V4 force seating 3 N,passed,,,True,119.8946324324055,0.017883653580834748,7.406516435965521,3.452627056171564,True
+28,V4 force seating 3 N,passed,,,True,119.78218081986702,1.1488368918098142,7.842667214271648,3.533416982717716,True
+29,V4 force seating 3 N,passed,,,True,119.83333463554635,0.7036039319748933,7.701865237053976,3.5147835300787267,True
+30,V5 preload 4 N,passed,,,True,119.87452177756697,0.08913198281010405,9.364494438497047,3.5616034924926523,True
+31,V5 preload 4 N,passed,,,True,119.83757741413015,0.022773537044822403,9.263275090096394,3.4641561764498454,True
+32,V5 preload 4 N,trial_failed,seat,Excessive stationary support reaction during seating,True,119.91061663661407,,9.261362340698899,9.240566326430583,False
+33,V5 preload 4 N,trial_failed,lower,Timed out in lower,True,119.8999830622406,,9.26639603592022,,True
+34,V5 preload 4 N,passed,,,True,119.9243637137165,0.03190966886210727,9.284768695588477,3.4596873514573123,True
+35,V6 stand-off 0.25 mm,passed,,,True,119.81838671121369,0.11331702663041619,4.335635794388474,4.335635794388474,True
+36,V6 stand-off 0.25 mm,trial_failed,seat,Excessive stationary support reaction during stand-off seating,True,119.95016809477055,,6.313201590880651,6.313201590880651,True
+37,V6 stand-off 0.25 mm,passed,,,True,119.82360287809246,0.033481359097950386,4.41779476544122,4.41779476544122,True
+38,V6 stand-off 0.25 mm,passed,,,True,119.94006769328979,0.03787027386604393,4.4651946809132905,4.4651946809132905,True
+39,V6 stand-off 0.25 mm,trial_failed,seat,Excessive stationary support reaction during stand-off seating,True,119.8540615596897,,6.330516318827659,6.330516318827659,True
+40,V7 stand-off 0.10 mm,trial_failed,lower,Early support contact before stationary stand-off seating,True,118.31662369063444,,,,True
+41,V7 stand-off 0.10 mm,trial_failed,seat,Excessive stationary support reaction during stand-off seating,True,119.94521993989437,,5.021229899945972,5.021229899945972,True
+42,V7 stand-off 0.10 mm,trial_failed,lower,Early support contact before stationary stand-off seating,True,92.26148854255423,,,,True
+43,V7 stand-off 0.10 mm,passed,,,True,119.90590559381576,0.17432289288848368,3.7994567335356253,3.7994567335356253,True
+44,V7 stand-off 0.10 mm,trial_failed,seat,Excessive stationary support reaction during stand-off seating,True,119.90050717726753,,5.183488896935424,5.183488896935424,True

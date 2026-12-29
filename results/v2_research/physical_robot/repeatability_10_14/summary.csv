@@ -1,0 +1,6 @@
+run_number,classification,reason,reported_outcome,failed_stage,lower_completion_mode,lift_min_rise_m,placement_xy_error_m,placement_height_error_m,placement_support_fraction,placement_samples,stamp_skews_seen,max_loaded_finger_displacement_m,max_sampled_loaded_finger_displacement_m,fault_snapshot_finger_displacement_m,loaded_bilateral_recorded,wall_duration_s,cleanup_ok
+10,passed,,stationary_physical_transfer_pass,,contact_terminated,0.11443421736231607,0.019764143773499183,4.073876780275043e-05,1.0,122,0,0.00018998610731672789,0.00018998610731672789,,True,148.77131551294588,True
+11,passed,,stationary_physical_transfer_pass,,contact_terminated,0.11894494194865524,0.005426445851140876,4.077818340630923e-05,1.0,122,0,0.0001043983497795809,0.0001043983497795809,,True,156.57719790097326,True
+12,trial_failed,Timed out in lower,invalid_run,lower,contact_terminated,0.11612453834201586,,,,,0,9.550188443597642e-05,9.550188443597642e-05,,True,151.97281790501438,True
+13,trial_failed,Stale simulated feedback stamps,invalid_run,open,,,,,,,1,,,,,12.312337393173948,True
+14,trial_failed,Timed out in lower,invalid_run,lower,contact_terminated,0.11465042075837162,,,,,0,0.00010579849928941976,0.00010579849928941976,,True,160.77783131715842,True

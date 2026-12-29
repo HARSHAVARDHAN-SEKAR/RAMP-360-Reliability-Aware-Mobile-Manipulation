@@ -1,0 +1,122 @@
+{
+  "configuration": {
+    "x": 3.662,
+    "y": 4.788,
+    "yaw_deg": 120,
+    "pick_yaw_index": 1,
+    "transport_time_scale": 8,
+    "lower_time_scale": 16,
+    "center_profile": "low-bandwidth",
+    "center_control": true,
+    "support_touchdown": true,
+    "gui": true,
+    "simulation_only": true,
+    "reference_pregrasp": "pick_transfer_07",
+    "protocol": "stand_off_seating_v6",
+    "confirmed_touchdown": true,
+    "stable_startup": true,
+    "confirmation_duration_sim_s": 0.1,
+    "confirmation_max_gap_sim_s": 0.04,
+    "confirmation_min_observations": 3,
+    "startup_stable_sim_s": 0.5,
+    "startup_stable_wall_s": 0.5,
+    "grasp_profile": {
+      "name": "deep_engagement_70mm",
+      "baseline_depth_m": 0.03,
+      "depth_m": 0.07,
+      "nominal_tip_clearance_m": 0.03
+    },
+    "support_wrench_diagnostics": true,
+    "force_seating": true,
+    "effective_touchdown_policy": "stand_off_seating",
+    "support_load_policy": {
+      "stop_weight_fraction": 0.2,
+      "min_seating_mean_closing_n": 0.8,
+      "seating_rate_n_s": 0.75,
+      "seating_timeout_sim_s": 5.833333333333333,
+      "stable_load_min_fraction": 0.8,
+      "stable_load_max_fraction": 1.3,
+      "overload_fraction": 2.5,
+      "stable_load_sim_s": 0.2,
+      "load_max_gap_sim_s": 0.04,
+      "release_min_fraction": 0.6,
+      "starting_mean_closing_n": 4.0
+    },
+    "grasp_preload": {
+      "name": "higher_preload_4n",
+      "nominal_closing_n": 4.0,
+      "baseline_closing_n": 3.0,
+      "closing_ramp_rate_n_s": 0.75,
+      "closing_ramp_duration_sim_s": 5.333333333333333,
+      "command_cap_n": 4.5,
+      "finger_contact_wrenches": "diagnostic_only"
+    },
+    "finger_wrench_diagnostics": true,
+    "stand_off_seating": {
+      "nominal_stand_off_m": 0.00025,
+      "min_proxy_clearance_m": 0.0001,
+      "max_endpoint_proxy_clearance_m": 0.0004,
+      "max_stationary_arm_drift_rad": 0.0001,
+      "early_support_policy": "abort",
+      "first_support_phase": "seat"
+    }
+  },
+  "commands": {
+    "prepare": [
+      "/usr/bin/python3",
+      "/root/ramp_ws/experiments/v2/physical_robot/prepare_pick.py",
+      "--out",
+      "/root/ramp_ws/results/v2_research/physical_robot/pick_transfer_38",
+      "--x",
+      "3.662",
+      "--y",
+      "4.788",
+      "--yaw-deg",
+      "120",
+      "--support-touchdown",
+      "--deep-grasp"
+    ],
+    "gazebo": [
+      "ros2",
+      "launch",
+      "/root/ramp_ws/experiments/v2/physical_robot/physical_robot.launch.py",
+      "run_dir:=/root/ramp_ws/results/v2_research/physical_robot/pick_transfer_38",
+      "gui:=true"
+    ],
+    "moveit": [
+      "ros2",
+      "launch",
+      "/root/ramp_ws/experiments/v2/physical_robot/pick_planning.launch.py",
+      "run_dir:=/root/ramp_ws/results/v2_research/physical_robot/pick_transfer_38"
+    ],
+    "approach": [
+      "/usr/bin/python3",
+      "/root/ramp_ws/experiments/v2/physical_robot/approach_contact.py",
+      "--run",
+      "/root/ramp_ws/results/v2_research/physical_robot/pick_transfer_38",
+      "--execute-simulation",
+      "--lift-simulation",
+      "--transfer-simulation",
+      "--transport-time-scale",
+      "8",
+      "--lower-time-scale",
+      "16",
+      "--center-control",
+      "--center-profile",
+      "low-bandwidth",
+      "--pick-yaw-index",
+      "1",
+      "--reference-pregrasp-run",
+      "/root/ramp_ws/results/v2_research/physical_robot/pick_transfer_07",
+      "--support-touchdown",
+      "--confirmed-touchdown",
+      "--stable-startup",
+      "--support-wrench-diagnostics",
+      "--force-seating",
+      "--high-preload",
+      "--stand-off-seating"
+    ]
+  },
+  "ros_domain_id": "131",
+  "gz_partition": "ramp_physical_transfer_38"
+}

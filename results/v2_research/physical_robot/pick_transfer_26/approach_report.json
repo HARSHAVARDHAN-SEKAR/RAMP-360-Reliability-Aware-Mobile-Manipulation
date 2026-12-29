@@ -1,0 +1,407 @@
+{
+  "outcome": "invalid_run",
+  "stages": {
+    "open": {
+      "started_sim_s": 4.123,
+      "passed": true
+    },
+    "measured_plan": {
+      "passed": true,
+      "selected_yaw_index": 1
+    },
+    "pregrasp": {
+      "started_sim_s": 8.294,
+      "start_error_rad": 5.489180074026082e-19,
+      "action_status": 4,
+      "error_code": 0,
+      "error_string": "Goal successfully reached!",
+      "endpoint_error_rad": 0.0002090193139623331,
+      "completion_mode": "trajectory_endpoint",
+      "passed": true
+    },
+    "descent": {
+      "started_sim_s": 99.842,
+      "start_error_rad": 0.0002090193139623331,
+      "action_status": 4,
+      "error_code": 0,
+      "error_string": "Goal successfully reached!",
+      "endpoint_error_rad": 0.00017439242026506818,
+      "completion_mode": "trajectory_endpoint",
+      "passed": true
+    },
+    "contact_close": {
+      "started_sim_s": 108.525,
+      "passed": true
+    },
+    "contact_hold": {
+      "passed": true,
+      "samples": 72
+    },
+    "lift_plan": {
+      "fraction": 1.0,
+      "points": 20,
+      "max_joint_step_rad": 0.02643492516006596,
+      "min_nominal_support_clearance_m": 0.0,
+      "end_nominal_support_clearance_m": 0.11999999933294181,
+      "planning_proxy_only": true,
+      "allowed_support_pair": [
+        "target_box",
+        "counter"
+      ],
+      "passed": true
+    },
+    "lift": {
+      "started_sim_s": 114.479,
+      "start_error_rad": 0.0,
+      "action_status": 4,
+      "error_code": 0,
+      "error_string": "Goal successfully reached!",
+      "endpoint_error_rad": 0.00013858469240357607,
+      "completion_mode": "trajectory_endpoint",
+      "passed": true
+    },
+    "lift_hold": {
+      "passed": true
+    },
+    "transport": {
+      "started_sim_s": 124.347,
+      "start_error_rad": 7.537082069575263e-12,
+      "action_status": 4,
+      "error_code": 0,
+      "error_string": "Goal successfully reached!",
+      "endpoint_error_rad": 2.8677415232714054e-05,
+      "completion_mode": "trajectory_endpoint",
+      "passed": true
+    },
+    "lower": {
+      "started_sim_s": 135.479,
+      "start_error_rad": 2.5809673708465652e-05,
+      "force_stop_observation": {
+        "sim_s": 157.719,
+        "source_stamp_s": 157.719,
+        "reported_z_n": 3.6737455060880233
+      },
+      "touchdown_contact_sim_s": 157.719,
+      "touchdown_cancel_requested": true,
+      "touchdown_cancel_accepted": true,
+      "action_status": 5,
+      "error_code": 0,
+      "error_string": "",
+      "completion_mode": "contact_terminated"
+    },
+    "seat": {
+      "started_sim_s": 157.727,
+      "stationary_arm_rad": {
+        "ur_shoulder_pan_joint": -3.7243410951852933,
+        "ur_shoulder_lift_joint": -3.5454120001248253,
+        "ur_elbow_joint": 1.3998901441191687,
+        "ur_wrist_1_joint": -2.56686723026864,
+        "ur_wrist_2_joint": -4.71238903508532,
+        "ur_wrist_3_joint": 2.3856181780793446
+      }
+    }
+  },
+  "lift_attempted": true,
+  "attachment_used": false,
+  "simulation_only": true,
+  "open_control": "PI_plus_nominal_gravity_feedforward",
+  "arm_time_scale": 4.0,
+  "transport_time_scale": 8.0,
+  "loaded_center_control": {
+    "enabled": true,
+    "phases": [
+      "transport",
+      "lower"
+    ],
+    "profile": "low-bandwidth",
+    "kp_n_m": 40.0,
+    "kd_ns_m": 3.0,
+    "differential_cap_n": 0.5,
+    "nominal_closing_n": 3.0,
+    "applied_samples_by_phase": {
+      "lift": 0,
+      "lift_hold": 0,
+      "transport": 541,
+      "lower": 1088
+    }
+  },
+  "feedback_sync": {
+    "state_queue_depth": 1,
+    "contact_queue_depth": 5,
+    "open_retry_wall_s": 0.1,
+    "open_retry_sim_s": 0.05,
+    "open_retry_callback_limit": 64,
+    "open_recovered_skews": 0,
+    "open_recovery_callbacks": 0,
+    "stamp_skews_seen": 0,
+    "initial_retry_wall_s": 0.6,
+    "initial_retry_sim_s": 0.35,
+    "initial_retry_callback_limit": 512,
+    "initial_uncommanded_recoveries": 0
+  },
+  "touchdown_policy": "force_seating",
+  "support_load_seating": {
+    "configuration": {
+      "stop_weight_fraction": 0.2,
+      "min_seating_mean_closing_n": 0.8,
+      "seating_rate_n_s": 0.75,
+      "seating_timeout_sim_s": 4.5,
+      "stable_load_min_fraction": 0.8,
+      "stable_load_max_fraction": 1.3,
+      "overload_fraction": 2.5,
+      "stable_load_sim_s": 0.2,
+      "load_max_gap_sim_s": 0.04,
+      "release_min_fraction": 0.6
+    },
+    "rest_calibration_passed": true,
+    "verified": false,
+    "rest_calibration": {
+      "nominal_weight": {
+        "mass_kg": 0.2,
+        "gravity_m_s2": 9.8,
+        "weight_n": 1.9600000000000002,
+        "gravity_from_sdf": false
+      },
+      "rest_samples": 124,
+      "rest_median_reported_z_n": 1.9599999834203725,
+      "rest_median_horizontal_n": 2.298247346357655e-10,
+      "rest_consistent_with_nominal_weight": true,
+      "limitations": "Gazebo reported body wrenches, receipt-time freshness; not a calibrated physical force sensor."
+    },
+    "rest_distinct_source_samples": 124,
+    "stop_weight_fraction": 0.2,
+    "min_seating_mean_closing_n": 0.8,
+    "seating_rate_n_s": 0.75,
+    "seating_timeout_sim_s": 4.5,
+    "stable_load_min_fraction": 0.8,
+    "stable_load_max_fraction": 1.3,
+    "overload_fraction": 2.5,
+    "stable_load_sim_s": 0.2,
+    "load_max_gap_sim_s": 0.04,
+    "release_min_fraction": 0.6,
+    "weight_n": 1.9600000000000002,
+    "started_sim_s": 157.727,
+    "verified_sim_s": null,
+    "min_mean_closing_n": 0.8,
+    "final_mean_closing_n": 0.8,
+    "max_stationary_reported_z_n": 1.078512122676053,
+    "last_reported_z_n": 0.698868150575902,
+    "stable_load_span_sim_s": 0.0,
+    "stable_load_observations": 0
+  },
+  "startup_sync": {
+    "passed": true,
+    "required_sim_s": 0.5,
+    "required_wall_s": 0.5,
+    "resets": 0,
+    "ready_sim_s": 4.123
+  },
+  "lower_time_scale": 16.0,
+  "support_touchdown_requested": true,
+  "grasp_profile": {
+    "name": "deep_engagement_70mm",
+    "baseline_depth_m": 0.03,
+    "depth_m": 0.07,
+    "nominal_tip_clearance_m": 0.03
+  },
+  "support_wrench_diagnostics_requested": true,
+  "requested_yaw_index": 1,
+  "reference_pregrasp_run": "/root/ramp_ws/results/v2_research/physical_robot/pick_transfer_07",
+  "support_initial_contact_verified": true,
+  "selected_yaw_index": 1,
+  "selected_pregrasp_strategy": "reference_joint",
+  "loaded_reference_m": {
+    "gripper_left_finger_joint": -1.966336566082684e-05,
+    "gripper_right_finger_joint": 2.0126572283518023e-05
+  },
+  "lower_preflight": {
+    "points": 20,
+    "duration_s": 29.16945216,
+    "start_velocity_rad_s": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "end_velocity_rad_s": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "passed": true
+  },
+  "transport_preflight": {
+    "points": 15,
+    "duration_s": 11.087188104,
+    "start_velocity_rad_s": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "end_velocity_rad_s": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "passed": true
+  },
+  "reason": "Load transfer did not establish sustained support",
+  "failed_stage": "seat",
+  "cleanup_zero_effort_requested": true,
+  "planning_proxy_requested": true,
+  "transfer_requested": true,
+  "placement_evaluation": {
+    "passed": false,
+    "reason": "placement hold not completed"
+  },
+  "lift_evaluation": {
+    "passed": true,
+    "hold_samples": 120,
+    "baseline_object_z_m": 0.7705994239340137,
+    "min_object_rise_m": 0.10830300070499976,
+    "max_object_rise_m": 0.10839965535245966,
+    "hold_vertical_range_m": 9.665464745989283e-05,
+    "hold_bilateral_fraction": 1.0
+  },
+  "support_contact": {
+    "messages": 112576,
+    "hit_messages": 112576,
+    "observed_pairs": [
+      [
+        "scene::counter::c",
+        "target_box::link::c"
+      ]
+    ],
+    "unexpected_pair": false
+  },
+  "support_wrench_diagnostic": {
+    "diagnostic_only": false,
+    "nominal_weight": {
+      "mass_kg": 0.2,
+      "gravity_m_s2": 9.8,
+      "weight_n": 1.9600000000000002,
+      "gravity_from_sdf": false
+    },
+    "rest_samples": 124,
+    "rest_median_reported_z_n": 1.9599999834203725,
+    "rest_median_horizontal_n": 2.298247346357655e-10,
+    "rest_consistent_with_nominal_weight": true,
+    "phases": {
+      "open": {
+        "samples": 124,
+        "valid_wrench_samples": 124,
+        "median_reported_z_n": 1.9599999834203725,
+        "min_reported_z_n": 1.9599999834203725,
+        "max_reported_z_n": 1.9599999834203725
+      },
+      "contact_close": {
+        "samples": 192,
+        "valid_wrench_samples": 192,
+        "median_reported_z_n": 1.959537647693683,
+        "min_reported_z_n": 1.793028903092798,
+        "max_reported_z_n": 3.0705598543862287
+      },
+      "contact_hold": {
+        "samples": 72,
+        "valid_wrench_samples": 72,
+        "median_reported_z_n": 1.9599672574185105,
+        "min_reported_z_n": 1.9597517264525803,
+        "max_reported_z_n": 1.9600718884637478
+      },
+      "lift": {
+        "samples": 353,
+        "valid_wrench_samples": 2,
+        "median_reported_z_n": 0.0,
+        "min_reported_z_n": 0.0,
+        "max_reported_z_n": 0.0
+      },
+      "lift_hold": {
+        "samples": 120,
+        "valid_wrench_samples": 0,
+        "median_reported_z_n": null,
+        "min_reported_z_n": null,
+        "max_reported_z_n": null
+      },
+      "transport": {
+        "samples": 541,
+        "valid_wrench_samples": 0,
+        "median_reported_z_n": null,
+        "min_reported_z_n": null,
+        "max_reported_z_n": null
+      },
+      "lower": {
+        "samples": 1088,
+        "valid_wrench_samples": 0,
+        "median_reported_z_n": null,
+        "min_reported_z_n": null,
+        "max_reported_z_n": null
+      },
+      "seat": {
+        "samples": 221,
+        "valid_wrench_samples": 97,
+        "median_reported_z_n": 0.7150416218830917,
+        "min_reported_z_n": 0.0,
+        "max_reported_z_n": 1.078512122676053
+      }
+    },
+    "limitations": "Gazebo reported body wrenches with source-header and receipt freshness; not a calibrated physical force sensor."
+  },
+  "payload_tilt_evaluation": {
+    "lift": {
+      "samples": 353,
+      "max_deg": 20.575188732303424,
+      "end_deg": 20.57477353211305
+    },
+    "lift_hold": {
+      "samples": 120,
+      "max_deg": 20.57477364499846,
+      "end_deg": 20.574756397437987
+    },
+    "transport": {
+      "samples": 541,
+      "max_deg": 20.574756397437987,
+      "end_deg": 20.57470415634734
+    },
+    "lower": {
+      "samples": 1088,
+      "max_deg": 89.050144819202,
+      "end_deg": 83.67262822835423
+    },
+    "seat": {
+      "samples": 221,
+      "max_deg": 83.68534480471489,
+      "end_deg": 83.68534480471489
+    }
+  },
+  "contact_message_counts": {
+    "left": 53203,
+    "right": 53200
+  },
+  "observed_contact_pairs": {
+    "left": [
+      [
+        "ramp::gripper_left_finger_link::gripper_left_finger_link_collision",
+        "target_box::link::c"
+      ]
+    ],
+    "right": [
+      [
+        "ramp::gripper_right_finger_link::gripper_right_finger_link_collision",
+        "target_box::link::c"
+      ]
+    ]
+  },
+  "command_cap_n": 3.5,
+  "limitations": "Stationary nominal simulation only. Base GT used as setup/drift check. Contact identity, freshness and simulated wrench gates; no calibrated hardware force, mobile-base payload transport, or independent watchdog. Planning proxy remains until simulator shutdown; no further arm motion after release. Lift mode uses a nominal MoveIt collision proxy (not a Gazebo attachment), sampled vertical clearance and offline GT scoring. Stop simulator immediately after trial. Contact-terminated lowering (if enabled) uses Gazebo collision identity/freshness and reported support force, not object ground truth. Experimental compliant seating permits payload settling within closed fingers, not guaranteed slip-free. The nominal supported-weight check is not hardware force calibration."
+}

@@ -1,0 +1,34 @@
+{
+  "passed": false,
+  "mission_number": 2,
+  "simulation_only": true,
+  "classification": "trial_failed",
+  "protocol": "v4_3N_force_seating_fresh_vision",
+  "scope": "drive unloaded; stationary same-counter transfer",
+  "ros_domain_id": "152",
+  "gz_partition": "ramp_v2_integrated_02",
+  "failed_stage": "navigation",
+  "reason": "Navigation/handoff failed; inspect navigation_report.json",
+  "cleanup_ok": true,
+  "wall_duration_s": 12.511505231028423,
+  "navigation": {
+    "passed": false,
+    "simulation_only": true,
+    "prior_source": "scenario YAML object prior",
+    "planning_pose_source": "map to base_footprint TF; GT stationary drift anchor only",
+    "start_estimate": {
+      "x": 3.2470377632769796,
+      "y": 1.9485030937178447,
+      "yaw": -2.849845884356463
+    },
+    "goal_estimate": {
+      "x": 3.6616669494126306,
+      "y": 4.7875049519745145,
+      "yaw": 2.094395102393195
+    },
+    "planner_predicted_success": 0.9910714285714286,
+    "planner_n_feasible": 118,
+    "reason": "Navigation goal rejected"
+  },
+  "approach": {}
+}

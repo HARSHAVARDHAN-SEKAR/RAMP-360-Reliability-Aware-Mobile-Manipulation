@@ -1,0 +1,115 @@
+{
+  "cohorts": [
+    {
+      "protocol": "V1 contact touchdown",
+      "run_range": "10\u201314",
+      "planned": 5,
+      "observed": 5,
+      "passed": 2,
+      "missing": 0,
+      "lift_passed": 4,
+      "first_support_samples": 0,
+      "mean_first_support_n": null,
+      "mean_successful_placement_error_mm": 12.595294812320029
+    },
+    {
+      "protocol": "V2 confirmed touchdown",
+      "run_range": "15\u201319",
+      "planned": 5,
+      "observed": 5,
+      "passed": 1,
+      "missing": 0,
+      "lift_passed": 5,
+      "first_support_samples": 0,
+      "mean_first_support_n": null,
+      "mean_successful_placement_error_mm": 7.02337375065197
+    },
+    {
+      "protocol": "V3 deep engagement",
+      "run_range": "20\u201324",
+      "planned": 5,
+      "observed": 1,
+      "passed": 0,
+      "missing": 4,
+      "lift_passed": 1,
+      "first_support_samples": 0,
+      "mean_first_support_n": null,
+      "mean_successful_placement_error_mm": null
+    },
+    {
+      "protocol": "V4 force seating 3 N",
+      "run_range": "25\u201329",
+      "planned": 5,
+      "observed": 5,
+      "passed": 4,
+      "missing": 0,
+      "lift_passed": 5,
+      "first_support_samples": 5,
+      "mean_first_support_n": 6.838176655768883,
+      "mean_successful_placement_error_mm": 0.5501197235513569
+    },
+    {
+      "protocol": "V5 preload 4 N",
+      "run_range": "30\u201334",
+      "planned": 5,
+      "observed": 5,
+      "passed": 3,
+      "missing": 0,
+      "lift_passed": 5,
+      "first_support_samples": 5,
+      "mean_first_support_n": 9.288059320160208,
+      "mean_successful_placement_error_mm": 0.04793839623901124
+    },
+    {
+      "protocol": "V6 stand-off 0.25 mm",
+      "run_range": "35\u201339",
+      "planned": 5,
+      "observed": 5,
+      "passed": 3,
+      "missing": 0,
+      "lift_passed": 5,
+      "first_support_samples": 5,
+      "mean_first_support_n": 5.172468630090259,
+      "mean_successful_placement_error_mm": 0.0615562198648035
+    },
+    {
+      "protocol": "V7 stand-off 0.10 mm",
+      "run_range": "40\u201344",
+      "planned": 5,
+      "observed": 5,
+      "passed": 1,
+      "missing": 0,
+      "lift_passed": 5,
+      "first_support_samples": 3,
+      "mean_first_support_n": 4.668058510139007,
+      "mean_successful_placement_error_mm": 0.17432289288848368
+    }
+  ],
+  "integrated_nominal_missions": [
+    {
+      "run": 1,
+      "classification": "trial_failed",
+      "passed": false,
+      "reason": "Load transfer did not establish sustained support",
+      "failure_stage": "seat",
+      "cleanup_ok": true
+    },
+    {
+      "run": 2,
+      "classification": "trial_failed",
+      "passed": false,
+      "reason": "Navigation/handoff failed; inspect navigation_report.json",
+      "failure_stage": "navigation",
+      "cleanup_ok": true
+    },
+    {
+      "run": 3,
+      "classification": "trial_failed",
+      "passed": false,
+      "reason": "Navigation/handoff failed; inspect navigation_report.json",
+      "failure_stage": "navigation",
+      "cleanup_ok": true
+    }
+  ],
+  "limitations": "Different fixed protocols, small nominal samples. Missing evidence is not a pass or counted as a failure. No general reliability inference."
+}

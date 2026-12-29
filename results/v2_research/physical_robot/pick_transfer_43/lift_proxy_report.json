@@ -1,0 +1,30 @@
+{
+  "world_before": [
+    "counter",
+    "target_box",
+    "wall_east",
+    "wall_north",
+    "wall_south",
+    "wall_west",
+    "workbench"
+  ],
+  "attached_before": [],
+  "mode": "attach_ADD_only_no_world_REMOVE",
+  "apply_success": true,
+  "after": {
+    "world_objects": [
+      "counter",
+      "wall_east",
+      "wall_north",
+      "wall_south",
+      "wall_west",
+      "workbench"
+    ],
+    "target_proxy_count": 1,
+    "target_proxy_link_ok": true,
+    "touch_links_ok": true,
+    "support_pair_allowed": true,
+    "missing_world_objects": [],
+    "passed": true
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "scenario": "demo_open",
+  "start": {
+    "x": 3.662,
+    "y": 4.788,
+    "yaw": 2.0943951023931953
+  },
+  "collision_names": {
+    "left": "gripper_left_finger_link_collision",
+    "right": "gripper_right_finger_link_collision"
+  },
+  "effort_limit_n": 25.0,
+  "joint_lower_m": -0.006,
+  "joint_upper_m": 0.02,
+  "mode": "stationary_pick_plan_only",
+  "support_contact": {
+    "topic": "/ramp/placement/support_contact",
+    "support_collision": "scene::counter::c",
+    "payload_collision": "target_box::link::c"
+  },
+  "original_start": {
+    "x": 3.2470377632036476,
+    "y": 1.9485030936957928,
+    "yaw": -2.8502512637259083
+  },
+  "pose_source": "nominal planner goal supplied by operator",
+  "geometry": {
+    "pregrasp": [
+      0.7142087592496827,
+      -0.4119640457178499,
+      0.9105591122919059
+    ],
+    "grasp": [
+      0.7142087592496827,
+      -0.4119640457178499,
+      0.750559112291906
+    ],
+    "tool_yaw": 0.1732260665713814,
+    "boxes": [
+      {
+        "name": "wall_south",
+        "position": [
+          -4.358830903509114,
+          2.126283413520859,
+          1.0
+        ],
+        "size": [
+          8.2,
+          0.1,
+          2
+        ],
+        "yaw": -2.0943951023931953
+      },
+      {
+        "name": "wall_north",
+        "position": [
+          0.9239240595759614,
+          -0.9237165864791398,
+          1.0
+        ],
+        "size": [
+          8.2,
+          0.09999999999999964,
+          2
+        ],
+        "yaw": -2.0943951023931953
+      },
+      {
+        "name": "wall_west",
+        "position": [
+          0.30754657803342234,
+          4.108686298847836,
+          1.0
+        ],
+        "size": [
+          0.1,
+          6,
+          2
+        ],
+        "yaw": -2.0943951023931953
+      },
+      {
+        "name": "wall_east",
+        "position": [
+          -3.742453421966576,
+          -2.906119471806118,
+          1.0
+        ],
+        "size": [
+          0.09999999999999964,
+          6,
+          2
+        ],
+        "yaw": -2.0943951023931953
+      },
+      {
+        "name": "counter",
+        "position": [
+          0.6208151682514081,
+          -0.7487165864791401,
+          0.3602795561459529
+        ],
+        "size": [
+          4,
+          0.5999999999999996,
+          0.7205591122919058
+        ],
+        "yaw": -2.0943951023931953
+      },
+      {
+        "name": "workbench",
+        "position": [
+          -4.346876285372571,
+          -2.1530105804815642,
+          0.375
+        ],
+        "size": [
+          0.5999999999999996,
+          1.4,
+          0.75
+        ],
+        "yaw": -2.0943951023931953
+      },
+      {
+        "name": "target_box",
+        "position": [
+          0.7142087592496827,
+          -0.4119640457178499,
+          0.7705591122919059
+        ],
+        "size": [
+          0.06,
+          0.06,
+          0.1
+        ],
+        "yaw": 0.1732260665713814
+      }
+    ]
+  },
+  "grasp_profile": {
+    "name": "deep_engagement_70mm",
+    "baseline_depth_m": 0.03,
+    "depth_m": 0.07,
+    "nominal_tip_clearance_m": 0.03
+  }
+}

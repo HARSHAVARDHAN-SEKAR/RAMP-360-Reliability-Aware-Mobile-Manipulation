@@ -29,7 +29,7 @@ def summarize_center(rows, report):
               'profile': control.get('profile', 'baseline'),
               'enabled': control['enabled'], 'stages': {}}
 
-    for phase in ('lift_plan', 'lift', 'lift_hold', 'transport', 'lower'):
+    for phase in ('lift_plan', 'lift', 'lift_hold', 'transport', 'lower', 'seat'):
         group = [r for r in rows if r['phase'] == phase]
         if not group:
             continue

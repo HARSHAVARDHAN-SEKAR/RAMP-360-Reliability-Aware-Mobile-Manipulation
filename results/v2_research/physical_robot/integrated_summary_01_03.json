@@ -1,0 +1,608 @@
+{
+  "planned_trials": 3,
+  "attempted_trials": 3,
+  "passed_trials": 0,
+  "all_cleanup_ok": true,
+  "trials": [
+    {
+      "passed": false,
+      "mission_number": 1,
+      "simulation_only": true,
+      "classification": "trial_failed",
+      "protocol": "v4_3N_force_seating_fresh_vision",
+      "scope": "drive unloaded; stationary same-counter transfer",
+      "ros_domain_id": "151",
+      "gz_partition": "ramp_v2_integrated_01",
+      "approach_returncode": 2,
+      "failed_stage": "seat",
+      "reason": "Load transfer did not establish sustained support",
+      "cleanup_ok": true,
+      "wall_duration_s": 216.42426769412123,
+      "navigation": {
+        "passed": true,
+        "simulation_only": true,
+        "prior_source": "scenario YAML object prior",
+        "planning_pose_source": "map to base_footprint TF; GT stationary drift anchor only",
+        "start_estimate": {
+          "x": 3.2470377636742755,
+          "y": 1.948503093837053,
+          "yaw": -2.8499900570051238
+        },
+        "goal_estimate": {
+          "x": 3.6616669494126306,
+          "y": 4.7875049519745145,
+          "yaw": 2.094395102393195
+        },
+        "planner_predicted_success": 0.9910714285714286,
+        "planner_n_feasible": 118,
+        "navigation_action_status": 4,
+        "measured_motion_m": 2.826655764036082,
+        "arrival_error_estimate_m": 0.04251218921235272,
+        "arrival_error_estimate_rad": 0.08537784342689081,
+        "arrival_estimate": {
+          "x": 3.657515161955575,
+          "y": 4.745195982564491,
+          "yaw": 2.1797729458200856
+        },
+        "stationary_reference_gt": {
+          "x": 3.6585012850061602,
+          "y": 4.650154397322164,
+          "yaw": 2.2028779696563006
+        },
+        "safety_and_localization_handoff": true,
+        "evaluation_only": {
+          "gt_motion_m": 2.7328079086579637,
+          "gt_goal_error_m": 0.13738703102710487,
+          "gt_goal_error_rad": 0.10848286726310574
+        }
+      },
+      "approach": {
+        "outcome": "invalid_run",
+        "stages": {
+          "open": {
+            "started_sim_s": 25.949,
+            "passed": true
+          },
+          "look": {
+            "started_sim_s": 44.626,
+            "start_error_rad": 1.78197436189286e-17,
+            "action_status": 4,
+            "error_code": 0,
+            "error_string": "Goal successfully reached!",
+            "endpoint_error_rad": 0.00019103467984304956,
+            "completion_mode": "trajectory_endpoint",
+            "passed": true
+          },
+          "observe": {
+            "passed": true,
+            "source": "wrist_rgbd_base_relative",
+            "frame": "base_footprint",
+            "n_points": 981,
+            "partial": false,
+            "not_before_sim_s": 109.164,
+            "detection_stamp_sim_s": 110.4,
+            "detector_message": "box at (0.779, -0.576, 0.774) yaw 3.0 deg, 981 top points/frame",
+            "measured_position_m": [
+              0.7793962495168895,
+              -0.5756405888324988,
+              0.774081686777154
+            ],
+            "measured_yaw_rad": 0.05178336402359573,
+            "covariance": [
+              1.6e-05,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.6e-05,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.6e-05,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1000000.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1000000.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0016
+            ],
+            "planned_position_m": [
+              0.7793962495168895,
+              -0.5756405888324988,
+              0.7705591122919059
+            ],
+            "height_source": "known level counter + nominal box half-height"
+          },
+          "measured_plan": {
+            "passed": true,
+            "selected_yaw_index": 0
+          },
+          "pregrasp": {
+            "started_sim_s": 111.243,
+            "start_error_rad": 8.43769498715119e-13,
+            "action_status": 4,
+            "error_code": 0,
+            "error_string": "Goal successfully reached!",
+            "endpoint_error_rad": 0.00015948053287129227,
+            "completion_mode": "trajectory_endpoint",
+            "passed": true
+          },
+          "descent": {
+            "started_sim_s": 129.221,
+            "start_error_rad": 0.00014353247958354132,
+            "action_status": 4,
+            "error_code": 0,
+            "error_string": "Goal successfully reached!",
+            "endpoint_error_rad": 0.00017803971207186464,
+            "completion_mode": "trajectory_endpoint",
+            "passed": true
+          },
+          "contact_close": {
+            "started_sim_s": 138.186,
+            "passed": true
+          },
+          "contact_hold": {
+            "passed": true,
+            "samples": 73
+          },
+          "lift_plan": {
+            "fraction": 1.0,
+            "points": 21,
+            "max_joint_step_rad": 0.027024119089650966,
+            "min_nominal_support_clearance_m": 0.0,
+            "end_nominal_support_clearance_m": 0.11999999623979452,
+            "planning_proxy_only": true,
+            "allowed_support_pair": [
+              "target_box",
+              "counter"
+            ],
+            "passed": true
+          },
+          "lift": {
+            "started_sim_s": 144.259,
+            "start_error_rad": 0.0,
+            "action_status": 4,
+            "error_code": 0,
+            "error_string": "Goal successfully reached!",
+            "endpoint_error_rad": 0.00013891878642180444,
+            "completion_mode": "trajectory_endpoint",
+            "passed": true
+          },
+          "lift_hold": {
+            "passed": true
+          },
+          "transport": {
+            "started_sim_s": 154.644,
+            "start_error_rad": 1.6120993429069586e-11,
+            "action_status": 4,
+            "error_code": 0,
+            "error_string": "Goal successfully reached!",
+            "endpoint_error_rad": 3.550065638929789e-05,
+            "completion_mode": "trajectory_endpoint",
+            "passed": true
+          },
+          "lower": {
+            "started_sim_s": 168.143,
+            "start_error_rad": 3.550065638929789e-05,
+            "force_stop_observation": {
+              "sim_s": 202.762,
+              "source_stamp_s": 202.762,
+              "reported_z_n": 5.864687099753963
+            },
+            "touchdown_contact_sim_s": 202.762,
+            "touchdown_cancel_requested": true,
+            "touchdown_cancel_accepted": true,
+            "action_status": 5,
+            "error_code": 0,
+            "error_string": "",
+            "completion_mode": "contact_terminated"
+          },
+          "seat": {
+            "started_sim_s": 202.797,
+            "stationary_arm_rad": {
+              "ur_shoulder_pan_joint": 2.4403249396911177,
+              "ur_shoulder_lift_joint": -2.6440772375970423,
+              "ur_elbow_joint": -0.638499318821066,
+              "ur_wrist_1_joint": 4.853372850989062,
+              "ur_wrist_2_joint": -4.712389071547752,
+              "ur_wrist_3_joint": 3.9593380419719684
+            }
+          }
+        },
+        "lift_attempted": true,
+        "attachment_used": false,
+        "simulation_only": true,
+        "open_control": "PI_plus_nominal_gravity_feedforward",
+        "arm_time_scale": 4.0,
+        "transport_time_scale": 8.0,
+        "loaded_center_control": {
+          "enabled": true,
+          "phases": [
+            "transport",
+            "lower"
+          ],
+          "profile": "low-bandwidth",
+          "kp_n_m": 40.0,
+          "kd_ns_m": 3.0,
+          "differential_cap_n": 0.5,
+          "nominal_closing_n": 3.0,
+          "applied_samples_by_phase": {
+            "lift": 0,
+            "lift_hold": 0,
+            "transport": 658,
+            "lower": 1695
+          }
+        },
+        "feedback_sync": {
+          "state_queue_depth": 1,
+          "contact_queue_depth": 5,
+          "open_retry_wall_s": 0.1,
+          "open_retry_sim_s": 0.05,
+          "open_retry_callback_limit": 64,
+          "open_recovered_skews": 0,
+          "open_recovery_callbacks": 0,
+          "stamp_skews_seen": 0,
+          "initial_retry_wall_s": 0.6,
+          "initial_retry_sim_s": 0.35,
+          "initial_retry_callback_limit": 512,
+          "initial_uncommanded_recoveries": 0
+        },
+        "touchdown_policy": "force_seating",
+        "support_load_seating": {
+          "configuration": {
+            "stop_weight_fraction": 0.2,
+            "min_seating_mean_closing_n": 0.8,
+            "seating_rate_n_s": 0.75,
+            "seating_timeout_sim_s": 4.5,
+            "stable_load_min_fraction": 0.8,
+            "stable_load_max_fraction": 1.3,
+            "overload_fraction": 2.5,
+            "stable_load_sim_s": 0.2,
+            "load_max_gap_sim_s": 0.04,
+            "release_min_fraction": 0.6
+          },
+          "rest_calibration_passed": true,
+          "verified": false,
+          "rest_calibration": {
+            "nominal_weight": {
+              "mass_kg": 0.2,
+              "gravity_m_s2": 9.8,
+              "weight_n": 1.9600000000000002,
+              "gravity_from_sdf": false
+            },
+            "rest_samples": 125,
+            "rest_median_reported_z_n": 1.9599999834203725,
+            "rest_median_horizontal_n": 2.298247346357655e-10,
+            "rest_consistent_with_nominal_weight": true,
+            "limitations": "Gazebo reported body wrenches, receipt-time freshness; not a calibrated physical force sensor."
+          },
+          "rest_distinct_source_samples": 125,
+          "stop_weight_fraction": 0.2,
+          "min_seating_mean_closing_n": 0.8,
+          "seating_rate_n_s": 0.75,
+          "seating_timeout_sim_s": 4.5,
+          "stable_load_min_fraction": 0.8,
+          "stable_load_max_fraction": 1.3,
+          "overload_fraction": 2.5,
+          "stable_load_sim_s": 0.2,
+          "load_max_gap_sim_s": 0.04,
+          "release_min_fraction": 0.6,
+          "weight_n": 1.9600000000000002,
+          "started_sim_s": 202.797,
+          "verified_sim_s": null,
+          "min_mean_closing_n": 0.8,
+          "final_mean_closing_n": 0.8,
+          "max_stationary_reported_z_n": 3.1617812987126,
+          "last_reported_z_n": 1.12246204194113,
+          "stable_load_span_sim_s": 0.0,
+          "stable_load_observations": 0
+        },
+        "startup_sync": {
+          "passed": true,
+          "required_sim_s": 0.5,
+          "required_wall_s": 0.5,
+          "resets": 0,
+          "ready_sim_s": 25.949
+        },
+        "lower_time_scale": 16.0,
+        "support_touchdown_requested": true,
+        "grasp_profile": {
+          "name": "deep_engagement_70mm",
+          "baseline_depth_m": 0.03,
+          "depth_m": 0.07,
+          "nominal_tip_clearance_m": 0.03
+        },
+        "support_wrench_diagnostics_requested": true,
+        "requested_yaw_index": null,
+        "reference_pregrasp_run": null,
+        "integrated_mission": true,
+        "support_initial_contact_verified": true,
+        "selected_yaw_index": 0,
+        "selected_pregrasp_strategy": "pose",
+        "loaded_reference_m": {
+          "gripper_left_finger_joint": -0.0045913900897346285,
+          "gripper_right_finger_joint": 0.0049078430858565504
+        },
+        "lower_preflight": {
+          "points": 23,
+          "duration_s": 34.9694172,
+          "start_velocity_rad_s": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end_velocity_rad_s": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "passed": true
+        },
+        "transport_preflight": {
+          "points": 18,
+          "duration_s": 13.477637528,
+          "start_velocity_rad_s": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "end_velocity_rad_s": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "passed": true
+        },
+        "reason": "Load transfer did not establish sustained support",
+        "failed_stage": "seat",
+        "cleanup_zero_effort_requested": true,
+        "planning_proxy_requested": true,
+        "transfer_requested": true,
+        "placement_evaluation": {
+          "passed": false,
+          "reason": "placement hold not completed"
+        },
+        "lift_evaluation": {
+          "passed": true,
+          "hold_samples": 122,
+          "baseline_object_z_m": 0.7705994239340137,
+          "min_object_rise_m": 0.11991441077716702,
+          "max_object_rise_m": 0.11998148229253824,
+          "hold_vertical_range_m": 6.70715153712198e-05,
+          "hold_bilateral_fraction": 1.0
+        },
+        "support_contact": {
+          "messages": 120252,
+          "hit_messages": 120252,
+          "observed_pairs": [
+            [
+              "scene::counter::c",
+              "target_box::link::c"
+            ]
+          ],
+          "unexpected_pair": false
+        },
+        "support_wrench_diagnostic": {
+          "diagnostic_only": false,
+          "nominal_weight": {
+            "mass_kg": 0.2,
+            "gravity_m_s2": 9.8,
+            "weight_n": 1.9600000000000002,
+            "gravity_from_sdf": false
+          },
+          "rest_samples": 125,
+          "rest_median_reported_z_n": 1.9599999834203725,
+          "rest_median_horizontal_n": 2.298247346357655e-10,
+          "rest_consistent_with_nominal_weight": true,
+          "phases": {
+            "open": {
+              "samples": 125,
+              "valid_wrench_samples": 125,
+              "median_reported_z_n": 1.9599999834203725,
+              "min_reported_z_n": 1.9599999834203725,
+              "max_reported_z_n": 1.9599999834203725
+            },
+            "contact_close": {
+              "samples": 196,
+              "valid_wrench_samples": 196,
+              "median_reported_z_n": 1.9671204525614185,
+              "min_reported_z_n": 1.9597731718061555,
+              "max_reported_z_n": 3.1038467825774982
+            },
+            "contact_hold": {
+              "samples": 73,
+              "valid_wrench_samples": 73,
+              "median_reported_z_n": 1.9599636963570712,
+              "min_reported_z_n": 1.9598841491831809,
+              "max_reported_z_n": 1.9600166855271244
+            },
+            "lift": {
+              "samples": 384,
+              "valid_wrench_samples": 2,
+              "median_reported_z_n": 0.9800084696672925,
+              "min_reported_z_n": 0.0,
+              "max_reported_z_n": 1.960016939334585
+            },
+            "lift_hold": {
+              "samples": 122,
+              "valid_wrench_samples": 0,
+              "median_reported_z_n": null,
+              "min_reported_z_n": null,
+              "max_reported_z_n": null
+            },
+            "transport": {
+              "samples": 658,
+              "valid_wrench_samples": 0,
+              "median_reported_z_n": null,
+              "min_reported_z_n": null,
+              "max_reported_z_n": null
+            },
+            "lower": {
+              "samples": 1695,
+              "valid_wrench_samples": 2,
+              "median_reported_z_n": 0.0,
+              "min_reported_z_n": 0.0,
+              "max_reported_z_n": 0.0
+            },
+            "seat": {
+              "samples": 220,
+              "valid_wrench_samples": 103,
+              "median_reported_z_n": 1.1511226182317431,
+              "min_reported_z_n": 0.0,
+              "max_reported_z_n": 3.1617812987126
+            }
+          },
+          "limitations": "Gazebo reported body wrenches with source-header and receipt freshness; not a calibrated physical force sensor."
+        },
+        "payload_tilt_evaluation": {
+          "lift": {
+            "samples": 384,
+            "max_deg": 0.0741802077990154,
+            "end_deg": 0.07402579472041373
+          },
+          "lift_hold": {
+            "samples": 122,
+            "max_deg": 0.07405917292719787,
+            "end_deg": 0.07405917292719787
+          },
+          "transport": {
+            "samples": 658,
+            "max_deg": 0.07426849743581841,
+            "end_deg": 0.07426849743581841
+          },
+          "lower": {
+            "samples": 1695,
+            "max_deg": 0.07479519040318874,
+            "end_deg": 0.07479519040318874
+          },
+          "seat": {
+            "samples": 220,
+            "max_deg": 0.07204113702642467,
+            "end_deg": 0.07191694690417354
+          }
+        },
+        "contact_message_counts": {
+          "left": 68150,
+          "right": 68241
+        },
+        "observed_contact_pairs": {
+          "left": [
+            [
+              "ramp::gripper_left_finger_link::gripper_left_finger_link_collision",
+              "target_box::link::c"
+            ]
+          ],
+          "right": [
+            [
+              "ramp::gripper_right_finger_link::gripper_right_finger_link_collision",
+              "target_box::link::c"
+            ]
+          ]
+        },
+        "command_cap_n": 3.5,
+        "limitations": "Stationary nominal simulation only. Base GT used as setup/drift check. Contact identity, freshness and simulated wrench gates; no calibrated hardware force, mobile-base payload transport, or independent watchdog. Planning proxy remains until simulator shutdown; no further arm motion after release. Lift mode uses a nominal MoveIt collision proxy (not a Gazebo attachment), sampled vertical clearance and offline GT scoring. Stop simulator immediately after trial. Contact-terminated lowering (if enabled) uses Gazebo collision identity/freshness and reported support force, not object ground truth. Integrated nominal drive-before-grasp only. Navigation uses estimated map pose and scene prior, grasp XY/yaw uses fresh wrist RGB-D, height uses known support. Ground truth is for stationary drift checks and offline scoring. No loaded-base transport or fault recovery validation. Experimental compliant seating permits payload settling within closed fingers, not guaranteed slip-free. The nominal supported-weight check is not hardware force calibration."
+      }
+    },
+    {
+      "passed": false,
+      "mission_number": 2,
+      "simulation_only": true,
+      "classification": "trial_failed",
+      "protocol": "v4_3N_force_seating_fresh_vision",
+      "scope": "drive unloaded; stationary same-counter transfer",
+      "ros_domain_id": "152",
+      "gz_partition": "ramp_v2_integrated_02",
+      "failed_stage": "navigation",
+      "reason": "Navigation/handoff failed; inspect navigation_report.json",
+      "cleanup_ok": true,
+      "wall_duration_s": 12.511505231028423,
+      "navigation": {
+        "passed": false,
+        "simulation_only": true,
+        "prior_source": "scenario YAML object prior",
+        "planning_pose_source": "map to base_footprint TF; GT stationary drift anchor only",
+        "start_estimate": {
+          "x": 3.2470377632769796,
+          "y": 1.9485030937178447,
+          "yaw": -2.849845884356463
+        },
+        "goal_estimate": {
+          "x": 3.6616669494126306,
+          "y": 4.7875049519745145,
+          "yaw": 2.094395102393195
+        },
+        "planner_predicted_success": 0.9910714285714286,
+        "planner_n_feasible": 118,
+        "reason": "Navigation goal rejected"
+      },
+      "approach": {}
+    },
+    {
+      "passed": false,
+      "mission_number": 3,
+      "simulation_only": true,
+      "classification": "trial_failed",
+      "protocol": "v4_3N_force_seating_fresh_vision",
+      "scope": "drive unloaded; stationary same-counter transfer",
+      "ros_domain_id": "153",
+      "gz_partition": "ramp_v2_integrated_03",
+      "failed_stage": "navigation",
+      "reason": "Navigation/handoff failed; inspect navigation_report.json",
+      "cleanup_ok": true,
+      "wall_duration_s": 12.312742257025093,
+      "navigation": {
+        "passed": false,
+        "simulation_only": true,
+        "prior_source": "scenario YAML object prior",
+        "planning_pose_source": "map to base_footprint TF; GT stationary drift anchor only",
+        "start_estimate": {
+          "x": 3.2470377632036804,
+          "y": 1.9485030936958494,
+          "yaw": -2.850485996987163
+        },
+        "goal_estimate": {
+          "x": 3.6616669494126306,
+          "y": 4.7875049519745145,
+          "yaw": 2.094395102393195
+        },
+        "planner_predicted_success": 0.9910714285714286,
+        "planner_n_feasible": 118,
+        "reason": "Navigation goal rejected"
+      },
+      "approach": {}
+    }
+  ],
+  "note": "Fresh independent nominal scenario starts; no retries; not loaded mobile transport or hardware validation."
+}
