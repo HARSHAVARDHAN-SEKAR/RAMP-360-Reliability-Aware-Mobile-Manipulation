@@ -1,0 +1,66 @@
+{
+  "commands": {
+    "prepare": [
+      "/usr/bin/python3",
+      "/root/ramp_ws/experiments/v2/physical_robot/prepare_pick.py",
+      "--out",
+      "/root/ramp_ws/results/v2_research/physical_robot/integrated_mission_02",
+      "--x",
+      "3.2470377632036476",
+      "--y",
+      "1.9485030936957928",
+      "--yaw-deg",
+      "-163.3073679633239",
+      "--support-touchdown",
+      "--deep-grasp"
+    ],
+    "gazebo": [
+      "ros2",
+      "launch",
+      "/root/ramp_ws/experiments/v2/physical_robot/physical_robot.launch.py",
+      "run_dir:=/root/ramp_ws/results/v2_research/physical_robot/integrated_mission_02",
+      "gui:=true"
+    ],
+    "nav": [
+      "ros2",
+      "launch",
+      "/root/ramp_ws/experiments/v2/physical_robot/integrated_navigation.launch.py"
+    ],
+    "navigate": [
+      "/usr/bin/python3",
+      "/root/ramp_ws/experiments/v2/physical_robot/navigate_to_pick.py",
+      "--run",
+      "/root/ramp_ws/results/v2_research/physical_robot/integrated_mission_02",
+      "--execute-simulation"
+    ],
+    "moveit": [
+      "ros2",
+      "launch",
+      "/root/ramp_ws/experiments/v2/physical_robot/pick_planning.launch.py",
+      "run_dir:=/root/ramp_ws/results/v2_research/physical_robot/integrated_mission_02"
+    ],
+    "approach": [
+      "/usr/bin/python3",
+      "/root/ramp_ws/experiments/v2/physical_robot/approach_contact.py",
+      "--run",
+      "/root/ramp_ws/results/v2_research/physical_robot/integrated_mission_02",
+      "--execute-simulation",
+      "--lift-simulation",
+      "--transfer-simulation",
+      "--transport-time-scale",
+      "8",
+      "--lower-time-scale",
+      "16",
+      "--center-control",
+      "--center-profile",
+      "low-bandwidth",
+      "--support-touchdown",
+      "--confirmed-touchdown",
+      "--stable-startup",
+      "--support-wrench-diagnostics",
+      "--force-seating"
+    ]
+  },
+  "scope": "drive unloaded; stationary same-counter transfer",
+  "profile": "v4_3N_force_seating_fresh_vision"
+}

@@ -1,0 +1,63 @@
+{
+  "outcome": "nominal_pick_path_planned",
+  "execution_attempted": false,
+  "nominal_scene": true,
+  "measured_open_fingers_required": true,
+  "attempts": [
+    {
+      "yaw_index": 1,
+      "strategy": "reference_joint",
+      "attempt": 1,
+      "allowed_planning_time_s": 20.0,
+      "pregrasp_error_code": 1,
+      "pregrasp_points": 255,
+      "service_elapsed_wall_s": 0.1311399859841913,
+      "pregrasp_start_error_rad": 0.0,
+      "pregrasp_endpoint_valid": true,
+      "pregrasp_pose_constraints_valid": true,
+      "reference_endpoint_error_rad": 9.907254884033989e-05,
+      "descent_fraction": 1.0,
+      "descent_error_code": 1,
+      "descent_points": 23,
+      "descent_start_error_rad": 0.0,
+      "max_descent_joint_step_rad": 0.031082735597364408,
+      "descent_endpoint_valid": true
+    }
+  ],
+  "requested_yaw_index": 1,
+  "reference_pregrasp_requested": true,
+  "reference_pregrasp": {
+    "run": "/root/ramp_ws/results/v2_research/physical_robot/pick_transfer_07",
+    "yaw_index": 1,
+    "robot_geometry_sha256": "84ca84573efcc1545500a913e76c155171020bf827b38e3d4d9393bfece1cf6b",
+    "source_plan_sha256": "6681ce060f5cdda65c69b32476936d845811ff842e0002adebbb07490aa32ef5",
+    "joint_goal_rad": {
+      "ur_shoulder_pan_joint": -3.5836190899143623,
+      "ur_shoulder_lift_joint": -3.2448091583849608,
+      "ur_elbow_joint": 1.2346950763130176,
+      "ur_wrist_1_joint": -2.7070290582580623,
+      "ur_wrist_2_joint": -4.69807263744171,
+      "ur_wrist_3_joint": 2.550141827353056
+    }
+  },
+  "base_pose_verification_only": {
+    "position_error_m": 9.206531019852086e-06,
+    "yaw_error_rad": 3.67567228209964e-07
+  },
+  "actual_finger_positions_m": {
+    "gripper_left_finger_joint": 0.017999953497411108,
+    "gripper_right_finger_joint": 0.018002885694314696
+  },
+  "scene_objects": [
+    "wall_south",
+    "wall_north",
+    "wall_west",
+    "wall_east",
+    "counter",
+    "workbench",
+    "target_box"
+  ],
+  "reference_endpoint_collision_and_pose_valid": true,
+  "selected_yaw_index": 1,
+  "selected_pregrasp_strategy": "reference_joint"
+}

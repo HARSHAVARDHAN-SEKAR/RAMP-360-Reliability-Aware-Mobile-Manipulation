@@ -1,5 +1,7 @@
 # RAMP-360 — Reliability-Aware Mobile Manipulation
 
+**V2 research extension:** [RAMP-360 V2 overview, findings and final validation](README_V2.md). The original demonstration below uses the V1 emulated grasp.
+
 [![CI](https://github.com/HARSHAVARDHAN-SEKAR/RAMP-360-Reliability-Aware-Mobile-Manipulation/actions/workflows/ci.yml/badge.svg)](https://github.com/HARSHAVARDHAN-SEKAR/RAMP-360-Reliability-Aware-Mobile-Manipulation/actions/workflows/ci.yml)
 ![ROS 2 Jazzy](https://img.shields.io/badge/ROS%202-Jazzy-22314E) ![Gazebo Harmonic](https://img.shields.io/badge/Gazebo-Harmonic-F58113) ![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C) ![License](https://img.shields.io/badge/license-Apache--2.0-blue)
 

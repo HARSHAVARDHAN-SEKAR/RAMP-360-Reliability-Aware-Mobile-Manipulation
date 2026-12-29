@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "simulation_only": true,
+  "prior_source": "scenario YAML object prior",
+  "planning_pose_source": "map to base_footprint TF; GT stationary drift anchor only",
+  "start_estimate": {
+    "x": 3.2470377636742755,
+    "y": 1.948503093837053,
+    "yaw": -2.8499900570051238
+  },
+  "goal_estimate": {
+    "x": 3.6616669494126306,
+    "y": 4.7875049519745145,
+    "yaw": 2.094395102393195
+  },
+  "planner_predicted_success": 0.9910714285714286,
+  "planner_n_feasible": 118,
+  "navigation_action_status": 4,
+  "measured_motion_m": 2.826655764036082,
+  "arrival_error_estimate_m": 0.04251218921235272,
+  "arrival_error_estimate_rad": 0.08537784342689081,
+  "arrival_estimate": {
+    "x": 3.657515161955575,
+    "y": 4.745195982564491,
+    "yaw": 2.1797729458200856
+  },
+  "stationary_reference_gt": {
+    "x": 3.6585012850061602,
+    "y": 4.650154397322164,
+    "yaw": 2.2028779696563006
+  },
+  "safety_and_localization_handoff": true,
+  "evaluation_only": {
+    "gt_motion_m": 2.7328079086579637,
+    "gt_goal_error_m": 0.13738703102710487,
+    "gt_goal_error_rad": 0.10848286726310574
+  }
+}

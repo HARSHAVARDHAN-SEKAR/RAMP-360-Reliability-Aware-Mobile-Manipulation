@@ -1,0 +1,19 @@
+{
+  "passed": false,
+  "simulation_only": true,
+  "prior_source": "scenario YAML object prior",
+  "planning_pose_source": "map to base_footprint TF; GT stationary drift anchor only",
+  "start_estimate": {
+    "x": 3.2470377632036804,
+    "y": 1.9485030936958494,
+    "yaw": -2.850485996987163
+  },
+  "goal_estimate": {
+    "x": 3.6616669494126306,
+    "y": 4.7875049519745145,
+    "yaw": 2.094395102393195
+  },
+  "planner_predicted_success": 0.9910714285714286,
+  "planner_n_feasible": 118,
+  "reason": "Navigation goal rejected"
+}

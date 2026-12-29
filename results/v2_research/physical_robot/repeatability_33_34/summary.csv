@@ -1,0 +1,3 @@
+run_number,classification,reason,reported_outcome,failed_stage,lower_completion_mode,lift_min_rise_m,placement_xy_error_m,placement_height_error_m,placement_support_fraction,placement_samples,stamp_skews_seen,max_loaded_finger_displacement_m,max_sampled_loaded_finger_displacement_m,fault_snapshot_finger_displacement_m,loaded_bilateral_recorded,wall_duration_s,cleanup_ok
+33,trial_failed,Timed out in lower,invalid_run,lower,,0.11989998306224059,,,,,0,4.9517436978638096e-05,4.9517436978638096e-05,,True,185.20114810578525,True
+34,passed,,stationary_physical_transfer_pass,,contact_terminated,0.11992436371371651,3.190966886210727e-05,4.050954232925896e-05,1.0,122,0,4.551958330915958e-05,4.551958330915958e-05,,True,165.60016670497134,True

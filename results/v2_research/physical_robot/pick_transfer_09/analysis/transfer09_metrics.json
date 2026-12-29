@@ -1,0 +1,126 @@
+{
+  "run_outcome": "stationary_physical_transfer_pass",
+  "samples_total": 7543,
+  "all_object_rows_fresh": true,
+  "simulation_only": true,
+  "attachment_used": false,
+  "planned_horizontal_transport_mm": 100.0,
+  "measured_transport_segment_xy_displacement_mm": 99.97575382974581,
+  "transport_endpoint_xy_difference_from_planned_magnitude_mm": -0.024246170254187405,
+  "initial_xy_reference_map_m": [
+    3.661699533078567,
+    5.612500584575913
+  ],
+  "initial_to_final_xy_displacement_mm": 104.81019773934027,
+  "release_start_to_final_xy_shift_mm": 4.302449858513417,
+  "max_placement_xy_error_mm": 5.78390417721887,
+  "max_placement_height_error_mm": 0.04079770164933105,
+  "max_placement_tilt_deg": 9.835828137405715e-05,
+  "placement_position_range_mm": 0.0,
+  "lift_hold_min_rise_mm": 118.00987444739475,
+  "lift_hold_max_rise_mm": 118.06885468546702,
+  "lift_hold_vertical_range_mm": 0.058980238072270375,
+  "loaded_max_finger_displacement_mm": 0.07568553586559675,
+  "loaded_guard_threshold_mm": 1.0,
+  "loaded_recorded_bilateral_fraction": 1.0,
+  "transport_peak_abs_center_deviation_mm": 0.02658332855373294,
+  "lower_peak_abs_center_deviation_mm": 0.010929552142385907,
+  "touchdown_detection_to_settled_sim_s": 0.10099999999999909,
+  "lower_contact_detection_elapsed_sim_s": 25.729000000000013,
+  "placement_hold_support_fraction": 1.0,
+  "placement_hold_no_finger_contact": true,
+  "phase_stats": {
+    "contact_hold": {
+      "samples": 73,
+      "recorded_span_sim_s": 1.4730000000000132,
+      "bilateral_fraction": 1.0,
+      "fresh_object_fraction": 1.0,
+      "support_contact_fraction": 1.0
+    },
+    "lift_plan": {
+      "samples": 29,
+      "recorded_span_sim_s": 0.5769999999999982,
+      "bilateral_fraction": 1.0,
+      "fresh_object_fraction": 1.0,
+      "support_contact_fraction": 1.0,
+      "max_individual_finger_displacement_mm": 2.3183443375083363e-05,
+      "max_abs_center_deviation_mm": 1.6857379359059253e-06,
+      "max_abs_center_correction_n": 0.0,
+      "max_abs_effort_command_n": 3.0
+    },
+    "lift": {
+      "samples": 363,
+      "recorded_span_sim_s": 7.437000000000012,
+      "bilateral_fraction": 1.0,
+      "fresh_object_fraction": 1.0,
+      "support_contact_fraction": 0.013774104683195593,
+      "max_individual_finger_displacement_mm": 0.03389149291640324,
+      "max_abs_center_deviation_mm": 0.016784388224314085,
+      "max_abs_center_correction_n": 0.0,
+      "max_abs_effort_command_n": 3.0
+    },
+    "lift_hold": {
+      "samples": 122,
+      "recorded_span_sim_s": 2.480000000000018,
+      "bilateral_fraction": 1.0,
+      "fresh_object_fraction": 1.0,
+      "support_contact_fraction": 0.0,
+      "max_individual_finger_displacement_mm": 0.021969632796724925,
+      "max_abs_center_deviation_mm": 0.00497785859651408,
+      "max_abs_center_correction_n": 0.0,
+      "max_abs_effort_command_n": 3.0
+    },
+    "transport": {
+      "samples": 540,
+      "recorded_span_sim_s": 11.081999999999994,
+      "bilateral_fraction": 1.0,
+      "fresh_object_fraction": 1.0,
+      "support_contact_fraction": 0.0,
+      "max_individual_finger_displacement_mm": 0.049444225840396754,
+      "max_abs_center_deviation_mm": 0.02658332855373294,
+      "max_abs_center_correction_n": 0.0036304226824065,
+      "max_abs_effort_command_n": 3.0036304226824067
+    },
+    "lower": {
+      "samples": 1259,
+      "recorded_span_sim_s": 25.813999999999993,
+      "bilateral_fraction": 1.0,
+      "fresh_object_fraction": 1.0,
+      "support_contact_fraction": 0.003971405877680699,
+      "max_individual_finger_displacement_mm": 0.07568553586559675,
+      "max_abs_center_deviation_mm": 0.010929552142385907,
+      "max_abs_center_correction_n": 0.0008882307426772,
+      "max_abs_effort_command_n": 3.000888230742677
+    },
+    "release": {
+      "samples": 112,
+      "recorded_span_sim_s": 2.2789999999999964,
+      "bilateral_fraction": 0.07142857142857142,
+      "fresh_object_fraction": 1.0,
+      "support_contact_fraction": 1.0
+    },
+    "placement_hold": {
+      "samples": 122,
+      "recorded_span_sim_s": 2.473000000000013,
+      "bilateral_fraction": 0.0,
+      "fresh_object_fraction": 1.0,
+      "support_contact_fraction": 1.0
+    }
+  },
+  "max_abs_joint_feedback_age_sim_s": 0.0309999999999917,
+  "max_abs_base_feedback_age_sim_s": 0.0400000000000062,
+  "source_sha256": {
+    "approach_trace.csv": "e90856a655b4d380c116949e206bf595fd564adba98d676c0c194384565d7db7",
+    "approach_report.json": "fd89cc2d7dcaacccf93f3cf0842829e2d1598150911f8d8cee7d47b8f0ac89e0",
+    "transfer_plan_report.json": "2bc868eaac692512f5d144f0ae38a74f329bb654c61337388e202915fd222066"
+  },
+  "comparison_07": {
+    "outcome": "invalid_run",
+    "lower_logged_samples": 294,
+    "lower_logged_peak_individual_mm": 0.5335587305361815,
+    "lower_logged_peak_center_mm": 0.38371163499475913,
+    "lower_fault_individual_mm": 1.0913708073991448,
+    "lower_fault_sim_s": 157.54,
+    "note": "Separate trials; exact fault sample absent from CSV. No causal ablation claim."
+  }
+}

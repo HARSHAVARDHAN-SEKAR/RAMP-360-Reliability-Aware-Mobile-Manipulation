@@ -5,6 +5,7 @@
 import argparse
 import copy
 import hashlib
+from grasp_engagement import reference_geometry_matches
 import json
 import math
 from pathlib import Path
@@ -83,10 +84,10 @@ def read_reference_pregrasp(reference_run, current_run, index):
         raise ValueError('Reference run must be a different completed run')
     reference_manifest=json.loads((reference_run/'manifest.json').read_text())
     current_manifest=json.loads((current_run/'manifest.json').read_text())
-    keys=('scenario','mode','start','geometry','collision_names','effort_limit_n',
+    keys=('scenario','mode','start','collision_names','effort_limit_n',
           'joint_lower_m','joint_upper_m')
     if any(key not in reference_manifest or key not in current_manifest or
-           reference_manifest[key]!=current_manifest[key] for key in keys):
+           reference_manifest[key]!=current_manifest[key] for key in keys) or not reference_geometry_matches(reference_manifest,current_manifest):
         raise ValueError('Reference scenario, geometry or base pose does not match')
     if reference_manifest['mode']!='stationary_pick_plan_only':
         raise ValueError('Wrong reference run mode')
@@ -145,7 +146,7 @@ def main():
     manifest=json.loads((run/'manifest.json').read_text())
     if manifest['mode']!='stationary_pick_plan_only': p.error('Wrong manifest mode')
     if (run/'pick_plan_report.json').exists(): p.error('Use a fresh run directory')
-    geom=manifest['geometry']; base=manifest['start']; report={'outcome':'invalid_run','execution_attempted':False,'nominal_scene':True,'measured_open_fingers_required':True,'attempts':[],'requested_yaw_index':a.pick_yaw_index,
+    geom=manifest['geometry']; base=manifest.get('stationary_reference_gt',manifest['start']) if 'integrated_mission' in manifest else manifest['start']; report={'outcome':'invalid_run','execution_attempted':False,'nominal_scene':'integrated_mission' not in manifest,'measured_open_fingers_required':True,'attempts':[],'requested_yaw_index':a.pick_yaw_index,
         'reference_pregrasp_requested':a.reference_pregrasp_run is not None}
     rclpy.init(); node=Node('ramp_measured_pick_plan')
     latest={}
